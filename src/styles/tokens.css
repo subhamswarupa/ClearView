@@ -1,0 +1,34 @@
+:root {
+  /* Backgrounds */
+  --bg: #080F12;
+  --surface: #0D1A1F;
+  --elevated: #132029;
+  --border: #1E3040;
+
+  /* Primary accent — dark teal */
+  --primary: #2A7A7A;
+  --primary-hover: #35959A;
+  --link: #5BB8BC;
+
+  /* Accent tones */
+  --accent: #5BB8BC;
+  --accent-muted: #3D7F82;
+  --accent-subtle: rgba(91,184,188,0.08);
+
+  /* Light surface for alternating sections */
+  --light-bg: #F4F7F8;
+  --light-surface: #EAEFF1;
+  --light-border: #CBD8DC;
+
+  /* Status */
+  --success: #2D9E6B;
+  --warning: #D4860A;
+  --danger: #C8403A;
+
+  /* Typography */
+  --text: #EDF2F4;
+  --text-muted: #8AAAB2;
+  --text-faint: #526870;
+  --text-dark: #0E1E24;
+  --text-dark-muted: #3A5560;
+}
