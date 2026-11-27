@@ -1,87 +1,182 @@
 import React, { useState, useEffect } from 'react';
 import { LanguageProvider } from './hooks/useLanguage';
-import { Navbar } from './components/Navbar/Navbar';
-import { Hero } from './components/Hero/Hero';
-import { ProblemStrip } from './components/ProblemStrip/ProblemStrip';
-import { HowItWorks } from './components/HowItWorks/HowItWorks';
 import { AppShellModal } from './components/AppShellPreview/AppShellModal';
-import { WalkthroughModal } from './components/WalkthroughModal/WalkthroughModal';
-import { LoginPage, LoggedInUser } from './components/Auth/LoginPage';
+import { OnboardingFlow, BusinessProfileData } from './components/Onboarding/OnboardingFlow';
+import { LoggedInUser } from './components/Auth/LoginPage';
 
 export const AppContent: React.FC = () => {
-  const [view, setView] = useState<'home' | 'login'>('home');
+  // Navigation states: 'onboarding' (The complete 5-page entry experience), 'workspace' (active ClearView workspace)
+  const [view, setView] = useState<'onboarding' | 'workspace'>('onboarding');
   const [user, setUser] = useState<LoggedInUser | null>(null);
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
-  const [isWalkthroughOpen, setIsWalkthroughOpen] = useState(false);
-  const [demoTab, setDemoTab] = useState('overview');
+  const [isWorkspaceOpen, setIsWorkspaceOpen] = useState(false);
+  const [workspaceTab, setWorkspaceTab] = useState('overview');
+  const [businessProfile, setBusinessProfile] = useState<BusinessProfileData | null>(null);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('clearview_user');
-      if (saved) setUser(JSON.parse(saved));
+      const savedUser = localStorage.getItem('clearview_user');
+      if (savedUser) setUser(JSON.parse(savedUser));
+      const savedProfile = localStorage.getItem('clearview_business_profile');
+      if (savedProfile) {
+        setBusinessProfile(JSON.parse(savedProfile));
+      }
     } catch { /* ignore */ }
   }, []);
 
-  const openDemo = (tab = 'overview') => {
-    setDemoTab(tab);
-    setIsDemoOpen(true);
+  const openWorkspace = (tab = 'overview') => {
+    setWorkspaceTab(tab);
+    setIsWorkspaceOpen(true);
   };
 
-  const openLogin = () => {
-    setView('login');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleCompleteOnboarding = (profile: BusinessProfileData) => {
+    setBusinessProfile(profile);
 
-  const handleLoginSuccess = (u: LoggedInUser) => {
-    setUser(u);
-    setView('home');
-    openDemo('overview');
-  };
+    const activeUser: LoggedInUser = {
+      name: profile.businessName,
+      email: 'operations@kalingapolymers.in',
+      organization: profile.businessName,
+      loggedInAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    setUser(activeUser);
 
-  if (view === 'login') {
-    return <LoginPage onBack={() => setView('home')} onLoginSuccess={handleLoginSuccess} />;
-  }
+    try {
+      localStorage.setItem('clearview_business_profile', JSON.stringify(profile));
+      localStorage.setItem('clearview_user', JSON.stringify(activeUser));
+
+      // Push any uploaded datasets into ClearView modules
+      if (profile.uploadedDatasets && profile.uploadedDatasets.length > 0) {
+        // Warehouse datasets
+        const whDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Warehouse & Storage Information');
+        if (whDatasets.length > 0) {
+          const currentWarehouses = JSON.parse(localStorage.getItem('clearview_warehouses') || '[]');
+          whDatasets.forEach(ds => {
+            ds.mappedRows.forEach((r, idx) => {
+              const name = String(r.name || `Silo ${idx + 1}`);
+              const cap = Number(r.capacityTonnes) || 50;
+              const util = Number(r.utilizedTonnes) || 30;
+              const existingIdx = currentWarehouses.findIndex((w: any) => w.name.toLowerCase() === name.toLowerCase());
+              const updatedWh = {
+                id: `wh_${name.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+                name,
+                zone: r.zone || 'Zone B',
+                address: 'Central Complex, Cuttack',
+                capacityTonnes: cap,
+                utilizedTonnes: util,
+                totalReceivedTonnes: Math.round(util * 1.15 * 10) / 10,
+                utilizationPercent: cap > 0 ? Math.round((util / cap) * 100) : 0,
+                temperatureControlled: true,
+                activeBatches: 4,
+                status: (util / cap <= 0.3 ? 'low-stock' : util / cap <= 0.7 ? 'medium-stock' : 'high-stock')
+              };
+              if (existingIdx >= 0) {
+                currentWarehouses[existingIdx] = updatedWh;
+              } else {
+                currentWarehouses.push(updatedWh);
+              }
+            });
+          });
+          localStorage.setItem('clearview_warehouses', JSON.stringify(currentWarehouses));
+        }
+
+        // Supplier datasets
+        const suppDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Supplier Information');
+        if (suppDatasets.length > 0) {
+          const currentSuppliers = JSON.parse(localStorage.getItem('clearview_suppliers') || '[]');
+          suppDatasets.forEach(ds => {
+            ds.mappedRows.forEach((r) => {
+              if (r.name) {
+                const existingIdx = currentSuppliers.findIndex((s: any) => s.name.toLowerCase() === r.name.toLowerCase());
+                const updatedSup = {
+                  id: r.id || `sup_${Date.now()}`,
+                  name: r.name,
+                  location: r.location || 'Odisha Hub',
+                  leadTimeDays: Number(r.leadTimeDays) || 4,
+                  reliabilityScore: Number(r.reliabilityScore) || 95,
+                  status: 'active',
+                  materialsSupplied: ['HDPE 500 Virgin', 'PP Granules'],
+                  contactEmail: r.contactEmail || 'orders@vendor.in',
+                  paymentTerms: 'Net 30'
+                };
+                if (existingIdx >= 0) {
+                  currentSuppliers[existingIdx] = updatedSup;
+                } else {
+                  currentSuppliers.push(updatedSup);
+                }
+              }
+            });
+          });
+          localStorage.setItem('clearview_suppliers', JSON.stringify(currentSuppliers));
+        }
+
+        // Inventory datasets
+        const matDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory');
+        if (matDatasets.length > 0) {
+          const currentMaterials = JSON.parse(localStorage.getItem('clearview_materials') || '[]');
+          matDatasets.forEach(ds => {
+            ds.mappedRows.forEach((r) => {
+              if (r.name || r.code) {
+                const code = r.code || `RM-${Date.now()}`;
+                const existingIdx = currentMaterials.findIndex((m: any) => m.code.toLowerCase() === code.toLowerCase());
+                const updatedMat = {
+                  id: `mat_${code.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+                  code,
+                  name: r.name || 'Polymer Resin',
+                  category: 'Thermoplastics',
+                  usableStock: Number(r.usableStock) || 10,
+                  reservedStock: 1.0,
+                  blockedStock: 0.0,
+                  safetyStock: Number(r.safetyStock) || 2.0,
+                  dailyBurnRate: Number(r.dailyBurnRate) || 0.5,
+                  daysOfCover: 20,
+                  unit: r.unit || 'Tonnes',
+                  statusType: 'healthy',
+                  primarySupplierId: 'sup_y',
+                  lineAssigned: 'Extrusion Line 2',
+                  lastAudited: 'Today'
+                };
+                if (existingIdx >= 0) {
+                  currentMaterials[existingIdx] = updatedMat;
+                } else {
+                  currentMaterials.push(updatedMat);
+                }
+              }
+            });
+          });
+          localStorage.setItem('clearview_materials', JSON.stringify(currentMaterials));
+        }
+      }
+    } catch { /* ignore */ }
+
+    // Direct redirection into the ClearView workspace
+    openWorkspace('overview');
+  };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans selection:bg-[var(--accent)]/25 selection:text-white">
-
-      {/* Navigation */}
-      <Navbar
-        onSignIn={openLogin}
-        onGetStarted={openLogin}
-        user={user}
-        onOpenApp={() => openDemo('overview')}
+    <>
+      {/* 
+        NEW ENTRY EXPERIENCE (PART 1 & PART 2 & PART 3 & PART 4):
+        Page 1: Let's understand your business.
+        Page 2: Tell us about your business.
+        Page 3: About your operations.
+        Page 4: Connect your operational data (Single Unified Container).
+        Page 5: Review your business profile.
+      */}
+      <OnboardingFlow 
+        onComplete={handleCompleteOnboarding}
+        onExitToHome={() => {
+          localStorage.removeItem('clearview_onboarding_page');
+          window.location.reload();
+        }}
       />
 
-      <main>
-        {/* 1. Hero */}
-        <Hero
-          onStartDemo={() => openDemo('overview')}
-          onWatchWalkthrough={() => setIsWalkthroughOpen(true)}
-          onSignIn={openLogin}
-          user={user}
-        />
-
-        {/* 2. The Problem */}
-        <ProblemStrip />
-
-        {/* 3. One continuous decision loop */}
-        <HowItWorks />
-      </main>
-
-      {/* Modals */}
+      {/* Main ClearView Workspace Modal (Preserves all operations, warehouse, data management, intelligence, decisions) */}
       <AppShellModal
-        isOpen={isDemoOpen}
-        onClose={() => setIsDemoOpen(false)}
-        initialTab={demoTab}
+        isOpen={isWorkspaceOpen}
+        onClose={() => setIsWorkspaceOpen(false)}
+        initialTab={workspaceTab}
         user={user}
       />
-      <WalkthroughModal
-        isOpen={isWalkthroughOpen}
-        onClose={() => setIsWalkthroughOpen(false)}
-        onLaunchDemo={() => { setIsWalkthroughOpen(false); openDemo('overview'); }}
-      />
-    </div>
+    </>
   );
 };
 
