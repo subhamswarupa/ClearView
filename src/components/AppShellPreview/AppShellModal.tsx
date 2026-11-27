@@ -14,6 +14,7 @@ import { ImpactRecommendationsView } from './ImpactRecommendationsView';
 import { DecisionHistoryView } from './DecisionHistoryView';
 import { ReportsFinanceView } from './ReportsFinanceView';
 import { PrivacySettingsView } from './PrivacySettingsView';
+import { AssistantDrawer, AssistantFab } from '../../features/assistant';
 
 import { 
   initialSuppliers, 
@@ -59,6 +60,7 @@ export const AppShellModal: React.FC<AppShellModalProps> = ({
   const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isEvidenceOpen, setIsEvidenceOpen] = useState(false);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
 
   // Application Data States (persisted in localStorage with initial fallback)
   const [suppliers, setSuppliers] = useState<Supplier[]>(() => {
@@ -388,6 +390,18 @@ export const AppShellModal: React.FC<AppShellModalProps> = ({
         />
 
       </div>
+
+      {/* ClearView Assistant — floating launcher, available on every tab */}
+      <AssistantFab
+        isOpen={isAssistantOpen}
+        onOpen={() => setIsAssistantOpen(true)}
+      />
+
+      {/* ClearView Assistant — right-hand drawer, available on every tab */}
+      <AssistantDrawer
+        isOpen={isAssistantOpen}
+        onClose={() => setIsAssistantOpen(false)}
+      />
 
     </div>
   );
