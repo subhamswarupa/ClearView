@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { 
   LayoutDashboard, 
   Workflow, 
-  Database, 
   Radar, 
   Lightbulb, 
   BarChart3, 
@@ -164,35 +163,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             )}
           </div>
-
-          {/* 3. Data Management (Separate Main Section) */}
-          <button
-            onClick={() => setActiveTab('data-management')}
-            className={`w-full flex items-center text-left transition-all rounded-lg relative py-2.5 px-3 focus-ring group ${
-              activeTab === 'data-management'
-                ? 'bg-[#16223A] text-white font-medium shadow-sm'
-                : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
-            } ${isCollapsed ? 'justify-center px-0' : ''}`}
-            title={isCollapsed ? 'Data Management' : undefined}
-          >
-            {activeTab === 'data-management' && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#60A5FA] rounded-r" />
-            )}
-            <div className="flex items-center gap-3 overflow-hidden">
-              <Database className={`w-5 h-5 shrink-0 ${activeTab === 'data-management' ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
-              {!isCollapsed && (
-                <div className="truncate">
-                  <div className="text-xs font-semibold leading-none flex items-center gap-2">
-                    <span>Data Management</span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full border font-mono bg-[#22C55E]/20 text-[#22C55E] border-[#22C55E]/30">
-                      Excel
-                    </span>
-                  </div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">Upload & normalize data</div>
-                </div>
-              )}
-            </div>
-          </button>
 
           {/* 4. Intelligence */}
           <button
