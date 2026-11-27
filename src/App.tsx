@@ -31,10 +31,14 @@ export const AppContent: React.FC = () => {
   const handleCompleteOnboarding = (profile: BusinessProfileData) => {
     setBusinessProfile(profile);
 
+    const orgDomain = profile.website 
+      ? profile.website.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0]
+      : `${profile.businessName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'company'}.com`;
+
     const activeUser: LoggedInUser = {
-      name: profile.businessName,
-      email: 'operations@kalingapolymers.in',
-      organization: profile.businessName,
+      name: profile.businessName || 'Operations Manager',
+      email: `operations@${orgDomain}`,
+      organization: profile.businessName || 'Manufacturing Enterprise',
       loggedInAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
     setUser(activeUser);
@@ -46,7 +50,7 @@ export const AppContent: React.FC = () => {
       // Push any uploaded datasets into ClearView modules
       if (profile.uploadedDatasets && profile.uploadedDatasets.length > 0) {
         // Warehouse datasets
-        const whDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Warehouse & Storage Information');
+        const whDatasets = profile.uploadedDatasets.filter(d => (d.datasetType as string) === 'Warehouse & Storage Information');
         if (whDatasets.length > 0) {
           const currentWarehouses = JSON.parse(localStorage.getItem('clearview_warehouses') || '[]');
           whDatasets.forEach(ds => {
@@ -79,7 +83,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Supplier datasets
-        const suppDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Supplier Information');
+        const suppDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Supplier Data' || (d.datasetType as string) === 'Supplier Information');
         if (suppDatasets.length > 0) {
           const currentSuppliers = JSON.parse(localStorage.getItem('clearview_suppliers') || '[]');
           suppDatasets.forEach(ds => {
@@ -109,7 +113,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Inventory datasets
-        const matDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory');
+        const matDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Raw Materials and Inventory' || (d.datasetType as string) === 'Raw Materials & Inventory');
         if (matDatasets.length > 0) {
           const currentMaterials = JSON.parse(localStorage.getItem('clearview_materials') || '[]');
           matDatasets.forEach(ds => {
