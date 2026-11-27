@@ -1,10 +1,8 @@
 import React from 'react';
-import { Search, Bell, Sparkles, User, ChevronRight, HelpCircle } from 'lucide-react';
-import { Button } from '../common/Button';
+import { Search, Bell, ChevronRight, HelpCircle, Activity } from 'lucide-react';
 
 interface TopbarProps {
   activeTab: string;
-  onAskClearView: () => void;
   onToggleEvidence: () => void;
   isEvidenceOpen: boolean;
   user?: { name: string; email: string } | null;
@@ -12,22 +10,24 @@ interface TopbarProps {
 
 export const Topbar: React.FC<TopbarProps> = ({
   activeTab,
-  onAskClearView,
   onToggleEvidence,
   isEvidenceOpen,
   user
 }) => {
   const getTabLabel = (tab: string) => {
     switch (tab) {
-      case 'overview': return 'Overview';
-      case 'twin': return 'Business Digital Twin';
-      case 'data': return 'Data Centre';
-      case 'intelligence': return 'External Intelligence';
-      case 'recommendations': return 'Decision Workspace';
-      case 'decisions': return 'Decision History & Memory';
-      case 'privacy': return 'Privacy Centre & Boundary';
-      case 'settings': return 'Workspace Settings';
-      default: return 'Overview';
+      case 'overview': return 'Dashboard';
+      case 'ops-supply-chain': return 'Operations · Supply Chain';
+      case 'ops-warehouse': return 'Operations · Warehouse';
+      case 'ops-materials': return 'Operations · Materials & Inventory';
+      case 'ops-production': return 'Operations · Production & Orders';
+      case 'data-management': return 'Data Management';
+      case 'intelligence': return 'Disruption Intelligence';
+      case 'impact-recommendations': return 'Decisions & Recommendations';
+      case 'decision-history': return 'Decision History & Memory';
+      case 'reports-finance': return 'Reports & Finance';
+      case 'privacy-settings': return 'Settings & Privacy Boundary';
+      default: return 'Dashboard';
     }
   };
 
@@ -36,9 +36,9 @@ export const Topbar: React.FC<TopbarProps> = ({
       
       {/* Left: Breadcrumbs */}
       <div className="flex items-center gap-2 text-xs text-[#7A8BA8] truncate">
-        <span className="text-[#9FB0C9] hover:text-[#E6EDF7] cursor-pointer">Workspaces</span>
+        <span className="text-[#9FB0C9]">ClearView</span>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#9FB0C9] hover:text-[#E6EDF7] cursor-pointer">Demo Workspace</span>
+        <span className="text-[#9FB0C9]">Manufacturing Intelligence</span>
         <ChevronRight className="w-3.5 h-3.5" />
         <span className="text-[#E6EDF7] font-semibold">{getTabLabel(activeTab)}</span>
       </div>
@@ -55,7 +55,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         </div>
       </div>
 
-      {/* Right: Actions, AI Trigger & Avatar */}
+      {/* Right: Actions & Profile */}
       <div className="flex items-center gap-3">
         {/* Toggle Evidence Drawer Button */}
         <button
@@ -71,25 +71,21 @@ export const Topbar: React.FC<TopbarProps> = ({
           <span className="hidden sm:inline">Evidence Drawer</span>
         </button>
 
-        {/* AI Action Button */}
-        <Button
-          variant="ai"
-          icon="sparkles"
-          onClick={onAskClearView}
-          className="text-xs py-1.5 min-h-[34px] px-3"
-        >
-          Ask ClearView
-        </Button>
+        {/* Operational Engine Status Pill */}
+        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-btn bg-[#16223A] border border-[#24324D] text-xs text-[#9FB0C9]">
+          <Activity className="w-3.5 h-3.5 text-[#22C55E]" />
+          <span className="font-mono text-[11px]">Engine Active</span>
+        </div>
 
         {/* Notification Bell */}
         <div className="relative">
           <button
             className="w-8 h-8 rounded-lg bg-[#16223A] border border-[#24324D] flex items-center justify-center text-[#9FB0C9] hover:text-[#E6EDF7] focus-ring"
-            aria-label="3 notifications"
+            aria-label="2 notifications"
           >
             <Bell className="w-4 h-4" />
             <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#EF4444] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
-              3
+              2
             </span>
           </button>
         </div>
@@ -100,8 +96,8 @@ export const Topbar: React.FC<TopbarProps> = ({
             {user?.name ? user.name.slice(0, 2).toUpperCase() : 'CV'}
           </div>
           <div className="hidden lg:block text-left text-xs">
-            <span className="font-semibold text-[#E6EDF7] block leading-none">{user?.name || 'Demo User'}</span>
-            <span className="text-[10px] text-[#7A8BA8] leading-none mt-0.5 block">{user?.email || 'Director'}</span>
+            <span className="font-semibold text-[#E6EDF7] block leading-none">{user?.name || 'Director'}</span>
+            <span className="text-[10px] text-[#7A8BA8] leading-none mt-0.5 block">{user?.email || 'Operations'}</span>
           </div>
         </div>
       </div>

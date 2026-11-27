@@ -4,11 +4,6 @@ import { Navbar } from './components/Navbar/Navbar';
 import { Hero } from './components/Hero/Hero';
 import { ProblemStrip } from './components/ProblemStrip/ProblemStrip';
 import { HowItWorks } from './components/HowItWorks/HowItWorks';
-import { CorePlatform } from './components/CorePlatform/CorePlatform';
-import { AiShowcase } from './components/AiShowcase/AiShowcase';
-import { WhyClearView } from './components/WhyClearView/WhyClearView';
-import { FinalCTA } from './components/FinalCTA/FinalCTA';
-import { Footer } from './components/Footer/Footer';
 import { AppShellModal } from './components/AppShellPreview/AppShellModal';
 import { WalkthroughModal } from './components/WalkthroughModal/WalkthroughModal';
 import { LoginPage, LoggedInUser } from './components/Auth/LoginPage';
@@ -43,14 +38,6 @@ export const AppContent: React.FC = () => {
     openDemo('overview');
   };
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
   if (view === 'login') {
     return <LoginPage onBack={() => setView('home')} onLoginSuccess={handleLoginSuccess} />;
   }
@@ -78,24 +65,9 @@ export const AppContent: React.FC = () => {
         {/* 2. The Problem */}
         <ProblemStrip />
 
-        {/* 3. How It Works */}
+        {/* 3. One continuous decision loop */}
         <HowItWorks />
-
-        {/* 4. Core Capabilities */}
-        <CorePlatform />
-
-        {/* 5. Platform Preview (renamed AiShowcase) */}
-        <AiShowcase onStartDemo={() => openDemo('recommendations')} />
-
-        {/* 6. Why ClearView */}
-        <WhyClearView />
-
-        {/* 7. Final CTA */}
-        <FinalCTA onGetStarted={openLogin} />
       </main>
-
-      {/* Footer */}
-      <Footer onNavigateSection={scrollTo} onOpenLogin={openLogin} />
 
       {/* Modals */}
       <AppShellModal

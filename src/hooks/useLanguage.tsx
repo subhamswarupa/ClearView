@@ -15,7 +15,7 @@ const translations: Record<Language, Record<string, string>> = {
     nav_intelligence: 'Intelligence',
     nav_privacy: 'Privacy',
     nav_live_scenario: 'Live Scenario',
-    hero_pill: 'Open Innovation · NIRMAN 2026',
+    hero_pill: 'Decision Intelligence · ClearView Enterprise',
     hero_headline: 'Understands your business. Watches the world. Tells you what to do.',
     hero_description: 'ClearView builds a living model of your business, connects it to supplier, market and weather developments, and recommends decisions you can trace, question and approve.',
     btn_launch_demo: 'Launch Demo',

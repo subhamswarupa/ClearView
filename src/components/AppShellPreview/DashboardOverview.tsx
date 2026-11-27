@@ -61,7 +61,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({
           <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
             <Button
               variant="primary"
-              onClick={() => onNavigateTab('recommendations')}
+              onClick={() => onNavigateTab('impact-recommendations')}
               className="text-xs py-2 px-4"
             >
               Review Recommendation →

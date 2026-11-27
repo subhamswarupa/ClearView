@@ -15,7 +15,7 @@ const Logo = () => (
       <path d="M7 12L10.5 8.5L14 12L10.5 15.5L7 12Z" fill="var(--accent)" fillOpacity="0.25" stroke="var(--accent)" strokeWidth="1.25" />
       <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="var(--accent)" fillOpacity="0.08" stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.5" />
     </svg>
-    <span className="font-semibold text-[1.05rem] tracking-tight text-[var(--text)]">ClearView</span>
+    <span className="font-semibold text-[1.2rem] tracking-tight text-[var(--text)]">ClearView</span>
   </div>
 );
 
@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSignIn, onGetStarted, user, on
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-[72px] flex items-center transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 h-[88px] flex items-center transition-all duration-300 ${
         isScrolled
           ? 'bg-[var(--bg)]/95 backdrop-blur-md border-b border-[var(--border)]'
           : 'bg-transparent'
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSignIn, onGetStarted, user, on
             <button
               key={id}
               onClick={() => scrollTo(id)}
-              className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded"
+              className="text-[0.9rem] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded"
             >
               {label}
             </button>
@@ -79,21 +79,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onSignIn, onGetStarted, user, on
           {user ? (
             <button
               onClick={onOpenApp}
-              className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded px-3 py-1.5"
+              className="text-[0.9rem] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded px-3 py-2"
             >
-              {user.name.split(' ')[0]}'s Workspace
+              Workspace
             </button>
           ) : (
             <button
               onClick={onSignIn}
-              className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded px-3 py-1.5"
+              className="text-[0.9rem] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors focus-ring rounded px-3 py-2"
             >
               Sign In
             </button>
           )}
           <button
             onClick={onGetStarted}
-            className="inline-flex items-center gap-2 text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-white px-5 py-2.5 rounded-btn transition-all hover:-translate-y-px focus-ring"
+            className="inline-flex items-center gap-2 text-[0.9rem] font-semibold bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-white px-6 py-3 rounded-btn transition-all hover:-translate-y-px focus-ring"
           >
             Explore Platform
             <ArrowRight className="w-3.5 h-3.5" />
