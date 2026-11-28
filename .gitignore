@@ -29,4 +29,5 @@ dist-ssr
 *.db-wal
 data/*.db*
 server/data/
+scripts/.cache/
 

@@ -21,38 +21,51 @@ export interface DailyEntry {
   tempMin: number;
 }
 
-export interface WeatherLocation {
-  name: string;
-  type: string;
+export interface WeatherDetail {
+  id: string;
+  label: string;
+  type: 'factory' | 'state' | 'ut' | 'district';
   lat: number;
   lon: number;
   current: WeatherCurrent;
-  daily: DailyEntry[];
-  disruptions: string[];
-  hasDisruption: boolean;
-}
-
-export interface WeatherOverview {
-  locations: WeatherLocation[];
-  totalLocations: number;
-  disruptionCount: number;
-  disruptionSummary: string;
-  fetchedAt: string;
-  source: string;
-  stale?: boolean;
-  cached?: boolean;
-  error?: string;
-}
-
-export interface WeatherDetail extends WeatherLocation {
   forecast: DailyEntry[];
   history: DailyEntry[];
   trend30: string;
+  disruptions: string[];
+  hasDisruption: boolean;
   fetchedAt: string;
   source: string;
   stale?: boolean;
   cached?: boolean;
   error?: string;
+}
+
+export interface DistrictItem {
+  id: string;
+  name: string;
+}
+
+export interface DistrictsResponse {
+  stateSlug: string;
+  stateName: string;
+  count: number;
+  districts: DistrictItem[];
+}
+
+export interface DisruptionAlertItem {
+  id: string;
+  name: string;
+  type: string;
+  flags: string[];
+}
+
+export interface WeatherAlertsResponse {
+  alertStripEnabled: boolean;
+  disruptions: DisruptionAlertItem[];
+  summary: string;
+  fetchedAt: string;
+  stale?: boolean;
+  cached?: boolean;
 }
 
 export interface NewsArticle {
@@ -86,21 +99,30 @@ export interface NewsResponse {
   message?: string;
 }
 
-export async function fetchWeatherOverview(signal?: AbortSignal): Promise<WeatherOverview> {
-  const res = await fetch('/api/weather/overview', { cache: 'no-store', signal });
-  if (!res.ok) throw new Error(`Weather overview: ${res.statusText}`);
+export async function fetchDistricts(stateSlug: string, signal?: AbortSignal): Promise<DistrictsResponse> {
+  const res = await fetch(`/api/districts?state=${encodeURIComponent(stateSlug)}`, { cache: 'no-store', signal });
+  if (!res.ok) throw new Error(`Districts fetch failed: ${res.statusText}`);
   return res.json();
 }
 
-export async function fetchWeatherDetail(name: string, signal?: AbortSignal): Promise<WeatherDetail> {
-  const res = await fetch(`/api/weather/detail?name=${encodeURIComponent(name)}`, { cache: 'no-store', signal });
-  if (!res.ok) throw new Error(`Weather detail: ${res.statusText}`);
+export async function fetchWeatherDetail(locationId: string, signal?: AbortSignal): Promise<WeatherDetail> {
+  const res = await fetch(`/api/weather/detail?id=${encodeURIComponent(locationId)}`, { cache: 'no-store', signal });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(err.error || `Weather detail failed: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export async function fetchWeatherAlerts(signal?: AbortSignal): Promise<WeatherAlertsResponse> {
+  const res = await fetch('/api/weather/alerts', { cache: 'no-store', signal });
+  if (!res.ok) throw new Error(`Weather alerts failed: ${res.statusText}`);
   return res.json();
 }
 
 export async function fetchNews(force = false, signal?: AbortSignal): Promise<NewsResponse> {
   const url = force ? '/api/news?force=1' : '/api/news';
   const res = await fetch(url, { cache: 'no-store', signal });
-  if (!res.ok) throw new Error(`News: ${res.statusText}`);
+  if (!res.ok) throw new Error(`News fetch failed: ${res.statusText}`);
   return res.json();
 }

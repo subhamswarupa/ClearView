@@ -1,15 +1,15 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
   Sun, Cloud, CloudRain, CloudSnow, CloudDrizzle, CloudLightning, CloudFog,
   TrendingUp, TrendingDown, ExternalLink, RefreshCw, AlertCircle, Loader2,
   Newspaper, ChevronDown, ChevronUp, Activity, Search, Clock, AlertTriangle,
-  Thermometer, Droplets, Wind, MapPin, Filter
+  Droplets, Wind, MapPin, X, Building, Check
 } from 'lucide-react';
 import { IntelligenceEvent } from '../../types';
 import { useLive } from '../../hooks/useLive';
 import {
-  fetchWeatherOverview, fetchWeatherDetail, fetchNews,
-  WeatherOverview, WeatherDetail, WeatherLocation, NewsResponse, NewsArticle
+  fetchWeatherDetail, fetchWeatherAlerts, fetchDistricts, fetchNews,
+  WeatherDetail, WeatherAlertsResponse, DistrictItem, NewsResponse, NewsArticle
 } from '../../services/intelligenceApi';
 
 /* ───────────────────────── props ───────────────────────── */
@@ -19,7 +19,62 @@ interface IntelligenceViewProps {
   onSelectEventForImpact?: (event: IntelligenceEvent) => void;
 }
 
-/* ───────────────────────── weather icon helper ───────────────────────── */
+/* ───────────────────────── Static Searchable Locations ───────────────────────── */
+interface SearchLocationItem {
+  id: string;
+  name: string;
+  type: 'factory' | 'state' | 'ut';
+  slug: string;
+}
+
+const SEARCHABLE_LOCATIONS: SearchLocationItem[] = [
+  // 5 Factories
+  { id: 'factory:chennai', name: 'Chennai Factory', type: 'factory', slug: 'chennai' },
+  { id: 'factory:paradip', name: 'Paradip Port', type: 'factory', slug: 'paradip' },
+  { id: 'factory:cuttack', name: 'Cuttack Plant', type: 'factory', slug: 'cuttack' },
+  { id: 'factory:haldia', name: 'Haldia Terminal', type: 'factory', slug: 'haldia' },
+  { id: 'factory:mumbai', name: 'Mumbai Port', type: 'factory', slug: 'mumbai' },
+  // 28 States
+  { id: 'state:andhra-pradesh', name: 'Andhra Pradesh', type: 'state', slug: 'andhra-pradesh' },
+  { id: 'state:arunachal-pradesh', name: 'Arunachal Pradesh', type: 'state', slug: 'arunachal-pradesh' },
+  { id: 'state:assam', name: 'Assam', type: 'state', slug: 'assam' },
+  { id: 'state:bihar', name: 'Bihar', type: 'state', slug: 'bihar' },
+  { id: 'state:chhattisgarh', name: 'Chhattisgarh', type: 'state', slug: 'chhattisgarh' },
+  { id: 'state:goa', name: 'Goa', type: 'state', slug: 'goa' },
+  { id: 'state:gujarat', name: 'Gujarat', type: 'state', slug: 'gujarat' },
+  { id: 'state:haryana', name: 'Haryana', type: 'state', slug: 'haryana' },
+  { id: 'state:himachal-pradesh', name: 'Himachal Pradesh', type: 'state', slug: 'himachal-pradesh' },
+  { id: 'state:jharkhand', name: 'Jharkhand', type: 'state', slug: 'jharkhand' },
+  { id: 'state:karnataka', name: 'Karnataka', type: 'state', slug: 'karnataka' },
+  { id: 'state:kerala', name: 'Kerala', type: 'state', slug: 'kerala' },
+  { id: 'state:madhya-pradesh', name: 'Madhya Pradesh', type: 'state', slug: 'madhya-pradesh' },
+  { id: 'state:maharashtra', name: 'Maharashtra', type: 'state', slug: 'maharashtra' },
+  { id: 'state:manipur', name: 'Manipur', type: 'state', slug: 'manipur' },
+  { id: 'state:meghalaya', name: 'Meghalaya', type: 'state', slug: 'meghalaya' },
+  { id: 'state:mizoram', name: 'Mizoram', type: 'state', slug: 'mizoram' },
+  { id: 'state:nagaland', name: 'Nagaland', type: 'state', slug: 'nagaland' },
+  { id: 'state:odisha', name: 'Odisha', type: 'state', slug: 'odisha' },
+  { id: 'state:punjab', name: 'Punjab', type: 'state', slug: 'punjab' },
+  { id: 'state:rajasthan', name: 'Rajasthan', type: 'state', slug: 'rajasthan' },
+  { id: 'state:sikkim', name: 'Sikkim', type: 'state', slug: 'sikkim' },
+  { id: 'state:tamil-nadu', name: 'Tamil Nadu', type: 'state', slug: 'tamil-nadu' },
+  { id: 'state:telangana', name: 'Telangana', type: 'state', slug: 'telangana' },
+  { id: 'state:tripura', name: 'Tripura', type: 'state', slug: 'tripura' },
+  { id: 'state:uttar-pradesh', name: 'Uttar Pradesh', type: 'state', slug: 'uttar-pradesh' },
+  { id: 'state:uttarakhand', name: 'Uttarakhand', type: 'state', slug: 'uttarakhand' },
+  { id: 'state:west-bengal', name: 'West Bengal', type: 'state', slug: 'west-bengal' },
+  // 8 UTs
+  { id: 'ut:andaman-nicobar', name: 'Andaman & Nicobar', type: 'ut', slug: 'andaman-nicobar' },
+  { id: 'ut:chandigarh', name: 'Chandigarh', type: 'ut', slug: 'chandigarh' },
+  { id: 'ut:dadra-nagar-haveli', name: 'Dadra and Nagar Haveli and Daman and Diu', type: 'ut', slug: 'dadra-nagar-haveli' },
+  { id: 'ut:delhi', name: 'Delhi', type: 'ut', slug: 'delhi' },
+  { id: 'ut:jammu-kashmir', name: 'Jammu & Kashmir', type: 'ut', slug: 'jammu-kashmir' },
+  { id: 'ut:ladakh', name: 'Ladakh', type: 'ut', slug: 'ladakh' },
+  { id: 'ut:lakshadweep', name: 'Lakshadweep', type: 'ut', slug: 'lakshadweep' },
+  { id: 'ut:puducherry', name: 'Puducherry', type: 'ut', slug: 'puducherry' },
+];
+
+/* ───────────────────────── Weather icon helper ───────────────────────── */
 function weatherIcon(code: number): React.FC<{ className?: string }> {
   if (code === 0) return Sun;
   if (code <= 3) return Cloud;
@@ -33,7 +88,7 @@ function weatherIcon(code: number): React.FC<{ className?: string }> {
   return Sun;
 }
 
-/* ───────────────────────── time formatter ───────────────────────── */
+/* ───────────────────────── Time formatter ───────────────────────── */
 function formatRelativeTime(dateStr: string): string {
   try {
     const d = new Date(dateStr);
@@ -86,57 +141,227 @@ class SectionErrorBoundary extends React.Component<
   }
 }
 
+const STORAGE_KEY = 'clearview_weather_selection';
+
 /* ═══════════════════════════════════════════════════════════════
    MAIN COMPONENT
    ═══════════════════════════════════════════════════════════════ */
 export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
-  /* ── Weather overview (15-min poll) ── */
-  const weatherOverview = useLive<WeatherOverview>({
-    fetcher: useCallback((sig: AbortSignal) => fetchWeatherOverview(sig), []),
+  /* ── 1. Selection State (restored from localStorage or default to factory:chennai) ── */
+  const initialSelection = useMemo(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.locationId) {
+          return {
+            locationId: parsed.locationId,
+            selectedStateSlug: parsed.selectedStateSlug || null,
+            selectedDistrictId: parsed.selectedDistrictId || null,
+          };
+        }
+      }
+    } catch {}
+    return {
+      locationId: 'factory:chennai',
+      selectedStateSlug: null,
+      selectedDistrictId: null,
+    };
+  }, []);
+
+  const [activeLocationId, setActiveLocationId] = useState<string>(initialSelection.locationId);
+  const [selectedStateSlug, setSelectedStateSlug] = useState<string | null>(initialSelection.selectedStateSlug);
+  const [selectedDistrictId, setSelectedDistrictId] = useState<string | null>(initialSelection.selectedDistrictId);
+
+  // Debounced location id for API call (300ms debounce to prevent thrashing)
+  const [debouncedLocationId, setDebouncedLocationId] = useState<string>(initialSelection.locationId);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedLocationId(activeLocationId);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          locationId: activeLocationId,
+          selectedStateSlug,
+          selectedDistrictId,
+        }));
+      } catch {}
+    }, 300);
+    return () => clearTimeout(handler);
+  }, [activeLocationId, selectedStateSlug, selectedDistrictId]);
+
+  /* ── 2. Weather Detail Live Query (10 min poll) ── */
+  const weatherDetail = useLive<WeatherDetail>({
+    fetcher: useCallback((sig: AbortSignal) => fetchWeatherDetail(debouncedLocationId, sig), [debouncedLocationId]),
+    intervalMs: 10 * 60_000,
+    key: debouncedLocationId,
+  });
+
+  /* ── 3. Districts List for Selected State/UT ── */
+  const [districtsList, setDistrictsList] = useState<DistrictItem[]>([]);
+  const [loadingDistricts, setLoadingDistricts] = useState(false);
+
+  useEffect(() => {
+    if (!selectedStateSlug) {
+      setDistrictsList([]);
+      return;
+    }
+    const ac = new AbortController();
+    setLoadingDistricts(true);
+    fetchDistricts(selectedStateSlug, ac.signal)
+      .then(res => {
+        if (!ac.signal.aborted) {
+          setDistrictsList(res.districts || []);
+        }
+      })
+      .catch(err => {
+        if (err.name !== 'AbortError') {
+          console.warn('[IntelligenceView] Could not load districts for', selectedStateSlug, err);
+          setDistrictsList([]);
+        }
+      })
+      .finally(() => {
+        if (!ac.signal.aborted) setLoadingDistricts(false);
+      });
+    return () => ac.abort();
+  }, [selectedStateSlug]);
+
+  /* ── 4. Disruption Alerts Strip (15 min lazy query) ── */
+  const weatherAlerts = useLive<WeatherAlertsResponse>({
+    fetcher: useCallback((sig: AbortSignal) => fetchWeatherAlerts(sig), []),
     intervalMs: 15 * 60_000,
   });
 
-  /* ── Weather detail (10-min poll, re-triggers on selectedLocation) ── */
-  const [selectedLocation, setSelectedLocation] = useState('Chennai Factory');
-  const weatherDetail = useLive<WeatherDetail>({
-    fetcher: useCallback((sig: AbortSignal) => fetchWeatherDetail(selectedLocation, sig), [selectedLocation]),
-    intervalMs: 10 * 60_000,
-    key: selectedLocation,
-  });
-
-  /* ── News (3-min poll) ── */
+  /* ── 5. News Live Query (3 min poll) ── */
   const news = useLive<NewsResponse>({
     fetcher: useCallback((sig: AbortSignal) => fetchNews(false, sig), []),
     intervalMs: 3 * 60_000,
   });
-
-  /* ── Weather grid state ── */
-  const [weatherFilter, setWeatherFilter] = useState('');
-  const [weatherSort, setWeatherSort] = useState<'name' | 'hottest' | 'wettest' | 'windiest'>('name');
-  const [disruptionOnly, setDisruptionOnly] = useState(false);
-  const [showAllStates, setShowAllStates] = useState(false);
-
-  /* ── News state ── */
   const [newsSearch, setNewsSearch] = useState('');
   const [refreshingNews, setRefreshingNews] = useState(false);
 
-  /* ── Sorted & filtered weather locations ── */
-  const filteredLocations = useMemo(() => {
-    let locs = weatherOverview.data?.locations || [];
-    if (weatherFilter) locs = locs.filter(l => l.name.toLowerCase().includes(weatherFilter.toLowerCase()));
-    if (disruptionOnly) locs = locs.filter(l => l.hasDisruption);
-    switch (weatherSort) {
-      case 'hottest':  return [...locs].sort((a, b) => b.current.temperature - a.current.temperature);
-      case 'wettest':  return [...locs].sort((a, b) => b.current.precipitation - a.current.precipitation);
-      case 'windiest': return [...locs].sort((a, b) => b.current.windSpeed - a.current.windSpeed);
-      default:         return [...locs].sort((a, b) => a.name.localeCompare(b.name));
+  /* ── 6. Search Combobox State ── */
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close combobox on outside click
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchDropdownRef.current && !searchDropdownRef.current.contains(e.target as Node) &&
+          searchInputRef.current && !searchInputRef.current.contains(e.target as Node)) {
+        setIsSearchOpen(false);
+      }
     }
-  }, [weatherOverview.data, weatherFilter, weatherSort, disruptionOnly]);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  const displayedLocations = showAllStates ? filteredLocations : filteredLocations.slice(0, 12);
+  // Filtered search results grouped
+  const searchResults = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return SEARCHABLE_LOCATIONS;
+    return SEARCHABLE_LOCATIONS.filter(l => l.name.toLowerCase().includes(q));
+  }, [searchQuery]);
 
-  /* ── Filtered news ── */
+  const groupedResults = useMemo(() => {
+    return {
+      factories: searchResults.filter(l => l.type === 'factory'),
+      states: searchResults.filter(l => l.type === 'state'),
+      uts: searchResults.filter(l => l.type === 'ut'),
+    };
+  }, [searchResults]);
+
+  // Flattened array for keyboard navigation
+  const flatSearchResults = useMemo(() => [
+    ...groupedResults.factories,
+    ...groupedResults.states,
+    ...groupedResults.uts,
+  ], [groupedResults]);
+
+  const handleSelectLocation = useCallback((item: SearchLocationItem) => {
+    setIsSearchOpen(false);
+    setSearchQuery('');
+    if (item.type === 'factory') {
+      setSelectedStateSlug(null);
+      setSelectedDistrictId(null);
+      setActiveLocationId(item.id);
+    } else {
+      // State or UT
+      setSelectedStateSlug(item.slug);
+      setSelectedDistrictId(null);
+      setActiveLocationId(item.id);
+    }
+  }, []);
+
+  const handleClearSearch = useCallback(() => {
+    setSearchQuery('');
+    setIsSearchOpen(false);
+    searchInputRef.current?.focus();
+  }, []);
+
+  // Keyboard navigation for combobox
+  const handleSearchKeyDown = (e: React.KeyboardEvent) => {
+    if (!isSearchOpen && (e.key === 'ArrowDown' || e.key === 'Enter')) {
+      setIsSearchOpen(true);
+      return;
+    }
+    if (e.key === 'Escape') {
+      setIsSearchOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setHighlightedIndex(prev => (prev + 1) % (flatSearchResults.length || 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setHighlightedIndex(prev => (prev - 1 + flatSearchResults.length) % (flatSearchResults.length || 1));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (flatSearchResults[highlightedIndex]) {
+        handleSelectLocation(flatSearchResults[highlightedIndex]);
+      }
+    }
+  };
+
+  /* ── 7. District Selector State ── */
+  const [districtSearchQuery, setDistrictSearchQuery] = useState('');
+  const [isDistrictDropdownOpen, setIsDistrictDropdownOpen] = useState(false);
+  const districtDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutsideDistrict(e: MouseEvent) {
+      if (districtDropdownRef.current && !districtDropdownRef.current.contains(e.target as Node)) {
+        setIsDistrictDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutsideDistrict);
+    return () => document.removeEventListener('mousedown', handleClickOutsideDistrict);
+  }, []);
+
+  const filteredDistricts = useMemo(() => {
+    const q = districtSearchQuery.toLowerCase().trim();
+    if (!q) return districtsList;
+    return districtsList.filter(d => d.name.toLowerCase().includes(q));
+  }, [districtsList, districtSearchQuery]);
+
+  const handleSelectDistrict = (distId: string | null) => {
+    setIsDistrictDropdownOpen(false);
+    setDistrictSearchQuery('');
+    if (!selectedStateSlug) return;
+    if (distId === null) {
+      // "State overview" selected
+      setSelectedDistrictId(null);
+      const isUT = SEARCHABLE_LOCATIONS.find(l => l.slug === selectedStateSlug)?.type === 'ut';
+      setActiveLocationId(`${isUT ? 'ut' : 'state'}:${selectedStateSlug}`);
+    } else {
+      setSelectedDistrictId(distId);
+      setActiveLocationId(`district:${selectedStateSlug}:${distId}`);
+    }
+  };
+
+  /* ── 8. News helpers ── */
   const filteredNews = useMemo(() => {
     const articles = news.data?.articles || [];
     if (!newsSearch) return articles;
@@ -147,25 +372,43 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
     );
   }, [news.data, newsSearch]);
 
-  /* ── News refresh handler ── */
   const handleForceRefresh = async () => {
     setRefreshingNews(true);
     try {
-      const res = await fetchNews(true);
-      // useLive will pick it up on next poll; force a manual refresh too
+      await fetchNews(true);
       news.refresh();
     } catch {}
     setRefreshingNews(false);
   };
 
-  /* ── Detail view helpers ── */
+  /* ── Card details & formatting ── */
   const detail = weatherDetail.data;
+  const isSwitching = weatherDetail.loading && !detail;
   const DetailIcon = detail ? weatherIcon(detail.current.weatherCode) : Sun;
   const detailImpact = detail && (detail.current.precipitation > 10 || detail.current.windSpeed > 40)
     ? 'Potential disruption' : 'Normal operations';
   const detailImpactColor = detailImpact === 'Normal operations'
     ? 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30'
     : 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30';
+
+  // Type badge styling
+  const typeBadge = useMemo(() => {
+    if (!detail) return null;
+    const t = detail.type;
+    if (t === 'factory') return { label: 'Factory Site', bg: 'bg-[#3B82F6]/15 text-[#93C5FD] border-[#3B82F6]/30' };
+    if (t === 'state') return { label: 'State', bg: 'bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/30' };
+    if (t === 'ut') return { label: 'Union Territory', bg: 'bg-[#06B6D4]/15 text-[#67E8F9] border-[#06B6D4]/30' };
+    return { label: 'District', bg: 'bg-[#10B981]/15 text-[#6EE7B7] border-[#10B981]/30' };
+  }, [detail]);
+
+  // Selected district name display
+  const selectedDistrictName = useMemo(() => {
+    if (!selectedDistrictId) return null;
+    return districtsList.find(d => d.id === selectedDistrictId)?.name || null;
+  }, [selectedDistrictId, districtsList]);
+
+  // Should district selector appear? (Only for state/UT with 2+ districts)
+  const showDistrictSelector = Boolean(selectedStateSlug && districtsList.length > 1);
 
   return (
     <div className="space-y-6">
@@ -178,27 +421,217 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
         </p>
       </div>
 
-      {/* ═══ 1. WEATHER ═══ */}
+      {/* ═══ 1. WEATHER SECTION ═══ */}
       <SectionErrorBoundary title="Weather">
         <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-5 shadow-lg space-y-5">
-          <div className="flex items-start justify-between">
+          
+          {/* Controls Bar: Search Combobox + District Selector */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#24324D]">
             <div>
               <h3 className="text-base font-bold text-[#E6EDF7] mb-2">1. Weather</h3>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs text-[#9FB0C9]">Detail view</span>
-                <select
-                  value={selectedLocation}
-                  onChange={e => setSelectedLocation(e.target.value)}
-                  className="bg-[#16223A] border border-[#24324D] rounded-lg px-3 py-1.5 text-xs text-[#E6EDF7] focus:outline-none focus:ring-1 focus:ring-[#60A5FA] cursor-pointer max-w-[220px]"
-                >
-                  {(weatherOverview.data?.locations || []).map(l => (
-                    <option key={l.name} value={l.name}>{l.name}</option>
-                  ))}
-                </select>
+              <div className="flex flex-wrap items-center gap-3">
+
+                {/* ── Type-Ahead Search Combobox ── */}
+                <div className="relative w-72 sm:w-80">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-[#7A8BA8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchQuery}
+                      onChange={e => {
+                        setSearchQuery(e.target.value);
+                        setIsSearchOpen(true);
+                        setHighlightedIndex(0);
+                      }}
+                      onFocus={() => setIsSearchOpen(true)}
+                      onKeyDown={handleSearchKeyDown}
+                      placeholder={detail?.label ? `Current: ${detail.label}` : "Search a state, UT or factory..."}
+                      className="w-full bg-[#16223A] border border-[#24324D] rounded-lg pl-8 pr-8 py-2 text-xs text-[#E6EDF7] placeholder-[#9FB0C9] focus:outline-none focus:ring-1 focus:ring-[#60A5FA]"
+                    />
+                    {searchQuery && (
+                      <button
+                        onClick={handleClearSearch}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7A8BA8] hover:text-[#E6EDF7]"
+                        aria-label="Clear search"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Dropdown Menu */}
+                  {isSearchOpen && (
+                    <div
+                      ref={searchDropdownRef}
+                      className="absolute z-50 left-0 right-0 mt-1 max-h-72 overflow-y-auto bg-[#16223A] border border-[#24324D] rounded-lg shadow-xl py-1 text-xs no-scrollbar"
+                    >
+                      {flatSearchResults.length === 0 ? (
+                        <div className="px-3 py-3 text-center text-[#7A8BA8]">
+                          No match found for "{searchQuery}"
+                        </div>
+                      ) : (
+                        <>
+                          {/* Factories Group */}
+                          {groupedResults.factories.length > 0 && (
+                            <div>
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#60A5FA] uppercase tracking-wider bg-[#0E1726]/60">
+                                Factories
+                              </div>
+                              {groupedResults.factories.map(item => {
+                                const isSelected = activeLocationId === item.id;
+                                return (
+                                  <button
+                                    key={item.id}
+                                    onClick={() => handleSelectLocation(item)}
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
+                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2">
+                                      <Building className="w-3.5 h-3.5 text-[#3B82F6]" />
+                                      <span>{item.name}</span>
+                                    </div>
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {/* States Group */}
+                          {groupedResults.states.length > 0 && (
+                            <div>
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#A78BFA] uppercase tracking-wider bg-[#0E1726]/60">
+                                States
+                              </div>
+                              {groupedResults.states.map(item => {
+                                const isSelected = activeLocationId === item.id || (selectedStateSlug === item.slug && !selectedDistrictId);
+                                return (
+                                  <button
+                                    key={item.id}
+                                    onClick={() => handleSelectLocation(item)}
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
+                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2">
+                                      <MapPin className="w-3.5 h-3.5 text-[#8B5CF6]" />
+                                      <span>{item.name}</span>
+                                    </div>
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {/* Union Territories Group */}
+                          {groupedResults.uts.length > 0 && (
+                            <div>
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#67E8F9] uppercase tracking-wider bg-[#0E1726]/60">
+                                Union Territories
+                              </div>
+                              {groupedResults.uts.map(item => {
+                                const isSelected = activeLocationId === item.id || (selectedStateSlug === item.slug && !selectedDistrictId);
+                                return (
+                                  <button
+                                    key={item.id}
+                                    onClick={() => handleSelectLocation(item)}
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
+                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2">
+                                      <MapPin className="w-3.5 h-3.5 text-[#06B6D4]" />
+                                      <span>{item.name}</span>
+                                    </div>
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* ── Searchable District Selector (Revealed for State/UT with 2+ districts) ── */}
+                {showDistrictSelector && (
+                  <div className="relative w-64" ref={districtDropdownRef}>
+                    <button
+                      onClick={() => setIsDistrictDropdownOpen(!isDistrictDropdownOpen)}
+                      className="w-full bg-[#16223A] border border-[#24324D] rounded-lg px-3 py-2 text-xs text-[#E6EDF7] flex items-center justify-between hover:border-[#60A5FA]/40 transition-colors"
+                    >
+                      <span className="truncate">
+                        {selectedDistrictName ? selectedDistrictName : `Select a district (${districtsList.length})`}
+                      </span>
+                      {loadingDistricts ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#60A5FA]" />
+                      ) : (
+                        <ChevronDown className="w-3.5 h-3.5 text-[#7A8BA8]" />
+                      )}
+                    </button>
+
+                    {isDistrictDropdownOpen && (
+                      <div className="absolute z-50 left-0 right-0 mt-1 max-h-72 bg-[#16223A] border border-[#24324D] rounded-lg shadow-xl py-1 text-xs">
+                        {/* Search filter inside district list */}
+                        <div className="p-2 border-b border-[#24324D]">
+                          <input
+                            type="text"
+                            value={districtSearchQuery}
+                            onChange={e => setDistrictSearchQuery(e.target.value)}
+                            placeholder="Filter districts..."
+                            className="w-full bg-[#0E1726] border border-[#24324D] rounded px-2.5 py-1 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus:outline-none focus:ring-1 focus:ring-[#60A5FA]"
+                            autoFocus
+                          />
+                        </div>
+
+                        <div className="max-h-56 overflow-y-auto no-scrollbar">
+                          {/* Option 1: State overview */}
+                          <button
+                            onClick={() => handleSelectDistrict(null)}
+                            className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] font-semibold border-b border-[#24324D]/60 ${
+                              selectedDistrictId === null ? 'bg-[#2563EB]/20 text-[#60A5FA]' : 'text-[#93C5FD]'
+                            }`}
+                          >
+                            <span>State overview</span>
+                            {selectedDistrictId === null && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                          </button>
+
+                          {/* Districts */}
+                          {filteredDistricts.length === 0 ? (
+                            <div className="px-3 py-2 text-center text-[#7A8BA8]">No district found</div>
+                          ) : (
+                            filteredDistricts.map(d => {
+                              const isSelected = selectedDistrictId === d.id;
+                              return (
+                                <button
+                                  key={d.id}
+                                  onClick={() => handleSelectDistrict(d.id)}
+                                  className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
+                                    isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                  }`}
+                                >
+                                  <span>{d.name}</span>
+                                  {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                </button>
+                              );
+                            })
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              {weatherOverview.stale && <StaleBadge lastUpdated={weatherOverview.lastUpdated} />}
+
+            {/* Badges: Impact & Stale */}
+            <div className="flex items-center gap-2 self-start md:self-auto">
               {weatherDetail.stale && <StaleBadge lastUpdated={weatherDetail.lastUpdated} />}
               <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border ${detailImpactColor}`}>
                 {detailImpact}
@@ -206,197 +639,150 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
             </div>
           </div>
 
-          {/* ── Detail card ── */}
-          {weatherDetail.loading && !detail ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-6 h-6 text-[#60A5FA] animate-spin" />
+          {/* ── Weather Detail Card (Smooth Transition, No Jump) ── */}
+          {isSwitching ? (
+            <div className="py-12 flex flex-col items-center justify-center text-center">
+              <Loader2 className="w-7 h-7 text-[#60A5FA] animate-spin mb-2" />
+              <p className="text-xs text-[#9FB0C9]">Loading weather conditions...</p>
             </div>
           ) : detail ? (
-            <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-              <div className="flex items-center gap-5 min-w-0">
-                <div className="flex items-center gap-3">
-                  <DetailIcon className="w-14 h-14 text-[#F59E0B]" />
-                  <div>
-                    <div className="text-4xl font-bold text-[#E6EDF7]">{detail.current.temperature}°C</div>
-                    <div className="text-sm text-[#9FB0C9]">{detail.current.description}</div>
-                    <div className="text-[11px] text-[#7A8BA8] mt-0.5 flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {detail.name}
-                    </div>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs ml-4">
-                  <div>
-                    <span className="text-[#7A8BA8]">Rainfall</span>
-                    <div className="text-[#E6EDF7] font-semibold">{detail.current.precipitation} mm</div>
-                  </div>
-                  <div>
-                    <span className="text-[#7A8BA8]">Humidity</span>
-                    <div className="text-[#E6EDF7] font-semibold">{detail.current.humidity}%</div>
-                  </div>
-                  <div>
-                    <span className="text-[#7A8BA8]">Wind Speed</span>
-                    <div className="text-[#E6EDF7] font-semibold">{detail.current.windSpeed} km/h</div>
-                  </div>
-                  <div>
-                    <span className="text-[#7A8BA8]">Trend (30d)</span>
-                    <div className="text-[#E6EDF7] font-semibold flex items-center gap-1">
-                      {detail.trend30 === 'Warming' && <TrendingUp className="w-3.5 h-3.5 text-[#EF4444]" />}
-                      {detail.trend30 === 'Cooling' && <TrendingDown className="w-3.5 h-3.5 text-[#3B82F6]" />}
-                      {detail.trend30}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="hidden lg:block w-px h-20 bg-[#24324D]" />
-
-              {/* 7-day forecast strip */}
-              <div className="flex items-center gap-3 overflow-x-auto no-scrollbar flex-1">
-                {(detail.forecast || []).map((d, i) => {
-                  const FIcon = weatherIcon(d.weatherCode);
-                  return (
-                    <div key={i} className="flex flex-col items-center min-w-[52px] gap-1">
-                      <span className="text-[11px] text-[#7A8BA8] font-medium">{d.day}</span>
-                      <FIcon className="w-5 h-5 text-[#9FB0C9]" />
-                      <span className="text-xs text-[#E6EDF7] font-semibold">{d.tempMax}°</span>
-                      <span className="text-[10px] text-[#7A8BA8]">{d.tempMin}°</span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Disruption flags */}
-              {detail.disruptions.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {detail.disruptions.map(d => (
-                    <span key={d} className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30">
-                      ⚠ {d}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : null}
-
-          {/* ── Disruption summary line ── */}
-          {weatherOverview.data && (
-            <div className="flex items-center gap-2 text-xs">
-              <Activity className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span className="text-[#9FB0C9]">{weatherOverview.data.disruptionSummary}</span>
-              <span className="text-[#7A8BA8]">• {weatherOverview.data.totalLocations} locations tracked</span>
-            </div>
-          )}
-
-          {/* ── All states grid controls ── */}
-          <div className="border-t border-[#24324D] pt-4">
-            <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-              <h4 className="text-sm font-bold text-[#E6EDF7]">All Locations Overview</h4>
-              <div className="flex items-center gap-2 flex-wrap">
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#7A8BA8] absolute left-2 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text" value={weatherFilter} onChange={e => setWeatherFilter(e.target.value)}
-                    placeholder="Filter..."
-                    className="bg-[#16223A] border border-[#24324D] rounded-lg pl-7 pr-3 py-1 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus:outline-none focus:ring-1 focus:ring-[#60A5FA] w-32"
-                  />
-                </div>
-                <select value={weatherSort} onChange={e => setWeatherSort(e.target.value as any)}
-                  className="bg-[#16223A] border border-[#24324D] rounded-lg px-2 py-1 text-xs text-[#E6EDF7] focus:outline-none cursor-pointer">
-                  <option value="name">Sort: Name</option>
-                  <option value="hottest">Sort: Hottest</option>
-                  <option value="wettest">Sort: Wettest</option>
-                  <option value="windiest">Sort: Windiest</option>
-                </select>
-                <button
-                  onClick={() => setDisruptionOnly(!disruptionOnly)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition-all ${
-                    disruptionOnly ? 'bg-[#EF4444]/20 text-[#EF4444] border border-[#EF4444]/30' : 'bg-[#16223A] text-[#9FB0C9] border border-[#24324D]'
-                  }`}
-                >
-                  <Filter className="w-3 h-3 inline mr-1" />Disruptions only
-                </button>
-              </div>
-            </div>
-
-            {/* ── Weather grid ── */}
-            {weatherOverview.loading && !weatherOverview.data ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="w-6 h-6 text-[#60A5FA] animate-spin" />
-                <span className="text-xs text-[#9FB0C9] ml-2">Loading weather for all locations...</span>
-              </div>
-            ) : (
-              <>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
-                  {displayedLocations.map(loc => {
-                    const LIcon = weatherIcon(loc.current.weatherCode);
-                    const isSelected = loc.name === selectedLocation;
-                    return (
-                      <button
-                        key={loc.name}
-                        onClick={() => setSelectedLocation(loc.name)}
-                        className={`text-left p-2.5 rounded-lg border transition-all ${
-                          isSelected
-                            ? 'bg-[#2563EB]/15 border-[#2563EB]/40 ring-1 ring-[#2563EB]/30'
-                            : 'bg-[#16223A] border-[#24324D] hover:border-[#60A5FA]/30'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[11px] font-semibold text-[#E6EDF7] truncate pr-1">{loc.name}</span>
-                          <LIcon className="w-4 h-4 text-[#9FB0C9] shrink-0" />
-                        </div>
-                        <div className="text-lg font-bold text-[#E6EDF7]">{loc.current.temperature}°C</div>
-                        <div className="flex items-center gap-2 text-[10px] text-[#7A8BA8] mt-0.5">
-                          <span className="flex items-center gap-0.5"><Droplets className="w-3 h-3" />{loc.current.precipitation}mm</span>
-                          <span className="flex items-center gap-0.5"><Wind className="w-3 h-3" />{loc.current.windSpeed}km/h</span>
-                        </div>
-                        {loc.hasDisruption && (
-                          <div className="mt-1 flex flex-wrap gap-0.5">
-                            {loc.disruptions.map(d => (
-                              <span key={d} className="px-1 py-px rounded text-[8px] font-bold bg-[#EF4444]/20 text-[#EF4444]">
-                                {d}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        <span className="text-[9px] text-[#7A8BA8] mt-1 block">
-                          {loc.type === 'factory' ? '🏭' : loc.type === 'ut' ? '🏛️' : '📍'} {loc.type}
+            <div className="space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-6">
+                
+                {/* Left: Temp & Primary Readings */}
+                <div className="flex items-center gap-5 min-w-0">
+                  <div className="flex items-center gap-3">
+                    <DetailIcon className="w-14 h-14 text-[#F59E0B]" />
+                    <div>
+                      <div className="text-4xl font-bold text-[#E6EDF7]">{detail.current.temperature}°C</div>
+                      <div className="text-sm text-[#9FB0C9]">{detail.current.description}</div>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-xs text-[#CBD5E1] font-semibold flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#60A5FA]" /> {detail.label}
                         </span>
-                      </button>
+                        {typeBadge && (
+                          <span className={`px-2 py-0.5 rounded text-[9px] font-bold border uppercase ${typeBadge.bg}`}>
+                            {typeBadge.label}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs ml-4">
+                    <div>
+                      <span className="text-[#7A8BA8]">Rainfall</span>
+                      <div className="text-[#E6EDF7] font-semibold">{detail.current.precipitation} mm</div>
+                    </div>
+                    <div>
+                      <span className="text-[#7A8BA8]">Humidity</span>
+                      <div className="text-[#E6EDF7] font-semibold">{detail.current.humidity}%</div>
+                    </div>
+                    <div>
+                      <span className="text-[#7A8BA8]">Wind Speed</span>
+                      <div className="text-[#E6EDF7] font-semibold">{detail.current.windSpeed} km/h</div>
+                    </div>
+                    <div>
+                      <span className="text-[#7A8BA8]">30-Day Trend</span>
+                      <div className="text-[#E6EDF7] font-semibold flex items-center gap-1">
+                        {detail.trend30 === 'Warming' && <TrendingUp className="w-3.5 h-3.5 text-[#EF4444]" />}
+                        {detail.trend30 === 'Cooling' && <TrendingDown className="w-3.5 h-3.5 text-[#3B82F6]" />}
+                        {detail.trend30}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="hidden lg:block w-px h-20 bg-[#24324D]" />
+
+                {/* Center: 7-day forecast strip */}
+                <div className="flex items-center gap-3 overflow-x-auto no-scrollbar flex-1">
+                  {(detail.forecast || []).map((d, i) => {
+                    const FIcon = weatherIcon(d.weatherCode);
+                    return (
+                      <div key={i} className="flex flex-col items-center min-w-[52px] gap-1">
+                        <span className="text-[11px] text-[#7A8BA8] font-medium">{d.day}</span>
+                        <FIcon className="w-5 h-5 text-[#9FB0C9]" />
+                        <span className="text-xs text-[#E6EDF7] font-semibold">{d.tempMax}°</span>
+                        <span className="text-[10px] text-[#7A8BA8]">{d.tempMin}°</span>
+                      </div>
                     );
                   })}
                 </div>
 
-                {filteredLocations.length > 12 && (
-                  <div className="text-center mt-3">
-                    <button
-                      onClick={() => setShowAllStates(!showAllStates)}
-                      className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
-                    >
-                      {showAllStates ? (
-                        <><ChevronUp className="w-3.5 h-3.5" /> Show less</>
-                      ) : (
-                        <><ChevronDown className="w-3.5 h-3.5" /> Show all {filteredLocations.length} locations</>
-                      )}
-                    </button>
+                {/* Right: Disruption flags */}
+                {detail.disruptions.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 self-start">
+                    {detail.disruptions.map(d => (
+                      <span key={d} className="px-2 py-1 rounded text-[10px] font-bold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30">
+                        ⚠ {d}
+                      </span>
+                    ))}
                   </div>
                 )}
-              </>
-            )}
+              </div>
+
+              {/* District headquarters disclaimer note (shown under district cards) */}
+              {detail.type === 'district' && (
+                <p className="text-[11px] text-[#7A8BA8] italic">
+                  * Forecast for the district headquarters point, not a district-wide average.
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="py-8 text-center text-xs text-[#9FB0C9]">
+              Select a location to view weather intelligence.
+            </div>
+          )}
+
+          {/* ── Disruption Alert Line (Lazy & Clickable) ── */}
+          {weatherAlerts.data?.alertStripEnabled && (
+            <div className="pt-3 border-t border-[#24324D] flex items-center justify-between text-xs flex-wrap gap-2">
+              <div className="flex items-center gap-2">
+                <Activity className="w-3.5 h-3.5 text-[#60A5FA]" />
+                {weatherAlerts.data.disruptions.length === 0 ? (
+                  <span className="text-[#9FB0C9]">No active disruptions across monitored locations</span>
+                ) : (
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-[#EF4444] font-semibold">Active disruptions:</span>
+                    {weatherAlerts.data.disruptions.map(d => (
+                      <button
+                        key={d.id}
+                        onClick={() => {
+                          const item = SEARCHABLE_LOCATIONS.find(l => l.id === d.id);
+                          if (item) handleSelectLocation(item);
+                        }}
+                        className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/30 transition-colors cursor-pointer"
+                      >
+                        {d.name} ({d.flags.join(', ')})
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="text-[10px] text-[#7A8BA8]">
+                Coordinates: {detail?.lat?.toFixed(2)}°N, {detail?.lon?.toFixed(2)}°E
+              </div>
+            </div>
+          )}
+
+          {/* Footer Strip */}
+          <div className="flex items-center justify-between pt-3 border-t border-[#24324D] text-[11px] text-[#7A8BA8]">
+            <span>Last Updated: {formatTime(detail?.fetchedAt)}</span>
+            <a
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#60A5FA] hover:underline"
+            >
+              Weather data by Open-Meteo.com
+            </a>
           </div>
 
-          {/* Footer */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#24324D] text-[11px] text-[#7A8BA8]">
-            <span>Last Updated: {formatTime(weatherOverview.data?.fetchedAt)}</span>
-            <div className="flex items-center gap-4">
-              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="text-[#60A5FA] hover:underline">
-                Weather data by Open-Meteo.com
-              </a>
-            </div>
-          </div>
         </div>
       </SectionErrorBoundary>
 
-      {/* ═══ 2. DAILY BUSINESS UPDATES ═══ */}
+      {/* ═══ 2. DAILY BUSINESS UPDATES (UNTOUCHED GOOGLE NEWS RSS) ═══ */}
       <SectionErrorBoundary title="Daily Business Updates">
         <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-5 shadow-lg space-y-4">
 

@@ -1,0 +1,5674 @@
+{
+  "source": "Official Government of India Local Government Directory (LGD) / Curated Datasets",
+  "generatedAt": "2026-11-28T11:58:02.121Z",
+  "states": {
+    "andaman-nicobar": {
+      "name": "Andaman and Nicobar Islands",
+      "districts": [
+        {
+          "id": "nicobars",
+          "name": "Nicobars",
+          "lat": 8,
+          "lon": 93.5,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north-and-middle-andaman",
+          "name": "North And Middle Andaman",
+          "lat": 12.90954,
+          "lon": 92.90348,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-andamans",
+          "name": "South Andamans",
+          "lat": 11.66613,
+          "lon": 92.74635,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "andhra-pradesh": {
+      "name": "Andhra Pradesh",
+      "districts": [
+        {
+          "id": "alluri-sitharama-raju",
+          "name": "Alluri Sitharama Raju",
+          "lat": 18.07776,
+          "lon": 82.66037,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "anakapalli",
+          "name": "Anakapalli",
+          "lat": 17.69134,
+          "lon": 83.00395,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ananthapuramu",
+          "name": "Ananthapuramu",
+          "lat": 14.67784,
+          "lon": 77.60813,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "annamayya",
+          "name": "Annamayya",
+          "lat": 14.05723,
+          "lon": 78.75056,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bapatla",
+          "name": "Bapatla",
+          "lat": 15.90422,
+          "lon": 80.46743,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chittoor",
+          "name": "Chittoor",
+          "lat": 13.21055,
+          "lon": 79.0956,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dr-b-r-ambedkar-konaseema",
+          "name": "Dr. B.R. Ambedkar Konaseema",
+          "lat": 16.57868,
+          "lon": 82.00609,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "east-godavari",
+          "name": "East Godavari",
+          "lat": 17.00517,
+          "lon": 81.77784,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "eluru",
+          "name": "Eluru",
+          "lat": 16.71311,
+          "lon": 81.10437,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "guntur",
+          "name": "Guntur",
+          "lat": 16.29974,
+          "lon": 80.45729,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kakinada",
+          "name": "Kakinada",
+          "lat": 16.96036,
+          "lon": 82.23809,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "krishna",
+          "name": "Krishna",
+          "lat": 17.60293,
+          "lon": 82.4215,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kurnool",
+          "name": "Kurnool",
+          "lat": 15.82887,
+          "lon": 78.03602,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "markapuram",
+          "name": "Markapuram",
+          "lat": 15.7461,
+          "lon": 77.93533,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nandyal",
+          "name": "Nandyal",
+          "lat": 15.47799,
+          "lon": 78.4836,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ntr",
+          "name": "Ntr",
+          "lat": 16.50745,
+          "lon": 80.6466,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "palnadu",
+          "name": "Palnadu",
+          "lat": 16.23488,
+          "lon": 80.04927,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "parvathipuram-manyam",
+          "name": "Parvathipuram Manyam",
+          "lat": 15.60046,
+          "lon": 79.63292,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "polavaram",
+          "name": "Polavaram",
+          "lat": 17.24754,
+          "lon": 81.64372,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "prakasam",
+          "name": "Prakasam",
+          "lat": 15.5057,
+          "lon": 80.0499,
+          "coordSource": "override"
+        },
+        {
+          "id": "sri-potti-sriramulu-nellore",
+          "name": "Sri Potti Sriramulu Nellore",
+          "lat": 14.44992,
+          "lon": 79.98697,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sri-sathya-sai",
+          "name": "Sri Sathya Sai",
+          "lat": 14.1652,
+          "lon": 77.8117,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "srikakulam",
+          "name": "Srikakulam",
+          "lat": 18.2989,
+          "lon": 83.89751,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tirupati",
+          "name": "Tirupati",
+          "lat": 13.63551,
+          "lon": 79.41989,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "visakhapatnam",
+          "name": "Visakhapatnam",
+          "lat": 17.68009,
+          "lon": 83.20161,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vizianagaram",
+          "name": "Vizianagaram",
+          "lat": 18.11692,
+          "lon": 83.41148,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-godavari",
+          "name": "West Godavari",
+          "lat": 16.54078,
+          "lon": 81.52322,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "y-s-r-kadapa",
+          "name": "Y.S.R. Kadapa",
+          "lat": 14.4673,
+          "lon": 78.8242,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "arunachal-pradesh": {
+      "name": "Arunachal Pradesh",
+      "districts": [
+        {
+          "id": "anjaw",
+          "name": "Anjaw",
+          "lat": 27.91,
+          "lon": 96.83,
+          "coordSource": "override"
+        },
+        {
+          "id": "bichom",
+          "name": "Bichom",
+          "lat": 27.35,
+          "lon": 92.58,
+          "coordSource": "override"
+        },
+        {
+          "id": "changlang",
+          "name": "Changlang",
+          "lat": 27.13177,
+          "lon": 95.73486,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dibang-valley",
+          "name": "Dibang Valley",
+          "lat": 28.6,
+          "lon": 95.84,
+          "coordSource": "override"
+        },
+        {
+          "id": "east-kameng",
+          "name": "East Kameng",
+          "lat": 27.3,
+          "lon": 93.03,
+          "coordSource": "override"
+        },
+        {
+          "id": "east-siang",
+          "name": "East Siang",
+          "lat": 28.07,
+          "lon": 95.33,
+          "coordSource": "override"
+        },
+        {
+          "id": "kamle",
+          "name": "Kamle",
+          "lat": 27.75,
+          "lon": 94.02,
+          "coordSource": "override"
+        },
+        {
+          "id": "keyi-panyor",
+          "name": "Keyi Panyor",
+          "lat": 27.5,
+          "lon": 93.8,
+          "coordSource": "override"
+        },
+        {
+          "id": "kra-daadi",
+          "name": "Kra Daadi",
+          "lat": 27.9,
+          "lon": 93.5,
+          "coordSource": "override"
+        },
+        {
+          "id": "kurung-kumey",
+          "name": "Kurung Kumey",
+          "lat": 27.98,
+          "lon": 93.45,
+          "coordSource": "override"
+        },
+        {
+          "id": "leparada",
+          "name": "Leparada",
+          "lat": 27.9,
+          "lon": 94.6,
+          "coordSource": "override"
+        },
+        {
+          "id": "lohit",
+          "name": "Lohit",
+          "lat": 27.8,
+          "lon": 96.17,
+          "coordSource": "override"
+        },
+        {
+          "id": "longding",
+          "name": "Longding",
+          "lat": 26.88412,
+          "lon": 95.31946,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lower-dibang-valley",
+          "name": "Lower Dibang Valley",
+          "lat": 28.14,
+          "lon": 95.84,
+          "coordSource": "override"
+        },
+        {
+          "id": "lower-siang",
+          "name": "Lower Siang",
+          "lat": 27.78,
+          "lon": 94.85,
+          "coordSource": "override"
+        },
+        {
+          "id": "lower-subansiri",
+          "name": "Lower Subansiri",
+          "lat": 27.55,
+          "lon": 93.83,
+          "coordSource": "override"
+        },
+        {
+          "id": "namsai",
+          "name": "Namsai",
+          "lat": 27.66904,
+          "lon": 95.86395,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pakke-kessang",
+          "name": "Pakke Kessang",
+          "lat": 27.05,
+          "lon": 93.18,
+          "coordSource": "override"
+        },
+        {
+          "id": "papum-pare",
+          "name": "Papum Pare",
+          "lat": 27.1,
+          "lon": 93.62,
+          "coordSource": "override"
+        },
+        {
+          "id": "shi-yomi",
+          "name": "Shi Yomi",
+          "lat": 28.52999,
+          "lon": 94.37322,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "siang",
+          "name": "Siang",
+          "lat": 28.25,
+          "lon": 94.95,
+          "coordSource": "override"
+        },
+        {
+          "id": "tawang",
+          "name": "Tawang",
+          "lat": 27.57417,
+          "lon": 91.795,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tirap",
+          "name": "Tirap",
+          "lat": 27.16414,
+          "lon": 95.78127,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "upper-siang",
+          "name": "Upper Siang",
+          "lat": 28.6,
+          "lon": 95,
+          "coordSource": "override"
+        },
+        {
+          "id": "upper-subansiri",
+          "name": "Upper Subansiri",
+          "lat": 28,
+          "lon": 94.13,
+          "coordSource": "override"
+        },
+        {
+          "id": "west-kameng",
+          "name": "West Kameng",
+          "lat": 27.35,
+          "lon": 92.42,
+          "coordSource": "override"
+        },
+        {
+          "id": "west-siang",
+          "name": "West Siang",
+          "lat": 28.17,
+          "lon": 94.67,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "assam": {
+      "name": "Assam",
+      "districts": [
+        {
+          "id": "bajali",
+          "name": "Bajali",
+          "lat": 26.51143,
+          "lon": 91.18017,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "baksa",
+          "name": "Baksa",
+          "lat": 26.5792,
+          "lon": 91.4261,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "barpeta",
+          "name": "Barpeta",
+          "lat": 26.32293,
+          "lon": 91.00632,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "biswanath",
+          "name": "Biswanath",
+          "lat": 26.72577,
+          "lon": 93.14659,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bongaigaon",
+          "name": "Bongaigaon",
+          "lat": 26.47703,
+          "lon": 90.55815,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "cachar",
+          "name": "Cachar",
+          "lat": 24.82733,
+          "lon": 92.79787,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "charaideo",
+          "name": "Charaideo",
+          "lat": 27.07344,
+          "lon": 95.02753,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chirang",
+          "name": "Chirang",
+          "lat": 26.55,
+          "lon": 90.5,
+          "coordSource": "override"
+        },
+        {
+          "id": "darrang",
+          "name": "Darrang",
+          "lat": 26.79193,
+          "lon": 91.5094,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dhemaji",
+          "name": "Dhemaji",
+          "lat": 27.48333,
+          "lon": 94.58333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dhubri",
+          "name": "Dhubri",
+          "lat": 26.01856,
+          "lon": 89.98564,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dibrugarh",
+          "name": "Dibrugarh",
+          "lat": 27.47989,
+          "lon": 94.90837,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dima-hasao",
+          "name": "Dima Hasao",
+          "lat": 25.16478,
+          "lon": 93.01744,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "goalpara",
+          "name": "Goalpara",
+          "lat": 26.17668,
+          "lon": 90.62634,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "golaghat",
+          "name": "Golaghat",
+          "lat": 26.51167,
+          "lon": 93.95951,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hailakandi",
+          "name": "Hailakandi",
+          "lat": 24.68394,
+          "lon": 92.56097,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hojai",
+          "name": "Hojai",
+          "lat": 26.00281,
+          "lon": 92.85605,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jorhat",
+          "name": "Jorhat",
+          "lat": 26.75751,
+          "lon": 94.20306,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kamrup",
+          "name": "Kamrup",
+          "lat": 26.18491,
+          "lon": 91.6786,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kamrup-metro",
+          "name": "Kamrup Metro",
+          "lat": 26.1844,
+          "lon": 91.7458,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "karbi-anglong",
+          "name": "Karbi Anglong",
+          "lat": 25.84341,
+          "lon": 93.43116,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kokrajhar",
+          "name": "Kokrajhar",
+          "lat": 26.40107,
+          "lon": 90.27286,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lakhimpur",
+          "name": "Lakhimpur",
+          "lat": 27.23517,
+          "lon": 94.10357,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "majuli",
+          "name": "Majuli",
+          "lat": 26.95,
+          "lon": 94.16667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "marigaon",
+          "name": "Marigaon",
+          "lat": 26.24908,
+          "lon": 92.34764,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nagaon",
+          "name": "Nagaon",
+          "lat": 26.35,
+          "lon": 92.66667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nalbari",
+          "name": "Nalbari",
+          "lat": 26.43937,
+          "lon": 91.44041,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sivasagar",
+          "name": "Sivasagar",
+          "lat": 26.98427,
+          "lon": 94.63784,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sonitpur",
+          "name": "Sonitpur",
+          "lat": 26.78196,
+          "lon": 92.44907,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-salmara-mancachar",
+          "name": "South Salmara Mancachar",
+          "lat": 25.70986,
+          "lon": 89.90078,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sribhumi",
+          "name": "Sribhumi",
+          "lat": 24.86919,
+          "lon": 92.35543,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tamulpur",
+          "name": "Tamulpur",
+          "lat": 26.61673,
+          "lon": 91.57369,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tinsukia",
+          "name": "Tinsukia",
+          "lat": 27.48905,
+          "lon": 95.35992,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "udalguri",
+          "name": "Udalguri",
+          "lat": 26.75367,
+          "lon": 92.10215,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-karbi-anglong",
+          "name": "West Karbi Anglong",
+          "lat": 25.93354,
+          "lon": 92.61656,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "chandigarh": {
+      "name": "Chandigarh",
+      "districts": [
+        {
+          "id": "chandigarh",
+          "name": "Chandigarh",
+          "lat": 30.73629,
+          "lon": 76.7884,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "dadra-nagar-haveli": {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "districts": [
+        {
+          "id": "dadra-and-nagar-haveli",
+          "name": "Dadra And Nagar Haveli",
+          "lat": 20.27386,
+          "lon": 72.99673,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "daman",
+          "name": "Daman",
+          "lat": 20.41431,
+          "lon": 72.83236,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "diu",
+          "name": "Diu",
+          "lat": 20.71405,
+          "lon": 70.98224,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "delhi": {
+      "name": "Delhi",
+      "districts": [
+        {
+          "id": "central",
+          "name": "Central",
+          "lat": 28.6444,
+          "lon": 77.2405,
+          "coordSource": "override"
+        },
+        {
+          "id": "central-north",
+          "name": "Central North",
+          "lat": 28.68045,
+          "lon": 77.22633,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "east",
+          "name": "East",
+          "lat": 28.64123,
+          "lon": 77.29233,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "new-delhi",
+          "name": "New Delhi",
+          "lat": 28.62137,
+          "lon": 77.2148,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north",
+          "name": "North",
+          "lat": 28.85267,
+          "lon": 77.09288,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north-east",
+          "name": "North East",
+          "lat": 28.67082,
+          "lon": 77.27208,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north-west",
+          "name": "North West",
+          "lat": 28.73675,
+          "lon": 77.00516,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "old-delhi",
+          "name": "Old Delhi",
+          "lat": 28.65195,
+          "lon": 77.23149,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "outer-north",
+          "name": "Outer North",
+          "lat": 28.8527,
+          "lon": 77.0931,
+          "coordSource": "override"
+        },
+        {
+          "id": "south",
+          "name": "South",
+          "lat": 28.51893,
+          "lon": 77.21312,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-east",
+          "name": "South East",
+          "lat": 28.57144,
+          "lon": 77.23272,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-west",
+          "name": "South West",
+          "lat": 28.59146,
+          "lon": 77.05313,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west",
+          "name": "West",
+          "lat": 28.6522,
+          "lon": 77.16395,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "goa": {
+      "name": "Goa",
+      "districts": [
+        {
+          "id": "kushavati",
+          "name": "Kushavati",
+          "lat": 15.2167,
+          "lon": 74.0667,
+          "coordSource": "override"
+        },
+        {
+          "id": "north-goa",
+          "name": "North Goa",
+          "lat": 15.4989,
+          "lon": 73.8278,
+          "coordSource": "override"
+        },
+        {
+          "id": "south-goa",
+          "name": "South Goa",
+          "lat": 15.2832,
+          "lon": 73.9862,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "bihar": {
+      "name": "Bihar",
+      "districts": [
+        {
+          "id": "araria",
+          "name": "Araria",
+          "lat": 26.14934,
+          "lon": 87.51323,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "arwal",
+          "name": "Arwal",
+          "lat": 25.24281,
+          "lon": 84.66571,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "aurangabad",
+          "name": "Aurangabad",
+          "lat": 24.75204,
+          "lon": 84.3742,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "banka",
+          "name": "Banka",
+          "lat": 24.88091,
+          "lon": 86.92257,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "begusarai",
+          "name": "Begusarai",
+          "lat": 25.41853,
+          "lon": 86.13389,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhagalpur",
+          "name": "Bhagalpur",
+          "lat": 25.24446,
+          "lon": 86.97183,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhojpur",
+          "name": "Bhojpur",
+          "lat": 25.07294,
+          "lon": 85.53346,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "buxar",
+          "name": "Buxar",
+          "lat": 25.57548,
+          "lon": 83.98043,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "darbhanga",
+          "name": "Darbhanga",
+          "lat": 26.15216,
+          "lon": 85.89707,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gaya",
+          "name": "Gaya",
+          "lat": 24.79686,
+          "lon": 85.00385,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gopalganj",
+          "name": "Gopalganj",
+          "lat": 26.46734,
+          "lon": 84.44041,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jamui",
+          "name": "Jamui",
+          "lat": 24.92606,
+          "lon": 86.22531,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jehanabad",
+          "name": "Jehanabad",
+          "lat": 25.21368,
+          "lon": 84.9871,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kaimur-bhabua",
+          "name": "Kaimur (Bhabua)",
+          "lat": 25.04049,
+          "lon": 83.60749,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "katihar",
+          "name": "Katihar",
+          "lat": 25.53852,
+          "lon": 87.57044,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khagaria",
+          "name": "Khagaria",
+          "lat": 25.5022,
+          "lon": 86.46708,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kishanganj",
+          "name": "Kishanganj",
+          "lat": 26.10224,
+          "lon": 87.95534,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lakhisarai",
+          "name": "Lakhisarai",
+          "lat": 25.1833,
+          "lon": 86.0917,
+          "coordSource": "override"
+        },
+        {
+          "id": "madhepura",
+          "name": "Madhepura",
+          "lat": 25.92127,
+          "lon": 86.79271,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "madhubani",
+          "name": "Madhubani",
+          "lat": 26.35367,
+          "lon": 86.07169,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "munger",
+          "name": "Munger",
+          "lat": 25.37459,
+          "lon": 86.47455,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "muzaffarpur",
+          "name": "Muzaffarpur",
+          "lat": 26.12259,
+          "lon": 85.39055,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nalanda",
+          "name": "Nalanda",
+          "lat": 25.1982,
+          "lon": 85.5149,
+          "coordSource": "override"
+        },
+        {
+          "id": "nawada",
+          "name": "Nawada",
+          "lat": 24.8867,
+          "lon": 85.54364,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pashchim-champaran",
+          "name": "Pashchim Champaran",
+          "lat": 26.8016,
+          "lon": 84.5029,
+          "coordSource": "override"
+        },
+        {
+          "id": "patna",
+          "name": "Patna",
+          "lat": 25.59408,
+          "lon": 85.13563,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "purbi-champaran",
+          "name": "Purbi Champaran",
+          "lat": 26.647,
+          "lon": 84.9089,
+          "coordSource": "override"
+        },
+        {
+          "id": "purnia",
+          "name": "Purnia",
+          "lat": 25.78,
+          "lon": 87.47,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rohtas",
+          "name": "Rohtas",
+          "lat": 24.62978,
+          "lon": 83.92,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "saharsa",
+          "name": "Saharsa",
+          "lat": 25.87498,
+          "lon": 86.59611,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "samastipur",
+          "name": "Samastipur",
+          "lat": 25.86222,
+          "lon": 85.77953,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "saran",
+          "name": "Saran",
+          "lat": 26.00234,
+          "lon": 84.45267,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sheikhpura",
+          "name": "Sheikhpura",
+          "lat": 25.13994,
+          "lon": 85.84096,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sheohar",
+          "name": "Sheohar",
+          "lat": 26.51393,
+          "lon": 85.29341,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sitamarhi",
+          "name": "Sitamarhi",
+          "lat": 26.59357,
+          "lon": 85.4906,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "siwan",
+          "name": "Siwan",
+          "lat": 26.22096,
+          "lon": 84.35609,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "supaul",
+          "name": "Supaul",
+          "lat": 26.11527,
+          "lon": 86.59509,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vaishali",
+          "name": "Vaishali",
+          "lat": 25.99197,
+          "lon": 85.08156,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "chhattisgarh": {
+      "name": "Chhattisgarh",
+      "districts": [
+        {
+          "id": "balod",
+          "name": "Balod",
+          "lat": 20.73081,
+          "lon": 81.20578,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "balodabazar-bhatapara",
+          "name": "Balodabazar-Bhatapara",
+          "lat": 21.6583,
+          "lon": 82.1583,
+          "coordSource": "override"
+        },
+        {
+          "id": "balrampur-ramanujganj",
+          "name": "Balrampur-Ramanujganj",
+          "lat": 23.6167,
+          "lon": 83.6167,
+          "coordSource": "override"
+        },
+        {
+          "id": "bastar",
+          "name": "Bastar",
+          "lat": 19.20306,
+          "lon": 81.92959,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bemetara",
+          "name": "Bemetara",
+          "lat": 21.71556,
+          "lon": 81.53423,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bijapur",
+          "name": "Bijapur",
+          "lat": 18.79387,
+          "lon": 80.81599,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bilaspur",
+          "name": "Bilaspur",
+          "lat": 22.08005,
+          "lon": 82.15543,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dakshin-bastar-dantewada",
+          "name": "Dakshin Bastar Dantewada",
+          "lat": 18.9,
+          "lon": 81.35,
+          "coordSource": "override"
+        },
+        {
+          "id": "dhamtari",
+          "name": "Dhamtari",
+          "lat": 20.70718,
+          "lon": 81.54874,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "durg",
+          "name": "Durg",
+          "lat": 21.19147,
+          "lon": 81.27619,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gariyaband",
+          "name": "Gariyaband",
+          "lat": 20.9667,
+          "lon": 82.0833,
+          "coordSource": "override"
+        },
+        {
+          "id": "gaurela-pendra-marwahi",
+          "name": "Gaurela-Pendra-Marwahi",
+          "lat": 22.84941,
+          "lon": 81.90713,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "janjgir-champa",
+          "name": "Janjgir-Champa",
+          "lat": 22.0167,
+          "lon": 82.5667,
+          "coordSource": "override"
+        },
+        {
+          "id": "jashpur",
+          "name": "Jashpur",
+          "lat": 22.88783,
+          "lon": 84.13864,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kabeerdham",
+          "name": "Kabeerdham",
+          "lat": 22.0167,
+          "lon": 81.25,
+          "coordSource": "override"
+        },
+        {
+          "id": "khairagarh-chhuikhadan-gandai",
+          "name": "Khairagarh-Chhuikhadan-Gandai",
+          "lat": 21.41859,
+          "lon": 80.97942,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kondagaon",
+          "name": "Kondagaon",
+          "lat": 19.59083,
+          "lon": 81.664,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "korba",
+          "name": "Korba",
+          "lat": 22.3458,
+          "lon": 82.69633,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "korea",
+          "name": "Korea",
+          "lat": 23.15,
+          "lon": 83.96667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahasamund",
+          "name": "Mahasamund",
+          "lat": 21.10743,
+          "lon": 82.0948,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "manendragarh-chirmiri-bharatpur-m-c-b",
+          "name": "Manendragarh-Chirmiri-Bharatpur(M C B)",
+          "lat": 23.2167,
+          "lon": 82.2,
+          "coordSource": "override"
+        },
+        {
+          "id": "mohla-manpur-ambagarh-chouki",
+          "name": "Mohla-Manpur-Ambagarh Chouki",
+          "lat": 20.6667,
+          "lon": 80.75,
+          "coordSource": "override"
+        },
+        {
+          "id": "mungeli",
+          "name": "Mungeli",
+          "lat": 22.06566,
+          "lon": 81.68543,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "narayanpur",
+          "name": "Narayanpur",
+          "lat": 19.71794,
+          "lon": 81.24437,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "raigarh",
+          "name": "Raigarh",
+          "lat": 21.89764,
+          "lon": 83.3966,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "raipur",
+          "name": "Raipur",
+          "lat": 21.23333,
+          "lon": 81.63333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajnandgaon",
+          "name": "Rajnandgaon",
+          "lat": 21.1,
+          "lon": 81.0333,
+          "coordSource": "override"
+        },
+        {
+          "id": "sakti",
+          "name": "Sakti",
+          "lat": 22.02662,
+          "lon": 82.96091,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sarangarh-bilaigarh",
+          "name": "Sarangarh-Bilaigarh",
+          "lat": 21.58614,
+          "lon": 83.0785,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sukma",
+          "name": "Sukma",
+          "lat": 18.39014,
+          "lon": 81.65941,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "surajpur",
+          "name": "Surajpur",
+          "lat": 23.21347,
+          "lon": 82.86836,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "surguja",
+          "name": "Surguja",
+          "lat": 22.41798,
+          "lon": 82.46992,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "uttar-bastar-kanker",
+          "name": "Uttar Bastar Kanker",
+          "lat": 20.2719,
+          "lon": 81.4931,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "haryana": {
+      "name": "Haryana",
+      "districts": [
+        {
+          "id": "ambala",
+          "name": "Ambala",
+          "lat": 30.36099,
+          "lon": 76.79782,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhiwani",
+          "name": "Bhiwani",
+          "lat": 28.79304,
+          "lon": 76.13968,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "charkhi-dadri",
+          "name": "Charkhi Dadri",
+          "lat": 28.59166,
+          "lon": 76.27161,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "faridabad",
+          "name": "Faridabad",
+          "lat": 28.41124,
+          "lon": 77.31316,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "fatehabad",
+          "name": "Fatehabad",
+          "lat": 29.51525,
+          "lon": 75.45554,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gurugram",
+          "name": "Gurugram",
+          "lat": 28.4601,
+          "lon": 77.02635,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hansi",
+          "name": "Hansi",
+          "lat": 29.10239,
+          "lon": 75.96253,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hisar",
+          "name": "Hisar",
+          "lat": 29.15394,
+          "lon": 75.72294,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhajjar",
+          "name": "Jhajjar",
+          "lat": 28.6063,
+          "lon": 76.6565,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jind",
+          "name": "Jind",
+          "lat": 29.31577,
+          "lon": 76.31502,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kaithal",
+          "name": "Kaithal",
+          "lat": 29.80153,
+          "lon": 76.39959,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "karnal",
+          "name": "Karnal",
+          "lat": 29.69197,
+          "lon": 76.98448,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kurukshetra",
+          "name": "Kurukshetra",
+          "lat": 29.9657,
+          "lon": 76.837,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahendragarh",
+          "name": "Mahendragarh",
+          "lat": 28.26935,
+          "lon": 76.15253,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nuh",
+          "name": "Nuh",
+          "lat": 28.10296,
+          "lon": 77.00144,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "palwal",
+          "name": "Palwal",
+          "lat": 28.14469,
+          "lon": 77.32546,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "panchkula",
+          "name": "Panchkula",
+          "lat": 30.69461,
+          "lon": 76.8504,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "panipat",
+          "name": "Panipat",
+          "lat": 29.38747,
+          "lon": 76.96825,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rewari",
+          "name": "Rewari",
+          "lat": 28.199,
+          "lon": 76.6183,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rohtak",
+          "name": "Rohtak",
+          "lat": 28.89447,
+          "lon": 76.58917,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sirsa",
+          "name": "Sirsa",
+          "lat": 29.53489,
+          "lon": 75.02898,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sonipat",
+          "name": "Sonipat",
+          "lat": 28.99478,
+          "lon": 77.01937,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "yamunanagar",
+          "name": "Yamunanagar",
+          "lat": 30.12796,
+          "lon": 77.28371,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "jammu-kashmir": {
+      "name": "Jammu and Kashmir",
+      "districts": [
+        {
+          "id": "anantnag",
+          "name": "Anantnag",
+          "lat": 33.73068,
+          "lon": 75.15418,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bandipora",
+          "name": "Bandipora",
+          "lat": 34.42,
+          "lon": 74.64,
+          "coordSource": "override"
+        },
+        {
+          "id": "baramulla",
+          "name": "Baramulla",
+          "lat": 34.2,
+          "lon": 74.35,
+          "coordSource": "override"
+        },
+        {
+          "id": "budgam",
+          "name": "Budgam",
+          "lat": 34.02,
+          "lon": 74.72,
+          "coordSource": "override"
+        },
+        {
+          "id": "doda",
+          "name": "Doda",
+          "lat": 33.14916,
+          "lon": 75.54746,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ganderbal",
+          "name": "Ganderbal",
+          "lat": 34.22619,
+          "lon": 74.77478,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jammu",
+          "name": "Jammu",
+          "lat": 32.73528,
+          "lon": 74.86167,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kathua",
+          "name": "Kathua",
+          "lat": 32.36941,
+          "lon": 75.52539,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kishtwar",
+          "name": "Kishtwar",
+          "lat": 33.31346,
+          "lon": 75.76726,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kulgam",
+          "name": "Kulgam",
+          "lat": 33.64456,
+          "lon": 75.01923,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kupwara",
+          "name": "Kupwara",
+          "lat": 34.03056,
+          "lon": 74.26417,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "poonch",
+          "name": "Poonch",
+          "lat": 33.77033,
+          "lon": 74.09254,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pulwama",
+          "name": "Pulwama",
+          "lat": 33.87405,
+          "lon": 74.89955,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajouri",
+          "name": "Rajouri",
+          "lat": 33.3779,
+          "lon": 74.3152,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ramban",
+          "name": "Ramban",
+          "lat": 33.24278,
+          "lon": 75.23513,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "reasi",
+          "name": "Reasi",
+          "lat": 33.08115,
+          "lon": 74.83242,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "samba",
+          "name": "Samba",
+          "lat": 32.56245,
+          "lon": 75.11993,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shopian",
+          "name": "Shopian",
+          "lat": 33.72323,
+          "lon": 74.82615,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "srinagar",
+          "name": "Srinagar",
+          "lat": 34.08565,
+          "lon": 74.80555,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "udhampur",
+          "name": "Udhampur",
+          "lat": 32.92431,
+          "lon": 75.13573,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "gujarat": {
+      "name": "Gujarat",
+      "districts": [
+        {
+          "id": "ahmedabad",
+          "name": "Ahmedabad",
+          "lat": 23.02579,
+          "lon": 72.58727,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "amreli",
+          "name": "Amreli",
+          "lat": 21.59983,
+          "lon": 71.21169,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "anand",
+          "name": "Anand",
+          "lat": 22.55251,
+          "lon": 72.9552,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "arvalli",
+          "name": "Arvalli",
+          "lat": 23.5333,
+          "lon": 73.2667,
+          "coordSource": "override"
+        },
+        {
+          "id": "banas-kantha",
+          "name": "Banas Kantha",
+          "lat": 24.17128,
+          "lon": 72.43827,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bharuch",
+          "name": "Bharuch",
+          "lat": 21.69482,
+          "lon": 72.9805,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhavnagar",
+          "name": "Bhavnagar",
+          "lat": 21.76287,
+          "lon": 72.15331,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "botad",
+          "name": "Botad",
+          "lat": 22.16917,
+          "lon": 71.66671,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chhotaudepur",
+          "name": "Chhotaudepur",
+          "lat": 22.30401,
+          "lon": 74.0158,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dahod",
+          "name": "Dahod",
+          "lat": 22.8333,
+          "lon": 74.25,
+          "coordSource": "override"
+        },
+        {
+          "id": "dangs",
+          "name": "Dangs",
+          "lat": 20.75718,
+          "lon": 73.68626,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "devbhumi-dwarka",
+          "name": "Devbhumi Dwarka",
+          "lat": 22.20685,
+          "lon": 69.65031,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gandhinagar",
+          "name": "Gandhinagar",
+          "lat": 23.21667,
+          "lon": 72.68333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gir-somnath",
+          "name": "Gir Somnath",
+          "lat": 20.9077,
+          "lon": 70.36786,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jamnagar",
+          "name": "Jamnagar",
+          "lat": 22.47292,
+          "lon": 70.06673,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "junagadh",
+          "name": "Junagadh",
+          "lat": 21.51966,
+          "lon": 70.45981,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kachchh",
+          "name": "Kachchh",
+          "lat": 23.25,
+          "lon": 69.6667,
+          "coordSource": "override"
+        },
+        {
+          "id": "kheda",
+          "name": "Kheda",
+          "lat": 22.75218,
+          "lon": 72.68533,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahesana",
+          "name": "Mahesana",
+          "lat": 23.59864,
+          "lon": 72.38472,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahisagar",
+          "name": "Mahisagar",
+          "lat": 23.1333,
+          "lon": 73.6167,
+          "coordSource": "override"
+        },
+        {
+          "id": "morbi",
+          "name": "Morbi",
+          "lat": 22.8167,
+          "lon": 70.8333,
+          "coordSource": "override"
+        },
+        {
+          "id": "narmada",
+          "name": "Narmada",
+          "lat": 21.8667,
+          "lon": 73.5,
+          "coordSource": "override"
+        },
+        {
+          "id": "navsari",
+          "name": "Navsari",
+          "lat": 20.94237,
+          "lon": 72.92467,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "panch-mahals",
+          "name": "Panch Mahals",
+          "lat": 22.77547,
+          "lon": 73.61488,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "patan",
+          "name": "Patan",
+          "lat": 23.8507,
+          "lon": 72.12963,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "porbandar",
+          "name": "Porbandar",
+          "lat": 21.64219,
+          "lon": 69.60929,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajkot",
+          "name": "Rajkot",
+          "lat": 22.29161,
+          "lon": 70.79322,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sabar-kantha",
+          "name": "Sabar Kantha",
+          "lat": 23.59893,
+          "lon": 72.96602,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "surat",
+          "name": "Surat",
+          "lat": 21.19594,
+          "lon": 72.83023,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "surendranagar",
+          "name": "Surendranagar",
+          "lat": 22.72706,
+          "lon": 71.64856,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tapi",
+          "name": "Tapi",
+          "lat": 21.3167,
+          "lon": 73.4333,
+          "coordSource": "override"
+        },
+        {
+          "id": "vadodara",
+          "name": "Vadodara",
+          "lat": 22.29941,
+          "lon": 73.20812,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "valsad",
+          "name": "Valsad",
+          "lat": 20.61013,
+          "lon": 72.93428,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vav-tharad",
+          "name": "Vav-Tharad",
+          "lat": 24.39,
+          "lon": 71.63,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "jharkhand": {
+      "name": "Jharkhand",
+      "districts": [
+        {
+          "id": "bokaro",
+          "name": "Bokaro",
+          "lat": 23.66934,
+          "lon": 86.15161,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chatra",
+          "name": "Chatra",
+          "lat": 24.20645,
+          "lon": 84.87085,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "deoghar",
+          "name": "Deoghar",
+          "lat": 24.48983,
+          "lon": 86.69902,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dhanbad",
+          "name": "Dhanbad",
+          "lat": 23.79759,
+          "lon": 86.42992,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dumka",
+          "name": "Dumka",
+          "lat": 24.26778,
+          "lon": 87.24855,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "east-singhbum",
+          "name": "East Singhbum",
+          "lat": 22.8,
+          "lon": 86.2,
+          "coordSource": "override"
+        },
+        {
+          "id": "garhwa",
+          "name": "Garhwa",
+          "lat": 24.16002,
+          "lon": 83.80755,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "giridih",
+          "name": "Giridih",
+          "lat": 24.18622,
+          "lon": 86.30875,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "godda",
+          "name": "Godda",
+          "lat": 24.827,
+          "lon": 87.2125,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gumla",
+          "name": "Gumla",
+          "lat": 23.04268,
+          "lon": 84.54429,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hazaribagh",
+          "name": "Hazaribagh",
+          "lat": 23.99241,
+          "lon": 85.36162,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jamtara",
+          "name": "Jamtara",
+          "lat": 23.963,
+          "lon": 86.80285,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khunti",
+          "name": "Khunti",
+          "lat": 23.07602,
+          "lon": 85.27818,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "koderma",
+          "name": "Koderma",
+          "lat": 24.4667,
+          "lon": 85.6,
+          "coordSource": "override"
+        },
+        {
+          "id": "latehar",
+          "name": "Latehar",
+          "lat": 23.74423,
+          "lon": 84.49984,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lohardaga",
+          "name": "Lohardaga",
+          "lat": 23.43305,
+          "lon": 84.67992,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pakur",
+          "name": "Pakur",
+          "lat": 24.63925,
+          "lon": 87.84239,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "palamu",
+          "name": "Palamu",
+          "lat": 23.82945,
+          "lon": 85.96086,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ramgarh",
+          "name": "Ramgarh",
+          "lat": 23.6303,
+          "lon": 85.52156,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ranchi",
+          "name": "Ranchi",
+          "lat": 23.34316,
+          "lon": 85.3094,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sahebganj",
+          "name": "Sahebganj",
+          "lat": 25.25,
+          "lon": 87.65,
+          "coordSource": "override"
+        },
+        {
+          "id": "saraikela-kharsawan",
+          "name": "Saraikela Kharsawan",
+          "lat": 22.7,
+          "lon": 85.9333,
+          "coordSource": "override"
+        },
+        {
+          "id": "simdega",
+          "name": "Simdega",
+          "lat": 22.61523,
+          "lon": 84.50208,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-singhbhum",
+          "name": "West Singhbhum",
+          "lat": 22.55038,
+          "lon": 85.80249,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "kerala": {
+      "name": "Kerala",
+      "districts": [
+        {
+          "id": "alappuzha",
+          "name": "Alappuzha",
+          "lat": 9.49004,
+          "lon": 76.3264,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ernakulam",
+          "name": "Ernakulam",
+          "lat": 9.93988,
+          "lon": 76.26022,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "idukki",
+          "name": "Idukki",
+          "lat": 9.85,
+          "lon": 76.96667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kannur",
+          "name": "Kannur",
+          "lat": 11.86752,
+          "lon": 75.35763,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kasaragod",
+          "name": "Kasaragod",
+          "lat": 12.49838,
+          "lon": 74.98959,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kollam",
+          "name": "Kollam",
+          "lat": 8.88113,
+          "lon": 76.58469,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kottayam",
+          "name": "Kottayam",
+          "lat": 9.58692,
+          "lon": 76.52132,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kozhikode",
+          "name": "Kozhikode",
+          "lat": 11.24802,
+          "lon": 75.7804,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "malappuram",
+          "name": "Malappuram",
+          "lat": 11.04199,
+          "lon": 76.08154,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "palakkad",
+          "name": "Palakkad",
+          "lat": 10.77319,
+          "lon": 76.65366,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pathanamthitta",
+          "name": "Pathanamthitta",
+          "lat": 9.26667,
+          "lon": 76.78333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thiruvananthapuram",
+          "name": "Thiruvananthapuram",
+          "lat": 8.4855,
+          "lon": 76.94924,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thrissur",
+          "name": "Thrissur",
+          "lat": 10.51667,
+          "lon": 76.21667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "wayanad",
+          "name": "Wayanad",
+          "lat": 11.605,
+          "lon": 76.083,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "ladakh": {
+      "name": "Ladakh",
+      "districts": [
+        {
+          "id": "kargil",
+          "name": "Kargil",
+          "lat": 34.55765,
+          "lon": 76.12622,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "leh-ladakh",
+          "name": "Leh Ladakh",
+          "lat": 34.1526,
+          "lon": 77.5771,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "lakshadweep": {
+      "name": "Lakshadweep",
+      "districts": [
+        {
+          "id": "lakshadweep-district",
+          "name": "Lakshadweep District",
+          "lat": 10.92577,
+          "lon": 72.28838,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "karnataka": {
+      "name": "Karnataka",
+      "districts": [
+        {
+          "id": "bagalkote",
+          "name": "Bagalkote",
+          "lat": 16.1833,
+          "lon": 75.7,
+          "coordSource": "override"
+        },
+        {
+          "id": "ballari",
+          "name": "Ballari",
+          "lat": 15.14205,
+          "lon": 76.92398,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "belagavi",
+          "name": "Belagavi",
+          "lat": 15.85212,
+          "lon": 74.50447,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bengaluru-rural",
+          "name": "Bengaluru Rural",
+          "lat": 12.97194,
+          "lon": 77.59369,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bengaluru-south",
+          "name": "Bengaluru South",
+          "lat": 12.9167,
+          "lon": 77.5667,
+          "coordSource": "override"
+        },
+        {
+          "id": "bengaluru-urban",
+          "name": "Bengaluru Urban",
+          "lat": 12.97194,
+          "lon": 77.59369,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bidar",
+          "name": "Bidar",
+          "lat": 17.90802,
+          "lon": 77.51524,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chamarajanagar",
+          "name": "Chamarajanagar",
+          "lat": 11.92312,
+          "lon": 76.93949,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chikkaballapura",
+          "name": "Chikkaballapura",
+          "lat": 13.4333,
+          "lon": 77.7333,
+          "coordSource": "override"
+        },
+        {
+          "id": "chikkamagaluru",
+          "name": "Chikkamagaluru",
+          "lat": 13.32231,
+          "lon": 75.774,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chitradurga",
+          "name": "Chitradurga",
+          "lat": 14.22262,
+          "lon": 76.40038,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dakshina-kannada",
+          "name": "Dakshina Kannada",
+          "lat": 12.91723,
+          "lon": 74.85603,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "davanagere",
+          "name": "Davanagere",
+          "lat": 14.4667,
+          "lon": 75.9167,
+          "coordSource": "override"
+        },
+        {
+          "id": "dharwad",
+          "name": "Dharwad",
+          "lat": 15.46005,
+          "lon": 75.00778,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gadag",
+          "name": "Gadag",
+          "lat": 15.42977,
+          "lon": 75.62971,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hassan",
+          "name": "Hassan",
+          "lat": 13.00715,
+          "lon": 76.0962,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "haveri",
+          "name": "Haveri",
+          "lat": 14.79354,
+          "lon": 75.40448,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kalaburagi",
+          "name": "Kalaburagi",
+          "lat": 17.33583,
+          "lon": 76.83757,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kodagu",
+          "name": "Kodagu",
+          "lat": 13.2996,
+          "lon": 77.70028,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kolar",
+          "name": "Kolar",
+          "lat": 13.13768,
+          "lon": 78.12999,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "koppal",
+          "name": "Koppal",
+          "lat": 15.34522,
+          "lon": 76.15478,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mandya",
+          "name": "Mandya",
+          "lat": 12.5223,
+          "lon": 76.89746,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mysuru",
+          "name": "Mysuru",
+          "lat": 12.29791,
+          "lon": 76.63925,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "raichur",
+          "name": "Raichur",
+          "lat": 16.20546,
+          "lon": 77.35567,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shivamogga",
+          "name": "Shivamogga",
+          "lat": 13.93157,
+          "lon": 75.56791,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tumakuru",
+          "name": "Tumakuru",
+          "lat": 13.34136,
+          "lon": 77.1022,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "udupi",
+          "name": "Udupi",
+          "lat": 13.33467,
+          "lon": 74.74617,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "uttara-kannada",
+          "name": "Uttara Kannada",
+          "lat": 14.81361,
+          "lon": 74.12972,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vijayanagara",
+          "name": "Vijayanagara",
+          "lat": 15.26954,
+          "lon": 76.3871,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vijayapura",
+          "name": "Vijayapura",
+          "lat": 13.29724,
+          "lon": 77.80184,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "yadgir",
+          "name": "Yadgir",
+          "lat": 16.77007,
+          "lon": 77.13755,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "himachal-pradesh": {
+      "name": "Himachal Pradesh",
+      "districts": [
+        {
+          "id": "bilaspur",
+          "name": "Bilaspur",
+          "lat": 31.33027,
+          "lon": 76.75663,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chamba",
+          "name": "Chamba",
+          "lat": 32.55531,
+          "lon": 76.12647,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hamirpur",
+          "name": "Hamirpur",
+          "lat": 31.68411,
+          "lon": 76.52506,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kangra",
+          "name": "Kangra",
+          "lat": 32.09135,
+          "lon": 76.26267,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kinnaur",
+          "name": "Kinnaur",
+          "lat": 31.52105,
+          "lon": 78.3628,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kullu",
+          "name": "Kullu",
+          "lat": 31.95835,
+          "lon": 77.10823,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lahaul-and-spiti",
+          "name": "Lahaul And Spiti",
+          "lat": 32.57,
+          "lon": 77.03,
+          "coordSource": "override"
+        },
+        {
+          "id": "mandi",
+          "name": "Mandi",
+          "lat": 31.71194,
+          "lon": 76.93273,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shimla",
+          "name": "Shimla",
+          "lat": 31.10442,
+          "lon": 77.16662,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sirmaur",
+          "name": "Sirmaur",
+          "lat": 30.56,
+          "lon": 77.3,
+          "coordSource": "override"
+        },
+        {
+          "id": "solan",
+          "name": "Solan",
+          "lat": 30.90908,
+          "lon": 77.10869,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "una",
+          "name": "Una",
+          "lat": 31.46493,
+          "lon": 76.26914,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "manipur": {
+      "name": "Manipur",
+      "districts": [
+        {
+          "id": "bishnupur",
+          "name": "Bishnupur",
+          "lat": 24.62845,
+          "lon": 93.76179,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chandel",
+          "name": "Chandel",
+          "lat": 24.32987,
+          "lon": 94.00379,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "churachandpur",
+          "name": "Churachandpur",
+          "lat": 24.33353,
+          "lon": 93.66999,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "imphal-east",
+          "name": "Imphal East",
+          "lat": 24.8167,
+          "lon": 93.95,
+          "coordSource": "override"
+        },
+        {
+          "id": "imphal-west",
+          "name": "Imphal West",
+          "lat": 24.8,
+          "lon": 93.9333,
+          "coordSource": "override"
+        },
+        {
+          "id": "jiribam",
+          "name": "Jiribam",
+          "lat": 24.80427,
+          "lon": 93.12148,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kakching",
+          "name": "Kakching",
+          "lat": 24.4982,
+          "lon": 93.98126,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kamjong",
+          "name": "Kamjong",
+          "lat": 24.85846,
+          "lon": 94.51549,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kangpokpi",
+          "name": "Kangpokpi",
+          "lat": 25.15273,
+          "lon": 93.97167,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "noney",
+          "name": "Noney",
+          "lat": 24.7833,
+          "lon": 93.5833,
+          "coordSource": "override"
+        },
+        {
+          "id": "pherzawl",
+          "name": "Pherzawl",
+          "lat": 24.26227,
+          "lon": 93.18873,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "senapati",
+          "name": "Senapati",
+          "lat": 25.2667,
+          "lon": 94.0167,
+          "coordSource": "override"
+        },
+        {
+          "id": "tamenglong",
+          "name": "Tamenglong",
+          "lat": 25.0164,
+          "lon": 93.48545,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tengnoupal",
+          "name": "Tengnoupal",
+          "lat": 24.3855,
+          "lon": 94.1472,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thoubal",
+          "name": "Thoubal",
+          "lat": 24.63881,
+          "lon": 93.99639,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ukhrul",
+          "name": "Ukhrul",
+          "lat": 25.11957,
+          "lon": 94.36417,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "meghalaya": {
+      "name": "Meghalaya",
+      "districts": [
+        {
+          "id": "east-garo-hills",
+          "name": "East Garo Hills",
+          "lat": 25.4955,
+          "lon": 90.6168,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "east-jaintia-hills",
+          "name": "East Jaintia Hills",
+          "lat": 25.35776,
+          "lon": 92.36643,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "east-khasi-hills",
+          "name": "East Khasi Hills",
+          "lat": 25.56892,
+          "lon": 91.88313,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "eastern-west-khasi-hills",
+          "name": "Eastern West Khasi Hills",
+          "lat": 25.56165,
+          "lon": 91.63602,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north-garo-hills",
+          "name": "North Garo Hills",
+          "lat": 25.90404,
+          "lon": 90.60747,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ri-bhoi",
+          "name": "Ri Bhoi",
+          "lat": 25.9023,
+          "lon": 91.87694,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-garo-hills",
+          "name": "South Garo Hills",
+          "lat": 25.2,
+          "lon": 90.6333,
+          "coordSource": "override"
+        },
+        {
+          "id": "south-west-garo-hills",
+          "name": "South West Garo Hills",
+          "lat": 25.4623,
+          "lon": 89.93325,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-west-khasi-hills",
+          "name": "South West Khasi Hills",
+          "lat": 25.36226,
+          "lon": 91.45839,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-garo-hills",
+          "name": "West Garo Hills",
+          "lat": 25.51421,
+          "lon": 90.20239,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-jaintia-hills",
+          "name": "West Jaintia Hills",
+          "lat": 25.43596,
+          "lon": 92.19132,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-khasi-hills",
+          "name": "West Khasi Hills",
+          "lat": 25.51704,
+          "lon": 91.26484,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "mizoram": {
+      "name": "Mizoram",
+      "districts": [
+        {
+          "id": "aizawl",
+          "name": "Aizawl",
+          "lat": 23.72894,
+          "lon": 92.71791,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "champhai",
+          "name": "Champhai",
+          "lat": 23.4756,
+          "lon": 93.3282,
+          "coordSource": "override"
+        },
+        {
+          "id": "hnahthial",
+          "name": "Hnahthial",
+          "lat": 22.96611,
+          "lon": 92.92966,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khawzawl",
+          "name": "Khawzawl",
+          "lat": 23.51771,
+          "lon": 93.18886,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kolasib",
+          "name": "Kolasib",
+          "lat": 24.22388,
+          "lon": 92.67869,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lawngtlai",
+          "name": "Lawngtlai",
+          "lat": 22.53254,
+          "lon": 92.89902,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lunglei",
+          "name": "Lunglei",
+          "lat": 22.89247,
+          "lon": 92.74218,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mamit",
+          "name": "Mamit",
+          "lat": 23.92703,
+          "lon": 92.48968,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "saitual",
+          "name": "Saitual",
+          "lat": 23.68307,
+          "lon": 92.96712,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "serchhip",
+          "name": "Serchhip",
+          "lat": 23.29312,
+          "lon": 92.84679,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "siaha",
+          "name": "Siaha",
+          "lat": 22.4833,
+          "lon": 92.9667,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "maharashtra": {
+      "name": "Maharashtra",
+      "districts": [
+        {
+          "id": "ahilyanagar",
+          "name": "Ahilyanagar",
+          "lat": 19.09457,
+          "lon": 74.73843,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "akola",
+          "name": "Akola",
+          "lat": 20.70957,
+          "lon": 76.9981,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "amravati",
+          "name": "Amravati",
+          "lat": 20.93333,
+          "lon": 77.75,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "beed",
+          "name": "Beed",
+          "lat": 18.98921,
+          "lon": 75.75634,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhandara",
+          "name": "Bhandara",
+          "lat": 21.16817,
+          "lon": 79.64885,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "buldhana",
+          "name": "Buldhana",
+          "lat": 20.5333,
+          "lon": 76.1833,
+          "coordSource": "override"
+        },
+        {
+          "id": "chandrapur",
+          "name": "Chandrapur",
+          "lat": 19.95076,
+          "lon": 79.29523,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chhatrapati-sambhajinagar",
+          "name": "Chhatrapati Sambhajinagar",
+          "lat": 19.87757,
+          "lon": 75.34226,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dharashiv",
+          "name": "Dharashiv",
+          "lat": 18.27993,
+          "lon": 76.05633,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dhule",
+          "name": "Dhule",
+          "lat": 20.9013,
+          "lon": 74.77737,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gadchiroli",
+          "name": "Gadchiroli",
+          "lat": 20.18061,
+          "lon": 80.00522,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gondia",
+          "name": "Gondia",
+          "lat": 21.46026,
+          "lon": 80.19205,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hingoli",
+          "name": "Hingoli",
+          "lat": 19.71464,
+          "lon": 77.14238,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalgaon",
+          "name": "Jalgaon",
+          "lat": 21.00292,
+          "lon": 75.56602,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalna",
+          "name": "Jalna",
+          "lat": 19.84102,
+          "lon": 75.88636,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kolhapur",
+          "name": "Kolhapur",
+          "lat": 16.69563,
+          "lon": 74.23167,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "latur",
+          "name": "Latur",
+          "lat": 18.39721,
+          "lon": 76.56784,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mumbai",
+          "name": "Mumbai",
+          "lat": 19.07283,
+          "lon": 72.88261,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mumbai-suburban",
+          "name": "Mumbai Suburban",
+          "lat": 19.07715,
+          "lon": 72.86036,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nagpur",
+          "name": "Nagpur",
+          "lat": 21.14631,
+          "lon": 79.08491,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nanded",
+          "name": "Nanded",
+          "lat": 19.16023,
+          "lon": 77.31497,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nandurbar",
+          "name": "Nandurbar",
+          "lat": 21.36671,
+          "lon": 74.24051,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nashik",
+          "name": "Nashik",
+          "lat": 19.99727,
+          "lon": 73.79096,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "palghar",
+          "name": "Palghar",
+          "lat": 19.69693,
+          "lon": 72.76543,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "parbhani",
+          "name": "Parbhani",
+          "lat": 19.26855,
+          "lon": 76.77081,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pune",
+          "name": "Pune",
+          "lat": 18.51957,
+          "lon": 73.85535,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "raigad",
+          "name": "Raigad",
+          "lat": 18.5167,
+          "lon": 73.1833,
+          "coordSource": "override"
+        },
+        {
+          "id": "ratnagiri",
+          "name": "Ratnagiri",
+          "lat": 16.99154,
+          "lon": 73.31022,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sangli",
+          "name": "Sangli",
+          "lat": 16.85438,
+          "lon": 74.56417,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "satara",
+          "name": "Satara",
+          "lat": 17.68589,
+          "lon": 73.99333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sindhudurg",
+          "name": "Sindhudurg",
+          "lat": 15.99894,
+          "lon": 73.5347,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "solapur",
+          "name": "Solapur",
+          "lat": 17.67152,
+          "lon": 75.91044,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thane",
+          "name": "Thane",
+          "lat": 19.19704,
+          "lon": 72.96355,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "wardha",
+          "name": "Wardha",
+          "lat": 20.73933,
+          "lon": 78.59784,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "washim",
+          "name": "Washim",
+          "lat": 20.11128,
+          "lon": 77.133,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "yavatmal",
+          "name": "Yavatmal",
+          "lat": 20.39324,
+          "lon": 78.13201,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "nagaland": {
+      "name": "Nagaland",
+      "districts": [
+        {
+          "id": "chumoukedima",
+          "name": "Chumoukedima",
+          "lat": 25.79,
+          "lon": 93.77,
+          "coordSource": "override"
+        },
+        {
+          "id": "dimapur",
+          "name": "Dimapur",
+          "lat": 25.91174,
+          "lon": 93.7217,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kiphire",
+          "name": "Kiphire",
+          "lat": 25.86785,
+          "lon": 94.78572,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kohima",
+          "name": "Kohima",
+          "lat": 25.67467,
+          "lon": 94.11099,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "longleng",
+          "name": "Longleng",
+          "lat": 26.48989,
+          "lon": 94.81772,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "meluri",
+          "name": "Meluri",
+          "lat": 25.67511,
+          "lon": 94.61951,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mokokchung",
+          "name": "Mokokchung",
+          "lat": 26.3248,
+          "lon": 94.51834,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mon",
+          "name": "Mon",
+          "lat": 26.73583,
+          "lon": 95.05841,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "niuland",
+          "name": "Niuland",
+          "lat": 25.90758,
+          "lon": 93.98774,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "noklak",
+          "name": "Noklak",
+          "lat": 26.19845,
+          "lon": 95.01658,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "peren",
+          "name": "Peren",
+          "lat": 25.56743,
+          "lon": 93.76056,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "phek",
+          "name": "Phek",
+          "lat": 25.67,
+          "lon": 94.48,
+          "coordSource": "override"
+        },
+        {
+          "id": "shamator",
+          "name": "Shamator",
+          "lat": 25.98,
+          "lon": 94.88,
+          "coordSource": "override"
+        },
+        {
+          "id": "tseminyu",
+          "name": "Tseminyu",
+          "lat": 25.92474,
+          "lon": 94.21615,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tuensang",
+          "name": "Tuensang",
+          "lat": 26.26704,
+          "lon": 94.82415,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "wokha",
+          "name": "Wokha",
+          "lat": 26.09717,
+          "lon": 94.25817,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "zunheboto",
+          "name": "Zunheboto",
+          "lat": 25.96667,
+          "lon": 94.51667,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "puducherry": {
+      "name": "Puducherry",
+      "districts": [
+        {
+          "id": "karaikal",
+          "name": "Karaikal",
+          "lat": 10.91667,
+          "lon": 79.83333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "puducherry",
+          "name": "Puducherry",
+          "lat": 11.93381,
+          "lon": 79.82979,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "punjab": {
+      "name": "Punjab",
+      "districts": [
+        {
+          "id": "amritsar",
+          "name": "Amritsar",
+          "lat": 31.62234,
+          "lon": 74.87534,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "barnala",
+          "name": "Barnala",
+          "lat": 30.37451,
+          "lon": 75.5487,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bathinda",
+          "name": "Bathinda",
+          "lat": 30.20747,
+          "lon": 74.93893,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "faridkot",
+          "name": "Faridkot",
+          "lat": 30.67399,
+          "lon": 74.75579,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "fatehgarh-sahib",
+          "name": "Fatehgarh Sahib",
+          "lat": 30.65,
+          "lon": 76.4,
+          "coordSource": "override"
+        },
+        {
+          "id": "fazilka",
+          "name": "Fazilka",
+          "lat": 30.40207,
+          "lon": 74.02836,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ferozepur",
+          "name": "Ferozepur",
+          "lat": 30.92574,
+          "lon": 74.61311,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gurdaspur",
+          "name": "Gurdaspur",
+          "lat": 32.03933,
+          "lon": 75.40318,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hoshiarpur",
+          "name": "Hoshiarpur",
+          "lat": 31.53723,
+          "lon": 75.91269,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalandhar",
+          "name": "Jalandhar",
+          "lat": 31.32556,
+          "lon": 75.57917,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kapurthala",
+          "name": "Kapurthala",
+          "lat": 31.38011,
+          "lon": 75.38105,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ludhiana",
+          "name": "Ludhiana",
+          "lat": 30.91204,
+          "lon": 75.85379,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "malerkotla",
+          "name": "Malerkotla",
+          "lat": 30.52,
+          "lon": 75.88,
+          "coordSource": "override"
+        },
+        {
+          "id": "mansa",
+          "name": "Mansa",
+          "lat": 29.98844,
+          "lon": 75.40167,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "moga",
+          "name": "Moga",
+          "lat": 30.81383,
+          "lon": 75.16878,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pathankot",
+          "name": "Pathankot",
+          "lat": 32.27484,
+          "lon": 75.65287,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "patiala",
+          "name": "Patiala",
+          "lat": 30.33625,
+          "lon": 76.3922,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rupnagar",
+          "name": "Rupnagar",
+          "lat": 30.21013,
+          "lon": 73.99427,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "s-a-s-nagar",
+          "name": "S.A.S Nagar",
+          "lat": 30.67995,
+          "lon": 76.72211,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sangrur",
+          "name": "Sangrur",
+          "lat": 30.24506,
+          "lon": 75.84488,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shahid-bhagat-singh-nagar",
+          "name": "Shahid Bhagat Singh Nagar",
+          "lat": 31.13,
+          "lon": 76.12,
+          "coordSource": "override"
+        },
+        {
+          "id": "sri-muktsar-sahib",
+          "name": "Sri Muktsar Sahib",
+          "lat": 30.48,
+          "lon": 74.52,
+          "coordSource": "override"
+        },
+        {
+          "id": "tarn-taran",
+          "name": "Tarn Taran",
+          "lat": 31.45191,
+          "lon": 74.92777,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "madhya-pradesh": {
+      "name": "Madhya Pradesh",
+      "districts": [
+        {
+          "id": "agar-malwa",
+          "name": "Agar-Malwa",
+          "lat": 23.71177,
+          "lon": 76.01571,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "alirajpur",
+          "name": "Alirajpur",
+          "lat": 22.30393,
+          "lon": 74.35568,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "anuppur",
+          "name": "Anuppur",
+          "lat": 23.10344,
+          "lon": 81.69083,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ashoknagar",
+          "name": "Ashoknagar",
+          "lat": 24.57578,
+          "lon": 77.73123,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "balaghat",
+          "name": "Balaghat",
+          "lat": 21.8156,
+          "lon": 80.18845,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "barwani",
+          "name": "Barwani",
+          "lat": 22.03232,
+          "lon": 74.89982,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "betul",
+          "name": "Betul",
+          "lat": 21.90056,
+          "lon": 77.90229,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhind",
+          "name": "Bhind",
+          "lat": 26.56671,
+          "lon": 78.78728,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhopal",
+          "name": "Bhopal",
+          "lat": 23.25469,
+          "lon": 77.40289,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "burhanpur",
+          "name": "Burhanpur",
+          "lat": 21.30868,
+          "lon": 76.23026,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chhatarpur",
+          "name": "Chhatarpur",
+          "lat": 24.9177,
+          "lon": 79.58871,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chhindwara",
+          "name": "Chhindwara",
+          "lat": 22.05697,
+          "lon": 78.93958,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "damoh",
+          "name": "Damoh",
+          "lat": 23.83312,
+          "lon": 79.4419,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "datia",
+          "name": "Datia",
+          "lat": 25.67312,
+          "lon": 78.45908,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dewas",
+          "name": "Dewas",
+          "lat": 22.96585,
+          "lon": 76.05526,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dhar",
+          "name": "Dhar",
+          "lat": 22.59373,
+          "lon": 75.29774,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dindori",
+          "name": "Dindori",
+          "lat": 22.94141,
+          "lon": 81.07975,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "guna",
+          "name": "Guna",
+          "lat": 24.64691,
+          "lon": 77.3113,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gwalior",
+          "name": "Gwalior",
+          "lat": 26.22983,
+          "lon": 78.17337,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "harda",
+          "name": "Harda",
+          "lat": 22.34414,
+          "lon": 77.09536,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "indore",
+          "name": "Indore",
+          "lat": 22.71792,
+          "lon": 75.8333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jabalpur",
+          "name": "Jabalpur",
+          "lat": 23.16697,
+          "lon": 79.95006,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhabua",
+          "name": "Jhabua",
+          "lat": 22.76772,
+          "lon": 74.59087,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "katni",
+          "name": "Katni",
+          "lat": 23.8395,
+          "lon": 80.40539,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khandwa-east-nimar",
+          "name": "Khandwa (East Nimar)",
+          "lat": 21.83,
+          "lon": 76.35,
+          "coordSource": "override"
+        },
+        {
+          "id": "khargone-west-nimar",
+          "name": "Khargone (West Nimar)",
+          "lat": 21.82,
+          "lon": 75.6,
+          "coordSource": "override"
+        },
+        {
+          "id": "mauganj",
+          "name": "MAUGANJ",
+          "lat": 24.66721,
+          "lon": 81.87339,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "maihar",
+          "name": "Maihar",
+          "lat": 24.26594,
+          "lon": 80.76063,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mandla",
+          "name": "Mandla",
+          "lat": 22.59879,
+          "lon": 80.37115,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mandsaur",
+          "name": "Mandsaur",
+          "lat": 24.07184,
+          "lon": 75.06986,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "morena",
+          "name": "Morena",
+          "lat": 26.49892,
+          "lon": 77.99534,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "narmadapuram",
+          "name": "Narmadapuram",
+          "lat": 22.74747,
+          "lon": 77.72736,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "narsimhapur",
+          "name": "Narsimhapur",
+          "lat": 22.94936,
+          "lon": 79.18357,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "neemuch",
+          "name": "Neemuch",
+          "lat": 24.47,
+          "lon": 74.87,
+          "coordSource": "override"
+        },
+        {
+          "id": "niwari",
+          "name": "Niwari",
+          "lat": 24.03965,
+          "lon": 79.17358,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pandhurna",
+          "name": "Pandhurna",
+          "lat": 21.59556,
+          "lon": 78.52628,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "panna",
+          "name": "Panna",
+          "lat": 24.72094,
+          "lon": 80.18772,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "raisen",
+          "name": "Raisen",
+          "lat": 23.33033,
+          "lon": 77.7811,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajgarh",
+          "name": "Rajgarh",
+          "lat": 24.00826,
+          "lon": 76.7325,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ratlam",
+          "name": "Ratlam",
+          "lat": 23.33033,
+          "lon": 75.04032,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rewa",
+          "name": "Rewa",
+          "lat": 24.53256,
+          "lon": 81.29234,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sagar",
+          "name": "Sagar",
+          "lat": 22.38384,
+          "lon": 79.46607,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "satna",
+          "name": "Satna",
+          "lat": 24.57726,
+          "lon": 80.82719,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sehore",
+          "name": "Sehore",
+          "lat": 23.2,
+          "lon": 77.08333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "seoni",
+          "name": "Seoni",
+          "lat": 22.08503,
+          "lon": 79.55037,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shahdol",
+          "name": "Shahdol",
+          "lat": 23.29356,
+          "lon": 81.3619,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shajapur",
+          "name": "Shajapur",
+          "lat": 23.42637,
+          "lon": 76.27775,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sheopur",
+          "name": "Sheopur",
+          "lat": 25.66472,
+          "lon": 76.69616,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shivpuri",
+          "name": "Shivpuri",
+          "lat": 25.42378,
+          "lon": 77.66223,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sidhi",
+          "name": "Sidhi",
+          "lat": 24.4038,
+          "lon": 81.87954,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "singrauli",
+          "name": "Singrauli",
+          "lat": 24.19973,
+          "lon": 82.67535,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tikamgarh",
+          "name": "Tikamgarh",
+          "lat": 24.74327,
+          "lon": 78.83061,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ujjain",
+          "name": "Ujjain",
+          "lat": 23.18239,
+          "lon": 75.77643,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "umaria",
+          "name": "Umaria",
+          "lat": 23.52473,
+          "lon": 80.83716,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vidisha",
+          "name": "Vidisha",
+          "lat": 23.52604,
+          "lon": 77.81092,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "odisha": {
+      "name": "Odisha",
+      "districts": [
+        {
+          "id": "angul",
+          "name": "Angul",
+          "lat": 20.8409,
+          "lon": 85.1019,
+          "coordSource": "override"
+        },
+        {
+          "id": "balangir",
+          "name": "Balangir",
+          "lat": 20.70419,
+          "lon": 83.49029,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "balasore",
+          "name": "Balasore",
+          "lat": 21.49266,
+          "lon": 86.93348,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bargarh",
+          "name": "Bargarh",
+          "lat": 21.3335,
+          "lon": 83.6191,
+          "coordSource": "override"
+        },
+        {
+          "id": "bhadrak",
+          "name": "Bhadrak",
+          "lat": 21.05447,
+          "lon": 86.5156,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "boudh",
+          "name": "Boudh",
+          "lat": 20.8385,
+          "lon": 84.3242,
+          "coordSource": "override"
+        },
+        {
+          "id": "cuttack",
+          "name": "Cuttack",
+          "lat": 20.00608,
+          "lon": 86.2095,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "deogarh",
+          "name": "Deogarh",
+          "lat": 21.5383,
+          "lon": 84.7334,
+          "coordSource": "override"
+        },
+        {
+          "id": "dhenkanal",
+          "name": "Dhenkanal",
+          "lat": 20.65744,
+          "lon": 85.59693,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gajapati",
+          "name": "Gajapati",
+          "lat": 18.7762,
+          "lon": 84.095,
+          "coordSource": "override"
+        },
+        {
+          "id": "ganjam",
+          "name": "Ganjam",
+          "lat": 19.38705,
+          "lon": 85.05079,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jagatsinghpur",
+          "name": "Jagatsinghpur",
+          "lat": 20.2557,
+          "lon": 86.17112,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jajpur",
+          "name": "Jajpur",
+          "lat": 20.84852,
+          "lon": 86.33729,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jharsuguda",
+          "name": "Jharsuguda",
+          "lat": 21.85531,
+          "lon": 84.00698,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kalahandi",
+          "name": "Kalahandi",
+          "lat": 20.13661,
+          "lon": 85.0799,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kandhamal",
+          "name": "Kandhamal",
+          "lat": 20.481,
+          "lon": 84.2306,
+          "coordSource": "override"
+        },
+        {
+          "id": "kendrapara",
+          "name": "Kendrapara",
+          "lat": 20.5017,
+          "lon": 86.4223,
+          "coordSource": "override"
+        },
+        {
+          "id": "kendujhar",
+          "name": "Kendujhar",
+          "lat": 21.6318,
+          "lon": 85.59686,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khordha",
+          "name": "Khordha",
+          "lat": 20.18268,
+          "lon": 85.61629,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "koraput",
+          "name": "Koraput",
+          "lat": 18.81199,
+          "lon": 82.71048,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "malkangiri",
+          "name": "Malkangiri",
+          "lat": 18.36428,
+          "lon": 81.888,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mayurbhanj",
+          "name": "Mayurbhanj",
+          "lat": 21.93458,
+          "lon": 86.72852,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nabarangpur",
+          "name": "Nabarangpur",
+          "lat": 19.23114,
+          "lon": 82.54826,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nayagarh",
+          "name": "Nayagarh",
+          "lat": 20.1288,
+          "lon": 85.0963,
+          "coordSource": "override"
+        },
+        {
+          "id": "nuapada",
+          "name": "Nuapada",
+          "lat": 20.8167,
+          "lon": 82.5333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "puri",
+          "name": "Puri",
+          "lat": 19.79825,
+          "lon": 85.82494,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rayagada",
+          "name": "Rayagada",
+          "lat": 19.17132,
+          "lon": 83.41428,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sambalpur",
+          "name": "Sambalpur",
+          "lat": 21.46527,
+          "lon": 83.97573,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "subarnapur",
+          "name": "Subarnapur",
+          "lat": 20.83333,
+          "lon": 83.91667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sundargarh",
+          "name": "Sundargarh",
+          "lat": 22.1167,
+          "lon": 84.0333,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "sikkim": {
+      "name": "Sikkim",
+      "districts": [
+        {
+          "id": "gangtok",
+          "name": "Gangtok",
+          "lat": 27.32574,
+          "lon": 88.61216,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gyalshing",
+          "name": "Gyalshing",
+          "lat": 27.28952,
+          "lon": 88.25764,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mangan",
+          "name": "Mangan",
+          "lat": 27.50965,
+          "lon": 88.52206,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "namchi",
+          "name": "Namchi",
+          "lat": 27.16494,
+          "lon": 88.3638,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pakyong",
+          "name": "Pakyong",
+          "lat": 27.24184,
+          "lon": 88.59838,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "soreng",
+          "name": "Soreng",
+          "lat": 27.16902,
+          "lon": 88.20263,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "telangana": {
+      "name": "Telangana",
+      "districts": [
+        {
+          "id": "adilabad",
+          "name": "Adilabad",
+          "lat": 19.67203,
+          "lon": 78.5359,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhadradri-kothagudem",
+          "name": "Bhadradri Kothagudem",
+          "lat": 18.04047,
+          "lon": 80.74826,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hanumakonda",
+          "name": "Hanumakonda",
+          "lat": 18.01009,
+          "lon": 79.56936,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hyderabad",
+          "name": "Hyderabad",
+          "lat": 17.38405,
+          "lon": 78.45636,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jagitial",
+          "name": "Jagitial",
+          "lat": 18.79972,
+          "lon": 78.92829,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jangoan",
+          "name": "Jangoan",
+          "lat": 17.72,
+          "lon": 79.18,
+          "coordSource": "override"
+        },
+        {
+          "id": "jayashankar-bhupalapally",
+          "name": "Jayashankar Bhupalapally",
+          "lat": 18.43,
+          "lon": 79.86,
+          "coordSource": "override"
+        },
+        {
+          "id": "jogulamba-gadwal",
+          "name": "Jogulamba Gadwal",
+          "lat": 16.23504,
+          "lon": 77.79556,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kamareddy",
+          "name": "Kamareddy",
+          "lat": 18.32,
+          "lon": 78.34,
+          "coordSource": "override"
+        },
+        {
+          "id": "karimnagar",
+          "name": "Karimnagar",
+          "lat": 18.43915,
+          "lon": 79.12856,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khammam",
+          "name": "Khammam",
+          "lat": 17.24767,
+          "lon": 80.14368,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kumuram-bheem-asifabad",
+          "name": "Kumuram Bheem Asifabad",
+          "lat": 19.36,
+          "lon": 79.29,
+          "coordSource": "override"
+        },
+        {
+          "id": "mahabubabad",
+          "name": "Mahabubabad",
+          "lat": 17.6,
+          "lon": 80,
+          "coordSource": "override"
+        },
+        {
+          "id": "mahabubnagar",
+          "name": "Mahabubnagar",
+          "lat": 16.74,
+          "lon": 77.98,
+          "coordSource": "override"
+        },
+        {
+          "id": "mancherial",
+          "name": "Mancherial",
+          "lat": 18.87074,
+          "lon": 79.42863,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "medak",
+          "name": "Medak",
+          "lat": 18.04531,
+          "lon": 78.26078,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "medchal-malkajgiri",
+          "name": "Medchal Malkajgiri",
+          "lat": 17.50427,
+          "lon": 78.54263,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mulugu",
+          "name": "Mulugu",
+          "lat": 18.191,
+          "lon": 79.943,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nagarkurnool",
+          "name": "Nagarkurnool",
+          "lat": 16.48,
+          "lon": 78.33,
+          "coordSource": "override"
+        },
+        {
+          "id": "nalgonda",
+          "name": "Nalgonda",
+          "lat": 17.05439,
+          "lon": 79.26707,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "narayanpet",
+          "name": "Narayanpet",
+          "lat": 16.74799,
+          "lon": 77.4954,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nirmal",
+          "name": "Nirmal",
+          "lat": 19.09685,
+          "lon": 78.34407,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nizamabad",
+          "name": "Nizamabad",
+          "lat": 18.67154,
+          "lon": 78.0988,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "peddapalli",
+          "name": "Peddapalli",
+          "lat": 18.61357,
+          "lon": 79.37442,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajanna-sircilla",
+          "name": "Rajanna Sircilla",
+          "lat": 18.38,
+          "lon": 78.83,
+          "coordSource": "override"
+        },
+        {
+          "id": "ranga-reddy",
+          "name": "Ranga Reddy",
+          "lat": 17.32,
+          "lon": 78.43,
+          "coordSource": "override"
+        },
+        {
+          "id": "sangareddy",
+          "name": "Sangareddy",
+          "lat": 17.62,
+          "lon": 78.08,
+          "coordSource": "override"
+        },
+        {
+          "id": "siddipet",
+          "name": "Siddipet",
+          "lat": 18.10483,
+          "lon": 78.84858,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "suryapet",
+          "name": "Suryapet",
+          "lat": 17.14054,
+          "lon": 79.62045,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vikarabad",
+          "name": "Vikarabad",
+          "lat": 17.3381,
+          "lon": 77.90441,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "wanaparthy",
+          "name": "Wanaparthy",
+          "lat": 16.36738,
+          "lon": 78.06889,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "warangal",
+          "name": "Warangal",
+          "lat": 18,
+          "lon": 79.58333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "yadadri-bhuvanagiri",
+          "name": "Yadadri Bhuvanagiri",
+          "lat": 17.51544,
+          "lon": 78.88563,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "tripura": {
+      "name": "Tripura",
+      "districts": [
+        {
+          "id": "dhalai",
+          "name": "Dhalai",
+          "lat": 23.936,
+          "lon": 91.85436,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gomati",
+          "name": "Gomati",
+          "lat": 23.53333,
+          "lon": 91.48333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khowai",
+          "name": "Khowai",
+          "lat": 24.07964,
+          "lon": 91.59972,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "north-tripura",
+          "name": "North Tripura",
+          "lat": 24.28,
+          "lon": 92.16,
+          "coordSource": "override"
+        },
+        {
+          "id": "sepahijala",
+          "name": "Sepahijala",
+          "lat": 23.60582,
+          "lon": 91.34355,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-tripura",
+          "name": "South Tripura",
+          "lat": 23.16,
+          "lon": 91.46,
+          "coordSource": "override"
+        },
+        {
+          "id": "unakoti",
+          "name": "Unakoti",
+          "lat": 24.33199,
+          "lon": 92.00391,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "west-tripura",
+          "name": "West Tripura",
+          "lat": 23.83,
+          "lon": 91.28,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "rajasthan": {
+      "name": "Rajasthan",
+      "districts": [
+        {
+          "id": "ajmer",
+          "name": "Ajmer",
+          "lat": 26.4521,
+          "lon": 74.63867,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "alwar",
+          "name": "Alwar",
+          "lat": 27.56246,
+          "lon": 76.625,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "balotra",
+          "name": "Balotra",
+          "lat": 25.83242,
+          "lon": 72.24,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "banswara",
+          "name": "Banswara",
+          "lat": 23.54109,
+          "lon": 74.4425,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "baran",
+          "name": "Baran",
+          "lat": 25.1,
+          "lon": 76.51667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "barmer",
+          "name": "Barmer",
+          "lat": 25.74572,
+          "lon": 71.39211,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "beawar",
+          "name": "Beawar",
+          "lat": 26.10119,
+          "lon": 74.32028,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bharatpur",
+          "name": "Bharatpur",
+          "lat": 27.21731,
+          "lon": 77.49009,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhilwara",
+          "name": "Bhilwara",
+          "lat": 25.34707,
+          "lon": 74.64081,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bikaner",
+          "name": "Bikaner",
+          "lat": 28.01762,
+          "lon": 73.31495,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bundi",
+          "name": "Bundi",
+          "lat": 25.43855,
+          "lon": 75.63735,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chittorgarh",
+          "name": "Chittorgarh",
+          "lat": 24.88963,
+          "lon": 74.62403,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "churu",
+          "name": "Churu",
+          "lat": 28.30415,
+          "lon": 74.96718,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dausa",
+          "name": "Dausa",
+          "lat": 26.89,
+          "lon": 76.33584,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "deeg",
+          "name": "Deeg",
+          "lat": 27.47188,
+          "lon": 77.32564,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dholpur",
+          "name": "Dholpur",
+          "lat": 26.69286,
+          "lon": 77.87968,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "didwana-kuchaman",
+          "name": "Didwana-Kuchaman",
+          "lat": 27.40096,
+          "lon": 74.57537,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dungarpur",
+          "name": "Dungarpur",
+          "lat": 23.84306,
+          "lon": 73.71466,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ganganagar",
+          "name": "Ganganagar",
+          "lat": 29.91,
+          "lon": 73.88,
+          "coordSource": "override"
+        },
+        {
+          "id": "hanumangarh",
+          "name": "Hanumangarh",
+          "lat": 29.58182,
+          "lon": 74.32938,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jaipur",
+          "name": "Jaipur",
+          "lat": 26.91962,
+          "lon": 75.78781,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jaisalmer",
+          "name": "Jaisalmer",
+          "lat": 26.91763,
+          "lon": 70.90387,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalore",
+          "name": "Jalore",
+          "lat": 25.34558,
+          "lon": 72.61559,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhalawar",
+          "name": "Jhalawar",
+          "lat": 24.59633,
+          "lon": 76.16499,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhunjhunu",
+          "name": "Jhunjhunu",
+          "lat": 28.12559,
+          "lon": 75.39797,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jodhpur",
+          "name": "Jodhpur",
+          "lat": 26.26841,
+          "lon": 73.00594,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "karauli",
+          "name": "Karauli",
+          "lat": 26.49831,
+          "lon": 77.02755,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "khairthal-tijara",
+          "name": "Khairthal-Tijara",
+          "lat": 27.93411,
+          "lon": 76.85541,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kota",
+          "name": "Kota",
+          "lat": 25.18254,
+          "lon": 75.83907,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kotputli-behror",
+          "name": "Kotputli-Behror",
+          "lat": 27.70207,
+          "lon": 76.19911,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nagaur",
+          "name": "Nagaur",
+          "lat": 27.20201,
+          "lon": 73.73394,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pali",
+          "name": "Pali",
+          "lat": 25.77276,
+          "lon": 73.32335,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "phalodi",
+          "name": "Phalodi",
+          "lat": 27.13102,
+          "lon": 72.36826,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pratapgarh",
+          "name": "Pratapgarh",
+          "lat": 24.03215,
+          "lon": 74.78162,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rajsamand",
+          "name": "Rajsamand",
+          "lat": 25.07145,
+          "lon": 73.8798,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "salumbar",
+          "name": "Salumbar",
+          "lat": 24.13524,
+          "lon": 74.04442,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sawai-madhopur",
+          "name": "Sawai Madhopur",
+          "lat": 26.02301,
+          "lon": 76.34408,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sikar",
+          "name": "Sikar",
+          "lat": 27.61206,
+          "lon": 75.13996,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sirohi",
+          "name": "Sirohi",
+          "lat": 24.88838,
+          "lon": 72.84794,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tonk",
+          "name": "Tonk",
+          "lat": 26.16638,
+          "lon": 75.78824,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "udaipur",
+          "name": "Udaipur",
+          "lat": 24.58584,
+          "lon": 73.71346,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "uttarakhand": {
+      "name": "Uttarakhand",
+      "districts": [
+        {
+          "id": "almora",
+          "name": "Almora",
+          "lat": 29.59713,
+          "lon": 79.65911,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bageshwar",
+          "name": "Bageshwar",
+          "lat": 29.83738,
+          "lon": 79.77161,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chamoli",
+          "name": "Chamoli",
+          "lat": 30.40271,
+          "lon": 79.33303,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "champawat",
+          "name": "Champawat",
+          "lat": 29.33501,
+          "lon": 80.07783,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dehradun",
+          "name": "Dehradun",
+          "lat": 30.32443,
+          "lon": 78.03392,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "haridwar",
+          "name": "Haridwar",
+          "lat": 29.94791,
+          "lon": 78.16025,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nainital",
+          "name": "Nainital",
+          "lat": 29.39743,
+          "lon": 79.44686,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pauri-garhwal",
+          "name": "Pauri Garhwal",
+          "lat": 30.15,
+          "lon": 78.78,
+          "coordSource": "override"
+        },
+        {
+          "id": "pithoragarh",
+          "name": "Pithoragarh",
+          "lat": 29.58349,
+          "lon": 80.20947,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rudraprayag",
+          "name": "Rudraprayag",
+          "lat": 30.28467,
+          "lon": 78.98354,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tehri-garhwal",
+          "name": "Tehri Garhwal",
+          "lat": 30.39086,
+          "lon": 78.4803,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "udham-singh-nagar",
+          "name": "Udham Singh Nagar",
+          "lat": 28.98,
+          "lon": 79.4,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "uttarkashi",
+          "name": "Uttarkashi",
+          "lat": 30.72986,
+          "lon": 78.44342,
+          "coordSource": "geocoder"
+        }
+      ]
+    },
+    "tamil-nadu": {
+      "name": "Tamil Nadu",
+      "districts": [
+        {
+          "id": "ariyalur",
+          "name": "Ariyalur",
+          "lat": 11.13849,
+          "lon": 79.07556,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chengalpattu",
+          "name": "Chengalpattu",
+          "lat": 12.69,
+          "lon": 79.98,
+          "coordSource": "override"
+        },
+        {
+          "id": "chennai",
+          "name": "Chennai",
+          "lat": 13.08784,
+          "lon": 80.27847,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "coimbatore",
+          "name": "Coimbatore",
+          "lat": 11.00555,
+          "lon": 76.96612,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "cuddalore",
+          "name": "Cuddalore",
+          "lat": 11.75617,
+          "lon": 79.76693,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dharmapuri",
+          "name": "Dharmapuri",
+          "lat": 12.1277,
+          "lon": 78.15794,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dindigul",
+          "name": "Dindigul",
+          "lat": 10.36896,
+          "lon": 77.98036,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "erode",
+          "name": "Erode",
+          "lat": 11.3428,
+          "lon": 77.72741,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kallakurichi",
+          "name": "Kallakurichi",
+          "lat": 11.73,
+          "lon": 78.96,
+          "coordSource": "override"
+        },
+        {
+          "id": "kancheepuram",
+          "name": "Kancheepuram",
+          "lat": 12.83,
+          "lon": 79.7,
+          "coordSource": "override"
+        },
+        {
+          "id": "kanniyakumari",
+          "name": "Kanniyakumari",
+          "lat": 8.09008,
+          "lon": 77.53841,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "karur",
+          "name": "Karur",
+          "lat": 10.95771,
+          "lon": 78.08095,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "krishnagiri",
+          "name": "Krishnagiri",
+          "lat": 12.51921,
+          "lon": 78.21382,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "madurai",
+          "name": "Madurai",
+          "lat": 9.919,
+          "lon": 78.11953,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mayiladuthurai",
+          "name": "Mayiladuthurai",
+          "lat": 11.1,
+          "lon": 79.65,
+          "coordSource": "override"
+        },
+        {
+          "id": "nagapattinam",
+          "name": "Nagapattinam",
+          "lat": 10.76377,
+          "lon": 79.84313,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "namakkal",
+          "name": "Namakkal",
+          "lat": 11.22126,
+          "lon": 78.16524,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "perambalur",
+          "name": "Perambalur",
+          "lat": 11.23333,
+          "lon": 78.88333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pudukkottai",
+          "name": "Pudukkottai",
+          "lat": 10.38128,
+          "lon": 78.82141,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ramanathapuram",
+          "name": "Ramanathapuram",
+          "lat": 9.37158,
+          "lon": 78.83077,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ranipet",
+          "name": "Ranipet",
+          "lat": 12.92,
+          "lon": 79.33,
+          "coordSource": "override"
+        },
+        {
+          "id": "salem",
+          "name": "Salem",
+          "lat": 11.65376,
+          "lon": 78.15538,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sivaganga",
+          "name": "Sivaganga",
+          "lat": 9.84701,
+          "lon": 78.48358,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tenkasi",
+          "name": "Tenkasi",
+          "lat": 8.95,
+          "lon": 77.31,
+          "coordSource": "override"
+        },
+        {
+          "id": "thanjavur",
+          "name": "Thanjavur",
+          "lat": 10.78523,
+          "lon": 79.13909,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "the-nilgiris",
+          "name": "The Nilgiris",
+          "lat": 11.41,
+          "lon": 76.7,
+          "coordSource": "override"
+        },
+        {
+          "id": "theni",
+          "name": "Theni",
+          "lat": 10.01115,
+          "lon": 77.47772,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thiruvallur",
+          "name": "Thiruvallur",
+          "lat": 13.14,
+          "lon": 79.91,
+          "coordSource": "override"
+        },
+        {
+          "id": "thiruvarur",
+          "name": "Thiruvarur",
+          "lat": 10.77269,
+          "lon": 79.6368,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "thoothukkudi",
+          "name": "Thoothukkudi",
+          "lat": 8.81,
+          "lon": 78.14,
+          "coordSource": "override"
+        },
+        {
+          "id": "tiruchirappalli",
+          "name": "Tiruchirappalli",
+          "lat": 10.8155,
+          "lon": 78.69651,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tirunelveli",
+          "name": "Tirunelveli",
+          "lat": 8.72742,
+          "lon": 77.6838,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tirupathur",
+          "name": "Tirupathur",
+          "lat": 12.49,
+          "lon": 78.57,
+          "coordSource": "override"
+        },
+        {
+          "id": "tiruppur",
+          "name": "Tiruppur",
+          "lat": 11.62154,
+          "lon": 77.63258,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "tiruvannamalai",
+          "name": "Tiruvannamalai",
+          "lat": 12.22662,
+          "lon": 79.07461,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "vellore",
+          "name": "Vellore",
+          "lat": 12.9184,
+          "lon": 79.13255,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "viluppuram",
+          "name": "Viluppuram",
+          "lat": 11.94,
+          "lon": 79.49,
+          "coordSource": "override"
+        },
+        {
+          "id": "virudhunagar",
+          "name": "Virudhunagar",
+          "lat": 9.58,
+          "lon": 77.96,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "west-bengal": {
+      "name": "West Bengal",
+      "districts": [
+        {
+          "id": "alipurduar",
+          "name": "Alipurduar",
+          "lat": 26.48,
+          "lon": 89.52,
+          "coordSource": "override"
+        },
+        {
+          "id": "bankura",
+          "name": "Bankura",
+          "lat": 23.23241,
+          "lon": 87.0716,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "birbhum",
+          "name": "Birbhum",
+          "lat": 23.9,
+          "lon": 87.53,
+          "coordSource": "override"
+        },
+        {
+          "id": "cooch-behar",
+          "name": "Cooch Behar",
+          "lat": 26.3305,
+          "lon": 89.4672,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "dakshin-dinajpur",
+          "name": "Dakshin Dinajpur",
+          "lat": 25.22,
+          "lon": 88.76,
+          "coordSource": "override"
+        },
+        {
+          "id": "darjeeling",
+          "name": "Darjeeling",
+          "lat": 27.03333,
+          "lon": 88.26667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hooghly",
+          "name": "Hooghly",
+          "lat": 22.90877,
+          "lon": 88.39674,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "howrah",
+          "name": "Howrah",
+          "lat": 22.57688,
+          "lon": 88.31857,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalpaiguri",
+          "name": "Jalpaiguri",
+          "lat": 26.51667,
+          "lon": 88.73333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhargram",
+          "name": "Jhargram",
+          "lat": 22.45384,
+          "lon": 86.99497,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kalimpong",
+          "name": "Kalimpong",
+          "lat": 27.05623,
+          "lon": 88.46207,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kolkata",
+          "name": "Kolkata",
+          "lat": 22.56263,
+          "lon": 88.36304,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "malda",
+          "name": "Malda",
+          "lat": 25.00447,
+          "lon": 88.14573,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "murshidabad",
+          "name": "Murshidabad",
+          "lat": 24.1839,
+          "lon": 88.27171,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "nadia",
+          "name": "Nadia",
+          "lat": 23.4,
+          "lon": 88.5,
+          "coordSource": "override"
+        },
+        {
+          "id": "north-24-parganas",
+          "name": "North 24 Parganas",
+          "lat": 22.72154,
+          "lon": 88.48198,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "paschim-bardhaman",
+          "name": "Paschim Bardhaman",
+          "lat": 23.68333,
+          "lon": 86.98333,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "paschim-medinipur",
+          "name": "Paschim Medinipur",
+          "lat": 22.42114,
+          "lon": 87.32257,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "purba-bardhaman",
+          "name": "Purba Bardhaman",
+          "lat": 23.25572,
+          "lon": 87.85691,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "purba-medinipur",
+          "name": "Purba Medinipur",
+          "lat": 22.30083,
+          "lon": 87.92593,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "purulia",
+          "name": "Purulia",
+          "lat": 23.33062,
+          "lon": 86.36303,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "south-24-parganas",
+          "name": "South 24 Parganas",
+          "lat": 22.53195,
+          "lon": 88.32318,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "uttar-dinajpur",
+          "name": "Uttar Dinajpur",
+          "lat": 25.62,
+          "lon": 88.12,
+          "coordSource": "override"
+        }
+      ]
+    },
+    "uttar-pradesh": {
+      "name": "Uttar Pradesh",
+      "districts": [
+        {
+          "id": "agra",
+          "name": "Agra",
+          "lat": 27.18333,
+          "lon": 78.01667,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "aligarh",
+          "name": "Aligarh",
+          "lat": 27.88145,
+          "lon": 78.07464,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ambedkar-nagar",
+          "name": "Ambedkar Nagar",
+          "lat": 26.45,
+          "lon": 82.68,
+          "coordSource": "override"
+        },
+        {
+          "id": "amethi",
+          "name": "Amethi",
+          "lat": 26.20809,
+          "lon": 81.69294,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "amroha",
+          "name": "Amroha",
+          "lat": 28.90314,
+          "lon": 78.46984,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "auraiya",
+          "name": "Auraiya",
+          "lat": 26.46517,
+          "lon": 79.50918,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ayodhya",
+          "name": "Ayodhya",
+          "lat": 26.79909,
+          "lon": 82.2047,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "azamgarh",
+          "name": "Azamgarh",
+          "lat": 26.06832,
+          "lon": 83.18358,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "baghpat",
+          "name": "Baghpat",
+          "lat": 28.94485,
+          "lon": 77.21865,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bahraich",
+          "name": "Bahraich",
+          "lat": 27.57429,
+          "lon": 81.59474,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ballia",
+          "name": "Ballia",
+          "lat": 25.75666,
+          "lon": 84.1488,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "balrampur",
+          "name": "Balrampur",
+          "lat": 27.42949,
+          "lon": 82.18545,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "banda",
+          "name": "Banda",
+          "lat": 25.47758,
+          "lon": 80.33491,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bara-banki",
+          "name": "Bara Banki",
+          "lat": 26.92384,
+          "lon": 81.17927,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bareilly",
+          "name": "Bareilly",
+          "lat": 28.36678,
+          "lon": 79.43167,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "basti",
+          "name": "Basti",
+          "lat": 26.78817,
+          "lon": 82.71617,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bhadohi",
+          "name": "Bhadohi",
+          "lat": 25.33268,
+          "lon": 82.46637,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bijnor",
+          "name": "Bijnor",
+          "lat": 29.373,
+          "lon": 78.13636,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "budaun",
+          "name": "Budaun",
+          "lat": 28.03811,
+          "lon": 79.12668,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "bulandshahr",
+          "name": "Bulandshahr",
+          "lat": 28.40392,
+          "lon": 77.85773,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chandauli",
+          "name": "Chandauli",
+          "lat": 25.25803,
+          "lon": 83.26825,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "chitrakoot",
+          "name": "Chitrakoot",
+          "lat": 25.21473,
+          "lon": 80.91645,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "deoria",
+          "name": "Deoria",
+          "lat": 26.50167,
+          "lon": 83.77936,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "etah",
+          "name": "Etah",
+          "lat": 27.55879,
+          "lon": 78.65692,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "etawah",
+          "name": "Etawah",
+          "lat": 26.77615,
+          "lon": 79.02133,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "farrukhabad",
+          "name": "Farrukhabad",
+          "lat": 27.39134,
+          "lon": 79.5793,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "fatehpur",
+          "name": "Fatehpur",
+          "lat": 25.92774,
+          "lon": 80.81266,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "firozabad",
+          "name": "Firozabad",
+          "lat": 27.15092,
+          "lon": 78.39781,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gautam-buddha-nagar",
+          "name": "Gautam Buddha Nagar",
+          "lat": 28.53,
+          "lon": 77.39,
+          "coordSource": "override"
+        },
+        {
+          "id": "ghaziabad",
+          "name": "Ghaziabad",
+          "lat": 28.66535,
+          "lon": 77.43915,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "ghazipur",
+          "name": "Ghazipur",
+          "lat": 25.58333,
+          "lon": 83.58526,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gonda",
+          "name": "Gonda",
+          "lat": 27.83126,
+          "lon": 77.87907,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "gorakhpur",
+          "name": "Gorakhpur",
+          "lat": 26.76628,
+          "lon": 83.36889,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hamirpur",
+          "name": "Hamirpur",
+          "lat": 25.9553,
+          "lon": 80.1484,
+          "coordSource": "override"
+        },
+        {
+          "id": "hapur",
+          "name": "Hapur",
+          "lat": 28.72985,
+          "lon": 77.78068,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hardoi",
+          "name": "Hardoi",
+          "lat": 27.39491,
+          "lon": 80.13165,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "hathras",
+          "name": "Hathras",
+          "lat": 27.59551,
+          "lon": 78.05201,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jalaun",
+          "name": "Jalaun",
+          "lat": 26.1451,
+          "lon": 79.3366,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jaunpur",
+          "name": "Jaunpur",
+          "lat": 25.75356,
+          "lon": 82.68689,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "jhansi",
+          "name": "Jhansi",
+          "lat": 25.45887,
+          "lon": 78.57994,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kannauj",
+          "name": "Kannauj",
+          "lat": 27.05524,
+          "lon": 79.9188,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kanpur-dehat",
+          "name": "Kanpur Dehat",
+          "lat": 26.42953,
+          "lon": 82.53431,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kanpur-nagar",
+          "name": "Kanpur Nagar",
+          "lat": 26.45,
+          "lon": 80.33,
+          "coordSource": "override"
+        },
+        {
+          "id": "kasganj",
+          "name": "Kasganj",
+          "lat": 27.80882,
+          "lon": 78.64579,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kaushambi",
+          "name": "Kaushambi",
+          "lat": 25.53,
+          "lon": 81.38,
+          "coordSource": "override"
+        },
+        {
+          "id": "kheri",
+          "name": "Kheri",
+          "lat": 27.90354,
+          "lon": 80.79754,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "kushinagar",
+          "name": "Kushinagar",
+          "lat": 26.74134,
+          "lon": 83.88689,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lalitpur",
+          "name": "Lalitpur",
+          "lat": 24.69007,
+          "lon": 78.41915,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "lucknow",
+          "name": "Lucknow",
+          "lat": 26.83928,
+          "lon": 80.92313,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahoba",
+          "name": "Mahoba",
+          "lat": 25.2905,
+          "lon": 79.87533,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mahrajganj",
+          "name": "Mahrajganj",
+          "lat": 27.15,
+          "lon": 83.56,
+          "coordSource": "override"
+        },
+        {
+          "id": "mainpuri",
+          "name": "Mainpuri",
+          "lat": 27.22857,
+          "lon": 79.02882,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mathura",
+          "name": "Mathura",
+          "lat": 27.5035,
+          "lon": 77.67215,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mau",
+          "name": "Mau",
+          "lat": 25.94167,
+          "lon": 83.56111,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "meerut",
+          "name": "Meerut",
+          "lat": 28.98002,
+          "lon": 77.70636,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "mirzapur",
+          "name": "Mirzapur",
+          "lat": 25.1449,
+          "lon": 82.56534,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "moradabad",
+          "name": "Moradabad",
+          "lat": 28.83893,
+          "lon": 78.77684,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "muzaffarnagar",
+          "name": "Muzaffarnagar",
+          "lat": 29.47091,
+          "lon": 77.70332,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pilibhit",
+          "name": "Pilibhit",
+          "lat": 28.63124,
+          "lon": 79.80436,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "pratapgarh",
+          "name": "Pratapgarh",
+          "lat": 25.89509,
+          "lon": 81.9424,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "prayagraj",
+          "name": "Prayagraj",
+          "lat": 25.44478,
+          "lon": 81.84322,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rae-bareli",
+          "name": "Rae Bareli",
+          "lat": 26.2309,
+          "lon": 81.23315,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "rampur",
+          "name": "Rampur",
+          "lat": 28.81014,
+          "lon": 79.02699,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "saharanpur",
+          "name": "Saharanpur",
+          "lat": 29.9679,
+          "lon": 77.54522,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sambhal",
+          "name": "Sambhal",
+          "lat": 28.39502,
+          "lon": 78.62659,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sant-kabir-nagar",
+          "name": "Sant Kabir Nagar",
+          "lat": 26.77268,
+          "lon": 83.07179,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shahjahanpur",
+          "name": "Shahjahanpur",
+          "lat": 27.88165,
+          "lon": 79.90918,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shamli",
+          "name": "Shamli",
+          "lat": 29.4497,
+          "lon": 77.30959,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "shrawasti",
+          "name": "Shrawasti",
+          "lat": 27.70283,
+          "lon": 81.9343,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "siddharthnagar",
+          "name": "Siddharthnagar",
+          "lat": 25.06128,
+          "lon": 82.66769,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sitapur",
+          "name": "Sitapur",
+          "lat": 27.56192,
+          "lon": 80.68265,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "sonbhadra",
+          "name": "Sonbhadra",
+          "lat": 24.68,
+          "lon": 83.07,
+          "coordSource": "override"
+        },
+        {
+          "id": "sultanpur",
+          "name": "Sultanpur",
+          "lat": 26.25788,
+          "lon": 82.07269,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "unnao",
+          "name": "Unnao",
+          "lat": 26.54706,
+          "lon": 80.48781,
+          "coordSource": "geocoder"
+        },
+        {
+          "id": "varanasi",
+          "name": "Varanasi",
+          "lat": 25.31668,
+          "lon": 83.01041,
+          "coordSource": "geocoder"
+        }
+      ]
+    }
+  }
+}
