@@ -11,6 +11,8 @@ ClearView learns one business through a short conversation and its own Excel/CSV
 
 ## Run it (Docker, recommended)
 
+> Setting up on a new computer? Follow **[SETUP.md](SETUP.md)** for step-by-step instructions for Windows, macOS and Linux, plus troubleshooting.
+
 You need Docker Desktop (Windows/macOS) or Docker Engine + Compose (Linux).
 
 ```bash
