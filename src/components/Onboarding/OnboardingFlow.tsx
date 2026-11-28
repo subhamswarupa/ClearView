@@ -321,17 +321,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     if (saved) {
       try { return JSON.parse(saved); } catch { /* ignore */ }
     }
-    // Nothing is preloaded: the upload step stages files locally and does not
-    // write to PostgreSQL, so pre-filled "Imported & Stored" rows would lie.
-    return [];
+    return []; // Empty for new users - NO fake sample records!
   });
+
+  const [selectedDatasetType, setSelectedDatasetType] = useState<PrimaryDatasetType>('Supplier Data');
 
   // Workspace persistence state (Step 5)
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  // Current In-Progress Upload inside the unified container
-  const [selectedDatasetType, setSelectedDatasetType] = useState<DatasetTypeOption>('Warehouse & Storage Information');
   const [currentFile, setCurrentFile] = useState<File | null>(null);
   const [isParsing, setIsParsing] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -563,29 +560,44 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Final Action: Create My Workspace (persists to PostgreSQL through the API)
+  // Page 3 Continue validation
+  const handlePage3Continue = () => {
+    if (!productsManufactured.trim()) {
+      setPage3Error('Please specify Products Manufactured.');
+      return;
+    }
+    if (!majorRawMaterials.trim()) {
+      setPage3Error('Please specify Major Raw Materials.');
+      return;
+    }
+    setPage3Error(null);
+    setCurrentPage(4);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Page 5 Complete Onboarding — persists the workspace to PostgreSQL through the API
   const handleFinalCreateWorkspace = async () => {
     if (isSubmitting) return;
 
     const finalProfile: BusinessProfileData = {
       businessName: businessName.trim(),
-      businessType,
-      manufacturingCategory,
-      manufacturingSubtype,
-      businessLocation,
-      website,
-      productsManufactured,
-      numFacilities,
-      businessSize,
-      numProductionLines,
-      numSuppliers,
-      majorRawMaterials,
-      manufacturingProcess,
+      businessType: businessType.trim(),
+      manufacturingCategory: manufacturingCategory.trim(),
+      manufacturingSubtype: manufacturingSubtype.trim(),
+      businessLocation: businessLocation.trim(),
+      website: website.trim() || undefined,
+      productsManufactured: productsManufactured.trim(),
+      numFacilities: typeof numFacilities === 'number' ? numFacilities : 0,
+      businessSize: businessSize || '',
+      numProductionLines: typeof numProductionLines === 'number' ? numProductionLines : 0,
+      numSuppliers: typeof numSuppliers === 'number' ? numSuppliers : 0,
+      majorRawMaterials: majorRawMaterials.trim(),
+      manufacturingProcess: manufacturingProcess.trim() || undefined,
       uploadedDatasets
     };
 
     if (!finalProfile.businessName) {
-      setSubmitError('Business Name is required before creating a workspace.');
+      setPage2Error('Business Name is required before creating a workspace.');
       setCurrentPage(2);
       return;
     }
@@ -601,17 +613,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         },
         business_profile: {
           business_name: finalProfile.businessName,
-          business_type: businessType.trim() || 'Manufacturing',
+          business_type: finalProfile.businessType || 'Manufacturing',
           manufacturing_sector: manufacturingCategory.trim() || undefined,
           manufacturing_category: manufacturingCategory.trim() || undefined,
           manufacturing_subtype: manufacturingSubtype.trim() || undefined,
-          company_size: businessSize,
+          company_size: businessSize || undefined,
           business_location: businessLocation.trim() || undefined,
           website: website.trim() || undefined,
           products_manufactured: productsManufactured.trim() || undefined,
-          manufacturing_facilities: numFacilities,
-          production_lines: numProductionLines,
-          number_of_suppliers: numSuppliers,
+          manufacturing_facilities: finalProfile.numFacilities,
+          production_lines: finalProfile.numProductionLines,
+          number_of_suppliers: finalProfile.numSuppliers,
           major_raw_materials: majorRawMaterials.trim() || undefined,
           manufacturing_process: manufacturingProcess.trim() || undefined
         }
@@ -1070,7 +1082,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
                 Upload your business data in Excel or CSV format. ClearView will automatically parse and map it to your Digital Twin.
               </p>
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
+              <div className="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
                 <strong>Pending integration:</strong> uploaded files are staged in this browser for review only.
                 Excel/CSV ingestion is a separate ClearView module and nothing from these files is written
                 to the database in this phase.
@@ -1238,58 +1250,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                       ))}
                     </div>
                   </div>
-
-                  {/* Validation Alerts */}
-                  {validationIssues.length > 0 && (
-                    <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg text-xs space-y-1">
-                      <div className="font-bold flex items-center gap-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5" />
-                        Column mapping notice:
-                      </div>
-                      <ul className="list-disc list-inside">
-                        {validationIssues.map((v, i) => (
-                          <li key={i}>{v}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Preview Table of first 3 records */}
-                  <div className="space-y-1.5">
-                    <span className="text-xs font-bold text-[#111827] block">Preview Data (First 3 Rows):</span>
-                    <div className="overflow-x-auto border border-[#E5E7EB] rounded-lg">
-                      <table className="w-full text-left font-mono text-[11px]">
-                        <thead className="bg-[#F3F4F6] text-[#4B5563]">
-                          <tr>
-                            {sheetHeaders.slice(0, 5).map((h, i) => (
-                              <th key={i} className="py-1 px-2.5 font-semibold">{h}</th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#E5E7EB] bg-white">
-                          {sheetRows.slice(0, 3).map((r, ri) => (
-                            <tr key={ri}>
-                              {sheetHeaders.slice(0, 5).map((h, ci) => (
-                                <td key={ci} className="py-1 px-2.5">{String(r[h] ?? '')}</td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  {/* Import Button */}
-                  <div className="pt-2 flex justify-end">
-                    <button
-                      onClick={handleConfirmDatasetImport}
-                      className="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm flex items-center gap-1.5"
-                    >
-                      <Check className="w-3.5 h-3.5" />
-                      Add Dataset to Review
-                    </button>
-                  </div>
-
                 </div>
               )}
 
@@ -1344,28 +1304,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     ))}
                   </div>
                 )}
-              </div>
-
-              {/* Requirement 4.7: Upload Summary Strip at bottom of unified container */}
-              <div className="pt-4 border-t border-[#E5E7EB] grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
-                <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                  <span className="text-[10px] text-[#6B7280] block font-sans">Total Datasets</span>
-                  <span className="font-bold text-sm text-[#111827]">{totalDatasetsCount}</span>
-                </div>
-                <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                  <span className="text-[10px] text-[#6B7280] block font-sans">Total Records</span>
-                  <span className="font-bold text-sm text-[#111827]">{totalRecordsCount}</span>
-                </div>
-                <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                  <span className="text-[10px] text-[#6B7280] block font-sans">Staged Records</span>
-                  <span className="font-bold text-sm text-emerald-700">{totalSuccessfulRecords}</span>
-                </div>
-                <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                  <span className="text-[10px] text-[#6B7280] block font-sans">Records with Alerts</span>
-                  <span className={`font-bold text-sm ${totalRecordsWithIssues > 0 ? 'text-amber-600' : 'text-[#6B7280]'}`}>
-                    {totalRecordsWithIssues}
-                  </span>
-                </div>
               </div>
 
             </div>
@@ -1629,7 +1567,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               }
             />
 
-            {/* Final Action Button: Create My Workspace */}
+            {/* Final Action — Create My Workspace */}
             {submitError && (
               <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -1639,9 +1577,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
-                onClick={() => { setCurrentPage(4); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                type="button"
+                onClick={() => {
+                  setCurrentPage(4);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1651,7 +1593,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 type="button"
                 onClick={handleFinalCreateWorkspace}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

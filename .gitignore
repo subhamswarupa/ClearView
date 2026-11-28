@@ -31,3 +31,8 @@ data/*.db*
 server/data/
 scripts/.cache/
 
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
