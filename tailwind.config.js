@@ -27,16 +27,31 @@ export default {
           'dark-muted': 'var(--text-dark-muted)',
         },
         link: 'var(--link)',
+        // Nevra theme palette direct tokens
+        nevra: {
+          bg: '#F6F0E9',
+          surface: '#FFFFFF',
+          sand: '#ECE2D2',
+          border: '#DFD5C6',
+          dark: '#110300',
+          wine: '#611609',
+          'wine-hover': '#7D1E0C',
+          taupe: '#685C54',
+          faint: '#8C7F76',
+          'dark-surface': '#1C0804',
+          'dark-border': '#2E120B',
+        }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Manrope', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Source Serif 4', 'Georgia', 'serif'],
       },
       maxWidth: {
         content: '1240px',
       },
       borderRadius: {
-        card: '12px',
-        btn: '7px',
+        card: '14px',
+        btn: '8px',
         pill: '999px',
       },
       spacing: {

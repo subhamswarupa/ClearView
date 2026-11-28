@@ -11,11 +11,11 @@ const Row: React.FC<{ icon: React.ElementType; label: string; value?: string }> 
   label,
   value,
 }) => (
-  <div className="flex items-start gap-2 py-1.5 border-b border-[#24324D]/50 last:border-0">
-    <Icon className="w-3.5 h-3.5 text-[#7A8BA8] mt-0.5 shrink-0" />
+  <div className="flex items-start gap-2 py-1.5 border-b border-[#DFD5C6]/50 last:border-0">
+    <Icon className="w-3.5 h-3.5 text-[#685C54] mt-0.5 shrink-0" />
     <div className="min-w-0">
-      <div className="text-[10px] uppercase tracking-wider font-mono text-[#7A8BA8]">{label}</div>
-      <div className={`text-[11px] leading-snug break-words ${value ? 'text-[#E6EDF7]' : 'text-[#526870] italic'}`}>
+      <div className="text-[10px] uppercase tracking-wider font-mono text-[#685C54]">{label}</div>
+      <div className={`text-[11px] leading-snug break-words ${value ? 'text-[#110300]' : 'text-[#8C7F76] italic'}`}>
         {value || 'Not provided'}
       </div>
     </div>
@@ -24,12 +24,12 @@ const Row: React.FC<{ icon: React.ElementType; label: string; value?: string }> 
 
 export const BusinessProfilePanel: React.FC<BusinessProfilePanelProps> = ({ profile }) => (
   <aside className="flex flex-col gap-3 min-h-0">
-    <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-3.5">
+    <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-3.5">
       <div className="flex items-center gap-2 mb-2">
-        <Building2 className="w-4 h-4 text-[#60A5FA]" />
-        <h3 className="text-xs font-semibold text-[#E6EDF7]">Business context</h3>
+        <Building2 className="w-4 h-4 text-[#611609]" />
+        <h3 className="text-xs font-semibold text-[#110300]">Business context</h3>
       </div>
-      <p className="text-[10px] text-[#7A8BA8] leading-relaxed mb-2">
+      <p className="text-[10px] text-[#685C54] leading-relaxed mb-2">
         Answers are shaped by these onboarding details. Stored in this browser only.
       </p>
       <div>
@@ -47,11 +47,11 @@ export const BusinessProfilePanel: React.FC<BusinessProfilePanelProps> = ({ prof
       </div>
     </div>
 
-    <div className="bg-[#0B1220] border border-[#24324D] rounded-xl p-3.5">
-      <span className="text-[10px] font-mono uppercase tracking-wider text-[#F59E0B]">
+    <div className="bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl p-3.5">
+      <span className="text-[10px] font-mono uppercase tracking-wider text-[#A4580C]">
         Demo mode
       </span>
-      <p className="text-[10px] text-[#7A8BA8] leading-relaxed mt-1.5">
+      <p className="text-[10px] text-[#685C54] leading-relaxed mt-1.5">
         Responses are generated locally from your onboarding answers. No supplier directory, market
         feed, news source, inventory system or LLM is connected in this prototype.
       </p>

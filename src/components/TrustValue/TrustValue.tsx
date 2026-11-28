@@ -25,14 +25,14 @@ export const TrustValue: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-24 bg-[#F1F8FA] text-[#060D0F] border-y border-[#95B1B5]/30">
+    <section className="py-20 md:py-24 bg-[#110300] text-[#F6F0E9] border-y border-[#8C7F76]/30">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="max-w-2xl mb-14">
-          <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#213A42]">
+          <span className="text-xs font-semibold tracking-[0.16em] uppercase text-[#ECE2D2]">
             VALUE ARCHITECTURE
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#060D0F] tracking-tight mt-2 leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#F6F0E9] tracking-tight mt-2 leading-tight">
             Everything Your Business Needs to Move Forward.
           </h2>
         </div>
@@ -41,15 +41,15 @@ export const TrustValue: React.FC = () => {
           {pillars.map((pillar) => (
             <div
               key={pillar.num}
-              className="pt-5 border-t-2 border-[#213A42]/25 hover:border-[#213A42] transition-colors group"
+              className="pt-5 border-t-2 border-[#ECE2D2]/25 hover:border-[#ECE2D2] transition-colors group"
             >
-              <span className="text-xs font-mono font-semibold text-[#6A7C83] group-hover:text-[#213A42] transition-colors">
+              <span className="text-xs font-mono font-semibold text-[#8C7F76] group-hover:text-[#ECE2D2] transition-colors">
                 {pillar.num}
               </span>
-              <h3 className="text-lg font-bold text-[#060D0F] mt-2">
+              <h3 className="text-lg font-bold text-[#F6F0E9] mt-2">
                 {pillar.title}
               </h3>
-              <p className="text-sm text-[#213A42]/80 mt-2 leading-relaxed">
+              <p className="text-sm text-[#ECE2D2]/80 mt-2 leading-relaxed">
                 {pillar.description}
               </p>
             </div>

@@ -65,27 +65,27 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({ isOpen, onClos
         role="complementary"
         aria-label="ClearView Assistant"
         aria-hidden={!isOpen}
-        className={`fixed inset-y-0 right-0 z-[70] w-full sm:max-w-[420px] flex flex-col bg-[#0B1220] border-l border-[#24324D] shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 right-0 z-[70] w-full sm:max-w-[420px] flex flex-col bg-[#F6F0E9] border-l border-[#DFD5C6] shadow-2xl transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
         {/* Header */}
-        <div className="shrink-0 bg-[#111A2E] border-b border-[#24324D]">
+        <div className="shrink-0 bg-[#ECE2D2] border-b border-[#DFD5C6]">
           <div className="flex items-start justify-between gap-2 px-4 pt-3.5 pb-2">
             <div className="flex items-start gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4.5 h-4.5 text-[#A78BFA]" />
+              <div className="w-9 h-9 rounded-lg bg-[#611609]/15 border border-[#611609]/40 flex items-center justify-center shrink-0">
+                <Sparkles className="w-4.5 h-4.5 text-[#611609]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <h2 className="text-sm font-bold text-[#E6EDF7] truncate">ClearView Assistant</h2>
+                  <h2 className="text-sm font-bold text-[#110300] truncate">ClearView Assistant</h2>
                   <DemoDataBadge />
                 </div>
-                <p className="text-[10px] text-[#7A8BA8] mt-0.5 leading-snug">
+                <p className="text-[10px] text-[#685C54] mt-0.5 leading-snug">
                   Manufacturing operations, supplier risk &amp; inventory decisions
                 </p>
-                <span className="inline-flex items-center gap-1 mt-1 text-[9px] text-[#7A8BA8]">
-                  <ShieldCheck className="w-3 h-3 text-[#22C55E]" />
+                <span className="inline-flex items-center gap-1 mt-1 text-[9px] text-[#685C54]">
+                  <ShieldCheck className="w-3 h-3 text-[#1E5E3A]" />
                   Local simulation · no live data
                 </span>
               </div>
@@ -95,7 +95,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({ isOpen, onClos
               <button
                 type="button"
                 onClick={chat.clearConversation}
-                className="p-1.5 rounded-md text-[#7A8BA8] hover:text-[#E6EDF7] hover:bg-[#16223A] transition-colors focus-ring"
+                className="p-1.5 rounded-md text-[#685C54] hover:text-[#110300] hover:bg-[#FFFFFF] transition-colors focus-ring"
                 title="Clear conversation"
                 aria-label="Clear conversation"
               >
@@ -104,7 +104,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({ isOpen, onClos
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-md text-[#7A8BA8] hover:text-[#E6EDF7] hover:bg-[#16223A] transition-colors focus-ring"
+                className="p-1.5 rounded-md text-[#685C54] hover:text-[#110300] hover:bg-[#FFFFFF] transition-colors focus-ring"
                 title="Minimise assistant"
                 aria-label="Close assistant"
               >
@@ -124,17 +124,17 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({ isOpen, onClos
         </div>
 
         {/* Business context (below the conversation, collapsible) */}
-        <div className="shrink-0 border-t border-[#24324D] bg-[#111A2E]">
+        <div className="shrink-0 border-t border-[#DFD5C6] bg-[#ECE2D2]">
           <button
             type="button"
             onClick={() => setIsContextOpen((open) => !open)}
             aria-expanded={isContextOpen}
-            className="w-full flex items-center justify-between px-4 py-2.5 text-[11px] font-semibold text-[#9FB0C9] hover:text-[#E6EDF7] transition-colors focus-ring"
+            className="w-full flex items-center justify-between px-4 py-2.5 text-[11px] font-semibold text-[#685C54] hover:text-[#110300] transition-colors focus-ring"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <Building2 className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+              <Building2 className="w-3.5 h-3.5 text-[#611609] shrink-0" />
               <span className="shrink-0">Business context</span>
-              <span className="text-[10px] font-normal text-[#7A8BA8] truncate">
+              <span className="text-[10px] font-normal text-[#685C54] truncate">
                 {chat.profile.companyName || 'Not provided yet'}
               </span>
             </span>
@@ -153,7 +153,7 @@ export const AssistantDrawer: React.FC<AssistantDrawerProps> = ({ isOpen, onClos
         </div>
 
         {/* Composer / onboarding answers */}
-        <div className="shrink-0 border-t border-[#24324D] bg-[#0B1220] px-3 py-3 space-y-2.5">
+        <div className="shrink-0 border-t border-[#DFD5C6] bg-[#F6F0E9] px-3 py-3 space-y-2.5">
           {isOnboarding && chat.activeQuestion ? (
             <>
               <AssistantOnboarding

@@ -296,15 +296,15 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
       {/* 1. Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#E6EDF7] tracking-tight">Data Management</h2>
-          <p className="text-xs sm:text-sm text-[#9FB0C9] mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#110300] tracking-tight">Data Management</h2>
+          <p className="text-xs sm:text-sm text-[#685C54] mt-0.5">
             Upload, validate and manage your business data in one place.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono text-[#22C55E] bg-[#22C55E]/15 border border-[#22C55E]/30 px-3 py-1 rounded-full flex items-center gap-1.5 font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+          <span className="text-[11px] font-mono text-[#1E5E3A] bg-[#1E5E3A]/15 border border-[#1E5E3A]/30 px-3 py-1 rounded-full flex items-center gap-1.5 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#1E5E3A] animate-pulse" />
             Client-Side Parsing & Validation Engine Active
           </span>
         </div>
@@ -312,82 +312,82 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
       {/* 2. Four Summary Metrics (Using Actual Application Data) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-4 shadow-md">
-          <div className="flex items-center justify-between text-xs text-[#7A8BA8]">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between text-xs text-[#685C54]">
             <span>Total Records Imported</span>
-            <Database className="w-4 h-4 text-[#60A5FA]" />
+            <Database className="w-4 h-4 text-[#611609]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#E6EDF7] font-mono mt-1 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-bold text-[#110300] font-mono mt-1 tabular-nums">
             {totalRecordsImported.toLocaleString()}
           </div>
-          <span className="text-[10px] text-[#22C55E] mt-1 block">Active across all modules</span>
+          <span className="text-[10px] text-[#1E5E3A] mt-1 block">Active across all modules</span>
         </div>
 
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-4 shadow-md">
-          <div className="flex items-center justify-between text-xs text-[#7A8BA8]">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between text-xs text-[#685C54]">
             <span>Total Datasets Uploaded</span>
-            <FileSpreadsheet className="w-4 h-4 text-[#A78BFA]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#611609]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#E6EDF7] font-mono mt-1 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-bold text-[#110300] font-mono mt-1 tabular-nums">
             {totalDatasetsUploaded}
           </div>
-          <span className="text-[10px] text-[#7A8BA8] mt-1 block">Indexed in local memory</span>
+          <span className="text-[10px] text-[#685C54] mt-1 block">Indexed in local memory</span>
         </div>
 
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-4 shadow-md">
-          <div className="flex items-center justify-between text-xs text-[#7A8BA8]">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between text-xs text-[#685C54]">
             <span>Records Requiring Attention</span>
-            <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />
+            <AlertTriangle className="w-4 h-4 text-[#A4580C]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#F59E0B] font-mono mt-1 tabular-nums">
+          <div className="text-2xl sm:text-3xl font-bold text-[#A4580C] font-mono mt-1 tabular-nums">
             {recordsRequiringAttention}
           </div>
-          <span className="text-[10px] text-[#7A8BA8] mt-1 block">Flagged validation warnings</span>
+          <span className="text-[10px] text-[#685C54] mt-1 block">Flagged validation warnings</span>
         </div>
 
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-4 shadow-md">
-          <div className="flex items-center justify-between text-xs text-[#7A8BA8]">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-4 shadow-md">
+          <div className="flex items-center justify-between text-xs text-[#685C54]">
             <span>Last Successful Import</span>
-            <Clock className="w-4 h-4 text-[#22C55E]" />
+            <Clock className="w-4 h-4 text-[#1E5E3A]" />
           </div>
-          <div className="text-base sm:text-lg font-bold text-[#E6EDF7] font-mono mt-2 truncate">
+          <div className="text-base sm:text-lg font-bold text-[#110300] font-mono mt-2 truncate">
             {lastSuccessfulImport}
           </div>
-          <span className="text-[10px] text-[#22C55E] mt-1 block">Verified & normalized</span>
+          <span className="text-[10px] text-[#1E5E3A] mt-1 block">Verified & normalized</span>
         </div>
       </div>
 
       {/* 3. Drag-and-Drop Upload Section */}
-      <div className="bg-[#111A2E] border border-[#24324D] rounded-card p-5 sm:p-6 shadow-xl space-y-4">
+      <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-card p-5 sm:p-6 shadow-xl space-y-4">
         
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#24324D]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DFD5C6]">
           <div>
-            <h3 className="text-base font-bold text-[#E6EDF7]">Upload Your Business Data</h3>
-            <p className="text-xs text-[#7A8BA8]">
+            <h3 className="text-base font-bold text-[#110300]">Upload Your Business Data</h3>
+            <p className="text-xs text-[#685C54]">
               Drag and drop your Excel file here or browse your computer. Supports .xlsx, .xls, .csv.
             </p>
           </div>
 
           {/* Quick Sample File Injector for 1-click testing */}
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-[#7A8BA8] text-[11px] hidden sm:inline">Try sample file:</span>
+            <span className="text-[#685C54] text-[11px] hidden sm:inline">Try sample file:</span>
             <button
               onClick={() => handleGenerateSampleFile('Suppliers')}
-              className="px-2 py-1 bg-[#16223A] hover:bg-[#24324D] text-[#60A5FA] border border-[#24324D] rounded text-[11px] font-mono transition-colors"
+              className="px-2 py-1 bg-[#FFFFFF] hover:bg-[#DFD5C6] text-[#611609] border border-[#DFD5C6] rounded text-[11px] font-mono transition-colors"
               title="Test with Suppliers spreadsheet"
             >
               + Suppliers.xlsx
             </button>
             <button
               onClick={() => handleGenerateSampleFile('Materials')}
-              className="px-2 py-1 bg-[#16223A] hover:bg-[#24324D] text-[#60A5FA] border border-[#24324D] rounded text-[11px] font-mono transition-colors"
+              className="px-2 py-1 bg-[#FFFFFF] hover:bg-[#DFD5C6] text-[#611609] border border-[#DFD5C6] rounded text-[11px] font-mono transition-colors"
               title="Test with Materials spreadsheet"
             >
               + Materials.xlsx
             </button>
             <button
               onClick={() => handleGenerateSampleFile('Customer Orders')}
-              className="px-2 py-1 bg-[#16223A] hover:bg-[#24324D] text-[#60A5FA] border border-[#24324D] rounded text-[11px] font-mono transition-colors"
+              className="px-2 py-1 bg-[#FFFFFF] hover:bg-[#DFD5C6] text-[#611609] border border-[#DFD5C6] rounded text-[11px] font-mono transition-colors"
               title="Test with Orders spreadsheet"
             >
               + Orders.xlsx
@@ -426,18 +426,18 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-xl p-8 sm:p-10 text-center cursor-pointer transition-all ${
               isDragOver
-                ? 'border-[#60A5FA] bg-[#2563EB]/15 scale-[1.01]'
-                : 'border-[#24324D] hover:border-[#60A5FA]/60 bg-[#16223A]/30 hover:bg-[#16223A]/70'
+                ? 'border-[#611609] bg-[#611609]/15 scale-[1.01]'
+                : 'border-[#DFD5C6] hover:border-[#611609]/60 bg-[#FFFFFF]/30 hover:bg-[#FFFFFF]/70'
             }`}
           >
-            <div className="w-14 h-14 rounded-full bg-[#16223A] border border-[#24324D] flex items-center justify-center mx-auto text-[#60A5FA] mb-3 shadow-inner">
+            <div className="w-14 h-14 rounded-full bg-[#FFFFFF] border border-[#DFD5C6] flex items-center justify-center mx-auto text-[#611609] mb-3 shadow-inner">
               <UploadCloud className="w-7 h-7" />
             </div>
 
-            <h4 className="text-base font-semibold text-[#E6EDF7]">
+            <h4 className="text-base font-semibold text-[#110300]">
               Drag and drop your Excel file here or browse your computer.
             </h4>
-            <p className="text-xs text-[#7A8BA8] mt-1 max-w-md mx-auto">
+            <p className="text-xs text-[#685C54] mt-1 max-w-md mx-auto">
               Reads worksheets, column headers, units, and values automatically. Works with any spreadsheet structure.
             </p>
 
@@ -454,10 +454,10 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px] text-[#7A8BA8]">
-              <span className="bg-[#111A2E] px-2 py-0.5 rounded border border-[#24324D]">.XLSX</span>
-              <span className="bg-[#111A2E] px-2 py-0.5 rounded border border-[#24324D]">.XLS</span>
-              <span className="bg-[#111A2E] px-2 py-0.5 rounded border border-[#24324D]">.CSV</span>
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px] text-[#685C54]">
+              <span className="bg-[#ECE2D2] px-2 py-0.5 rounded border border-[#DFD5C6]">.XLSX</span>
+              <span className="bg-[#ECE2D2] px-2 py-0.5 rounded border border-[#DFD5C6]">.XLS</span>
+              <span className="bg-[#ECE2D2] px-2 py-0.5 rounded border border-[#DFD5C6]">.CSV</span>
               <span>· Up to 30MB</span>
             </div>
           </div>
@@ -465,14 +465,14 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
         {/* Error message */}
         {parseError && (
-          <div className="p-3 bg-[#EF4444]/15 border border-[#EF4444]/40 rounded-xl text-xs text-[#EF4444] flex items-center justify-between">
+          <div className="p-3 bg-[#8F1D14]/15 border border-[#8F1D14]/40 rounded-xl text-xs text-[#8F1D14] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{parseError}</span>
             </div>
             <button 
               onClick={() => setParseError(null)}
-              className="text-[#EF4444] hover:text-white"
+              className="text-[#8F1D14] hover:text-white"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -481,14 +481,14 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
         {/* Success message banner */}
         {wizardStep === 'success' && importSummary && (
-          <div className="p-4 bg-[#22C55E]/15 border border-[#22C55E]/40 rounded-xl text-xs text-[#22C55E] flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
+          <div className="p-4 bg-[#1E5E3A]/15 border border-[#1E5E3A]/40 rounded-xl text-xs text-[#1E5E3A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
               <div>
-                <span className="font-bold text-sm block text-[#E6EDF7]">
+                <span className="font-bold text-sm block text-[#110300]">
                   Successfully imported {importSummary.count} records into {importSummary.category}!
                 </span>
-                <span className="text-[#9FB0C9]">
+                <span className="text-[#685C54]">
                   Data has been connected to ClearView modules, operations, and dashboard risk models.
                 </span>
               </div>
@@ -509,19 +509,19 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
           <div className="space-y-4">
             
             {/* File Info Strip */}
-            <div className="p-3.5 bg-[#16223A] border border-[#24324D] rounded-xl flex flex-wrap items-center justify-between gap-3">
+            <div className="p-3.5 bg-[#FFFFFF] border border-[#DFD5C6] rounded-xl flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#2563EB]/20 border border-[#2563EB]/40 flex items-center justify-center text-[#60A5FA]">
+                <div className="w-9 h-9 rounded-lg bg-[#611609]/20 border border-[#611609]/40 flex items-center justify-center text-[#611609]">
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#E6EDF7] flex items-center gap-2">
+                  <div className="text-xs font-bold text-[#110300] flex items-center gap-2">
                     <span>{selectedFile.name}</span>
-                    <span className="text-[10px] bg-[#111A2E] text-[#60A5FA] px-1.5 py-0.2 rounded font-mono">
+                    <span className="text-[10px] bg-[#ECE2D2] text-[#611609] px-1.5 py-0.2 rounded font-mono">
                       {(selectedFile.size / 1024).toFixed(1)} KB
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#7A8BA8]">
+                  <span className="text-[11px] text-[#685C54]">
                     {sheetNames.length} sheet{sheetNames.length > 1 ? 's' : ''} detected · {sheetRows.length} data rows found
                   </span>
                 </div>
@@ -537,7 +537,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                 </Button>
                 <button
                   onClick={handleResetUpload}
-                  className="p-1.5 text-[#7A8BA8] hover:text-[#EF4444] hover:bg-[#111A2E] rounded transition-colors"
+                  className="p-1.5 text-[#685C54] hover:text-[#8F1D14] hover:bg-[#ECE2D2] rounded transition-colors"
                   title="Remove selected file"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -547,8 +547,8 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
             {/* Step 1 & 2: Worksheet Selection (if multiple sheets exist) */}
             {sheetNames.length > 1 && (
-              <div className="p-3 bg-[#16223A]/60 border border-[#24324D] rounded-xl text-xs space-y-2">
-                <span className="text-[11px] font-semibold text-[#7A8BA8] block">
+              <div className="p-3 bg-[#FFFFFF]/60 border border-[#DFD5C6] rounded-xl text-xs space-y-2">
+                <span className="text-[11px] font-semibold text-[#685C54] block">
                   Select Worksheet to Ingest:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -558,8 +558,8 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                       onClick={() => handleSheetChange(sheet)}
                       className={`px-3 py-1 rounded text-xs font-mono transition-colors ${
                         selectedSheet === sheet
-                          ? 'bg-[#2563EB] text-white font-bold'
-                          : 'bg-[#111A2E] text-[#7A8BA8] hover:text-[#E6EDF7] border border-[#24324D]'
+                          ? 'bg-[#611609] text-white font-bold'
+                          : 'bg-[#ECE2D2] text-[#685C54] hover:text-[#110300] border border-[#DFD5C6]'
                       }`}
                     >
                       {sheet}
@@ -570,18 +570,18 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
             )}
 
             {/* Step 3: Target Category Selector */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[#16223A]/40 border border-[#24324D] rounded-xl text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[#FFFFFF]/40 border border-[#DFD5C6] rounded-xl text-xs">
               <div>
-                <label className="font-semibold text-[#E6EDF7] block mb-1">
+                <label className="font-semibold text-[#110300] block mb-1">
                   Identified Data Category:
                 </label>
-                <p className="text-[11px] text-[#7A8BA8] mb-2">
+                <p className="text-[11px] text-[#685C54] mb-2">
                   ClearView auto-detected this module based on headers. You can adjust the destination target.
                 </p>
                 <select
                   value={category}
                   onChange={(e) => handleCategoryChange(e.target.value as BusinessDataCategory)}
-                  className="w-full bg-[#111A2E] border border-[#24324D] rounded-lg px-3 py-2 text-xs text-[#E6EDF7] focus-ring"
+                  className="w-full bg-[#ECE2D2] border border-[#DFD5C6] rounded-lg px-3 py-2 text-xs text-[#110300] focus-ring"
                 >
                   <option value="Suppliers">Suppliers (Connects to Supply Chain)</option>
                   <option value="Materials">Materials (Connects to Materials & Inventory)</option>
@@ -595,11 +595,11 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
               </div>
 
               <div>
-                <span className="font-semibold text-[#E6EDF7] block mb-1">
+                <span className="font-semibold text-[#110300] block mb-1">
                   Downstream Connection:
                 </span>
-                <div className="p-2.5 bg-[#111A2E] border border-[#24324D] rounded-lg text-[11px] text-[#9FB0C9] space-y-1">
-                  <div className="flex items-center gap-1.5 text-[#60A5FA] font-medium">
+                <div className="p-2.5 bg-[#ECE2D2] border border-[#DFD5C6] rounded-lg text-[11px] text-[#685C54] space-y-1">
+                  <div className="flex items-center gap-1.5 text-[#611609] font-medium">
                     <ArrowRight className="w-3.5 h-3.5" />
                     <span>Modules Updated on Import:</span>
                   </div>
@@ -616,16 +616,16 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
             {/* Step 4: Column Mapping Interface */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-[#24324D]">
+              <div className="flex items-center justify-between pb-2 border-b border-[#DFD5C6]">
                 <div>
-                  <h4 className="text-xs font-bold text-[#E6EDF7] uppercase tracking-wider font-mono">
+                  <h4 className="text-xs font-bold text-[#110300] uppercase tracking-wider font-mono">
                     Column Mapping & Field Association
                   </h4>
-                  <span className="text-[11px] text-[#7A8BA8]">
+                  <span className="text-[11px] text-[#685C54]">
                     Verify that Excel columns map to the correct canonical fields.
                   </span>
                 </div>
-                <span className="text-[11px] text-[#22C55E] font-medium flex items-center gap-1">
+                <span className="text-[11px] text-[#1E5E3A] font-medium flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   Auto-mapped
                 </span>
@@ -634,23 +634,23 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#24324D] text-[#7A8BA8]">
+                    <tr className="border-b border-[#DFD5C6] text-[#685C54]">
                       <th className="py-2 font-medium">Excel Column Header</th>
                       <th className="py-2 font-medium">Sample Value in Sheet</th>
                       <th className="py-2 font-medium">Map to ClearView Field</th>
                       <th className="py-2 font-medium text-right">Mapping Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#24324D]/60 font-mono">
+                  <tbody className="divide-y divide-[#DFD5C6]/60 font-mono">
                     {columnMappings.map((mapping, idx) => {
                       const defs = CATEGORY_FIELD_DEFINITIONS[category] || [];
                       const isMapped = Boolean(mapping.mappedField);
                       const isRequired = defs.find(d => d.key === mapping.mappedField)?.required;
 
                       return (
-                        <tr key={idx} className="hover:bg-[#16223A]/40 transition-colors">
-                          <td className="py-2.5 font-bold text-[#E6EDF7]">{mapping.excelColumn}</td>
-                          <td className="py-2.5 text-[#7A8BA8] truncate max-w-[160px]">
+                        <tr key={idx} className="hover:bg-[#FFFFFF]/40 transition-colors">
+                          <td className="py-2.5 font-bold text-[#110300]">{mapping.excelColumn}</td>
+                          <td className="py-2.5 text-[#685C54] truncate max-w-[160px]">
                             {mapping.sampleValue !== undefined && mapping.sampleValue !== null && String(mapping.sampleValue).trim() !== ''
                               ? String(mapping.sampleValue)
                               : <span className="italic text-[#556987]">Empty in row 1</span>}
@@ -659,10 +659,10 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                             <select
                               value={mapping.mappedField}
                               onChange={(e) => handleColumnMappingChange(mapping.excelColumn, e.target.value)}
-                              className={`bg-[#111A2E] border rounded px-2.5 py-1 text-xs font-sans ${
+                              className={`bg-[#ECE2D2] border rounded px-2.5 py-1 text-xs font-sans ${
                                 isMapped 
-                                  ? 'border-[#2563EB] text-[#60A5FA]' 
-                                  : 'border-[#24324D] text-[#7A8BA8]'
+                                  ? 'border-[#611609] text-[#611609]' 
+                                  : 'border-[#DFD5C6] text-[#685C54]'
                               }`}
                             >
                               <option value="">-- Ignore this column --</option>
@@ -675,12 +675,12 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                           </td>
                           <td className="py-2.5 text-right font-sans">
                             {isMapped ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30 px-2 py-0.5 rounded-full font-medium">
+                              <span className="inline-flex items-center gap-1 text-[10px] text-[#1E5E3A] bg-[#1E5E3A]/10 border border-[#1E5E3A]/30 px-2 py-0.5 rounded-full font-medium">
                                 <Check className="w-3 h-3" />
                                 {isRequired ? 'Mandatory Field' : 'Mapped'}
                               </span>
                             ) : (
-                              <span className="text-[10px] text-[#7A8BA8] bg-[#111A2E] px-2 py-0.5 rounded border border-[#24324D]">
+                              <span className="text-[10px] text-[#685C54] bg-[#ECE2D2] px-2 py-0.5 rounded border border-[#DFD5C6]">
                                 Ignored
                               </span>
                             )}
@@ -695,35 +695,35 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
             {/* Step 5: Data Validation Summary */}
             {validationReport && (
-              <div className="p-4 bg-[#16223A] border border-[#24324D] rounded-xl space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#24324D]">
-                  <h4 className="text-xs font-bold text-[#E6EDF7] uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+              <div className="p-4 bg-[#FFFFFF] border border-[#DFD5C6] rounded-xl space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#DFD5C6]">
+                  <h4 className="text-xs font-bold text-[#110300] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#1E5E3A]" />
                     Data Validation Summary
                   </h4>
-                  <span className="text-xs text-[#7A8BA8]">
+                  <span className="text-xs text-[#685C54]">
                     {validationReport.totalRows} records evaluated
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
-                  <div className="p-2.5 bg-[#111A2E] rounded-lg border border-[#22C55E]/40 text-[#22C55E]">
-                    <span className="text-[10px] text-[#7A8BA8] block font-sans">Valid Records</span>
+                  <div className="p-2.5 bg-[#ECE2D2] rounded-lg border border-[#1E5E3A]/40 text-[#1E5E3A]">
+                    <span className="text-[10px] text-[#685C54] block font-sans">Valid Records</span>
                     <span className="text-lg font-bold">{validationReport.validRows}</span>
                   </div>
 
-                  <div className="p-2.5 bg-[#111A2E] rounded-lg border border-[#EF4444]/40 text-[#EF4444]">
-                    <span className="text-[10px] text-[#7A8BA8] block font-sans">Invalid Records</span>
+                  <div className="p-2.5 bg-[#ECE2D2] rounded-lg border border-[#8F1D14]/40 text-[#8F1D14]">
+                    <span className="text-[10px] text-[#685C54] block font-sans">Invalid Records</span>
                     <span className="text-lg font-bold">{validationReport.invalidRows}</span>
                   </div>
 
-                  <div className="p-2.5 bg-[#111A2E] rounded-lg border border-[#F59E0B]/40 text-[#F59E0B]">
-                    <span className="text-[10px] text-[#7A8BA8] block font-sans">Duplicate Records</span>
+                  <div className="p-2.5 bg-[#ECE2D2] rounded-lg border border-[#A4580C]/40 text-[#A4580C]">
+                    <span className="text-[10px] text-[#685C54] block font-sans">Duplicate Records</span>
                     <span className="text-lg font-bold">{validationReport.duplicateRows}</span>
                   </div>
 
-                  <div className="p-2.5 bg-[#111A2E] rounded-lg border border-[#60A5FA]/40 text-[#60A5FA]">
-                    <span className="text-[10px] text-[#7A8BA8] block font-sans">Warnings</span>
+                  <div className="p-2.5 bg-[#ECE2D2] rounded-lg border border-[#611609]/40 text-[#611609]">
+                    <span className="text-[10px] text-[#685C54] block font-sans">Warnings</span>
                     <span className="text-lg font-bold">{validationReport.warnings}</span>
                   </div>
                 </div>
@@ -736,10 +736,10 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                         key={idx}
                         className={`p-2 rounded border text-[11px] flex items-center justify-between gap-2 ${
                           issue.type === 'error'
-                            ? 'bg-[#EF4444]/10 border-[#EF4444]/30 text-[#EF4444]'
+                            ? 'bg-[#8F1D14]/10 border-[#8F1D14]/30 text-[#8F1D14]'
                             : issue.type === 'duplicate'
-                            ? 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#F59E0B]'
-                            : 'bg-[#60A5FA]/10 border-[#60A5FA]/30 text-[#60A5FA]'
+                            ? 'bg-[#A4580C]/10 border-[#A4580C]/30 text-[#A4580C]'
+                            : 'bg-[#611609]/10 border-[#611609]/30 text-[#611609]'
                         }`}
                       >
                         <span className="font-mono">Row {issue.row}: [{issue.field}] {issue.message}</span>
@@ -751,15 +751,15 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
                 {/* Exclude Invalid Rows Toggle */}
                 {validationReport.invalidRows > 0 && (
-                  <div className="flex items-center gap-2 pt-2 border-t border-[#24324D] text-xs">
+                  <div className="flex items-center gap-2 pt-2 border-t border-[#DFD5C6] text-xs">
                     <input
                       type="checkbox"
                       id="excludeInvalid"
                       checked={excludeInvalidRows}
                       onChange={(e) => setExcludeInvalidRows(e.target.checked)}
-                      className="rounded bg-[#111A2E] border-[#24324D] text-[#2563EB] focus-ring"
+                      className="rounded bg-[#ECE2D2] border-[#DFD5C6] text-[#611609] focus-ring"
                     />
-                    <label htmlFor="excludeInvalid" className="text-[#E6EDF7] cursor-pointer">
+                    <label htmlFor="excludeInvalid" className="text-[#110300] cursor-pointer">
                       Exclude {validationReport.invalidRows} invalid row{validationReport.invalidRows > 1 ? 's' : ''} and proceed with importing {validationReport.validRows} valid records.
                     </label>
                   </div>
@@ -768,12 +768,12 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
             )}
 
             {/* Step 6: Import Confirmation Bar */}
-            <div className="p-4 bg-[#16223A] border border-[#24324D] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 bg-[#FFFFFF] border border-[#DFD5C6] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-sm font-bold text-[#E6EDF7] block">
+                <span className="text-sm font-bold text-[#110300] block">
                   Your data is ready to import.
                 </span>
-                <span className="text-xs text-[#7A8BA8]">
+                <span className="text-xs text-[#685C54]">
                   Target: {category} · Records ready: {excludeInvalidRows ? validationReport?.validRows : sheetRows.length}
                 </span>
               </div>
@@ -790,7 +790,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                 <Button
                   variant="primary"
                   onClick={handleConfirmImport}
-                  className="text-xs py-2 px-4 bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold"
+                  className="text-xs py-2 px-4 bg-[#1E5E3A] hover:bg-[#1E5E3A] text-white font-bold"
                   disabled={validationReport ? validationReport.validRows === 0 && excludeInvalidRows : false}
                 >
                   Confirm Import →
@@ -804,18 +804,18 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
       </div>
 
       {/* 4. Dataset Management ("Uploaded Datasets" Table) */}
-      <div className="bg-[#111A2E] border border-[#24324D] rounded-card p-5 shadow-xl space-y-4">
+      <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-card p-5 shadow-xl space-y-4">
         
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#24324D]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DFD5C6]">
           <div>
-            <h3 className="text-base font-bold text-[#E6EDF7]">Uploaded Datasets</h3>
-            <span className="text-xs text-[#7A8BA8]">
+            <h3 className="text-base font-bold text-[#110300]">Uploaded Datasets</h3>
+            <span className="text-xs text-[#685C54]">
               History of all spreadsheet imports active in your ClearView session
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#22C55E] font-medium flex items-center gap-1">
+            <span className="text-xs text-[#1E5E3A] font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {files.length} Datasets Active
             </span>
@@ -825,7 +825,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#24324D] text-[#7A8BA8]">
+              <tr className="border-b border-[#DFD5C6] text-[#685C54]">
                 <th className="py-2.5 font-medium">Dataset Name</th>
                 <th className="py-2.5 font-medium">Data Category</th>
                 <th className="py-2.5 font-medium">Records</th>
@@ -834,25 +834,25 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                 <th className="py-2.5 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#24324D]/60">
+            <tbody className="divide-y divide-[#DFD5C6]/60">
               {files.map((file) => (
-                <tr key={file.id} className="hover:bg-[#16223A]/50 transition-colors">
-                  <td className="py-3 font-medium text-[#E6EDF7] flex items-center gap-2">
-                    <FileSpreadsheet className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                <tr key={file.id} className="hover:bg-[#FFFFFF]/50 transition-colors">
+                  <td className="py-3 font-medium text-[#110300] flex items-center gap-2">
+                    <FileSpreadsheet className="w-4 h-4 text-[#611609] shrink-0" />
                     <span>{file.filename}</span>
                   </td>
                   <td className="py-3">
-                    <span className="px-2 py-0.5 rounded bg-[#16223A] border border-[#24324D] text-[#9FB0C9] font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#DFD5C6] text-[#685C54] font-mono text-[11px]">
                       {file.category}
                     </span>
                   </td>
-                  <td className="py-3 font-mono text-[#E6EDF7]">{file.rowCount} rows</td>
-                  <td className="py-3 text-[#7A8BA8] font-mono text-[11px]">{file.uploadedAt}</td>
+                  <td className="py-3 font-mono text-[#110300]">{file.rowCount} rows</td>
+                  <td className="py-3 text-[#685C54] font-mono text-[11px]">{file.uploadedAt}</td>
                   <td className="py-3">
                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                       file.status === 'Needs Review'
-                        ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30'
-                        : 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30'
+                        ? 'bg-[#A4580C]/15 text-[#A4580C] border-[#A4580C]/30'
+                        : 'bg-[#1E5E3A]/15 text-[#1E5E3A] border-[#1E5E3A]/30'
                     }`}>
                       <CheckCircle2 className="w-3 h-3" />
                       {file.status}
@@ -862,7 +862,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => setInspectingDataset(file)}
-                        className="text-[11px] text-[#60A5FA] hover:underline font-medium"
+                        className="text-[11px] text-[#611609] hover:underline font-medium"
                       >
                         View Data
                       </button>
@@ -870,7 +870,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                       {file.validationReport && (
                         <button
                           onClick={() => setInspectingReport(file)}
-                          className="text-[11px] text-[#A78BFA] hover:underline font-medium"
+                          className="text-[11px] text-[#611609] hover:underline font-medium"
                         >
                           Report
                         </button>
@@ -878,7 +878,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
                       <button
                         onClick={() => setDeleteConfirmId(file.id)}
-                        className="text-[#7A8BA8] hover:text-[#EF4444] transition-colors p-1"
+                        className="text-[#685C54] hover:text-[#8F1D14] transition-colors p-1"
                         title="Delete dataset"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -895,20 +895,20 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
       {/* MODAL: View Dataset Raw Records */}
       {inspectingDataset && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#111A2E] border border-[#24324D] rounded-xl max-w-3xl w-full max-h-[80vh] flex flex-col shadow-2xl">
-            <div className="p-4 border-b border-[#24324D] flex items-center justify-between">
+          <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl max-w-3xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+            <div className="p-4 border-b border-[#DFD5C6] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#E6EDF7] flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-[#60A5FA]" />
+                <h3 className="text-sm font-bold text-[#110300] flex items-center gap-2">
+                  <FileSpreadsheet className="w-4 h-4 text-[#611609]" />
                   Dataset Preview: {inspectingDataset.filename}
                 </h3>
-                <span className="text-[11px] text-[#7A8BA8]">
+                <span className="text-[11px] text-[#685C54]">
                   Category: {inspectingDataset.category} · {inspectingDataset.rowCount} rows
                 </span>
               </div>
               <button 
                 onClick={() => setInspectingDataset(null)}
-                className="text-[#7A8BA8] hover:text-white"
+                className="text-[#685C54] hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -919,17 +919,17 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-left font-mono">
                     <thead>
-                      <tr className="border-b border-[#24324D] text-[#7A8BA8]">
+                      <tr className="border-b border-[#DFD5C6] text-[#685C54]">
                         {Object.keys(inspectingDataset.rawData[0]).map((h, i) => (
                           <th key={i} className="py-2 px-2 font-medium">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#24324D]/60">
+                    <tbody className="divide-y divide-[#DFD5C6]/60">
                       {inspectingDataset.rawData.map((row, idx) => (
-                        <tr key={idx} className="hover:bg-[#16223A]/50">
+                        <tr key={idx} className="hover:bg-[#FFFFFF]/50">
                           {Object.values(row).map((val: any, colIdx) => (
-                            <td key={colIdx} className="py-2 px-2 text-[#E6EDF7]">
+                            <td key={colIdx} className="py-2 px-2 text-[#110300]">
                               {val !== undefined && val !== null ? String(val) : ''}
                             </td>
                           ))}
@@ -939,11 +939,11 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                   </table>
                 </div>
               ) : (
-                <p className="text-[#7A8BA8] text-center py-8">No sample records cached for this dataset.</p>
+                <p className="text-[#685C54] text-center py-8">No sample records cached for this dataset.</p>
               )}
             </div>
 
-            <div className="p-3 border-t border-[#24324D] flex justify-end">
+            <div className="p-3 border-t border-[#DFD5C6] flex justify-end">
               <Button
                 variant="secondary"
                 onClick={() => setInspectingDataset(null)}
@@ -959,20 +959,20 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
       {/* MODAL: View Validation Report */}
       {inspectingReport && inspectingReport.validationReport && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#111A2E] border border-[#24324D] rounded-xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
-            <div className="p-4 border-b border-[#24324D] flex items-center justify-between">
+          <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl">
+            <div className="p-4 border-b border-[#DFD5C6] flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#E6EDF7] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+                <h3 className="text-sm font-bold text-[#110300] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#1E5E3A]" />
                   Validation Report: {inspectingReport.filename}
                 </h3>
-                <span className="text-[11px] text-[#7A8BA8]">
+                <span className="text-[11px] text-[#685C54]">
                   Generated during Excel upload & normalization
                 </span>
               </div>
               <button 
                 onClick={() => setInspectingReport(null)}
-                className="text-[#7A8BA8] hover:text-white"
+                className="text-[#685C54] hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -980,34 +980,34 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
 
             <div className="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
               <div className="grid grid-cols-4 gap-2 font-mono text-center">
-                <div className="p-2 bg-[#16223A] rounded border border-[#22C55E]/40 text-[#22C55E]">
-                  <span className="text-[10px] text-[#7A8BA8] block">Valid</span>
+                <div className="p-2 bg-[#FFFFFF] rounded border border-[#1E5E3A]/40 text-[#1E5E3A]">
+                  <span className="text-[10px] text-[#685C54] block">Valid</span>
                   <span className="font-bold text-sm">{inspectingReport.validationReport.validRows}</span>
                 </div>
-                <div className="p-2 bg-[#16223A] rounded border border-[#EF4444]/40 text-[#EF4444]">
-                  <span className="text-[10px] text-[#7A8BA8] block">Invalid</span>
+                <div className="p-2 bg-[#FFFFFF] rounded border border-[#8F1D14]/40 text-[#8F1D14]">
+                  <span className="text-[10px] text-[#685C54] block">Invalid</span>
                   <span className="font-bold text-sm">{inspectingReport.validationReport.invalidRows}</span>
                 </div>
-                <div className="p-2 bg-[#16223A] rounded border border-[#F59E0B]/40 text-[#F59E0B]">
-                  <span className="text-[10px] text-[#7A8BA8] block">Duplicates</span>
+                <div className="p-2 bg-[#FFFFFF] rounded border border-[#A4580C]/40 text-[#A4580C]">
+                  <span className="text-[10px] text-[#685C54] block">Duplicates</span>
                   <span className="font-bold text-sm">{inspectingReport.validationReport.duplicateRows}</span>
                 </div>
-                <div className="p-2 bg-[#16223A] rounded border border-[#60A5FA]/40 text-[#60A5FA]">
-                  <span className="text-[10px] text-[#7A8BA8] block">Warnings</span>
+                <div className="p-2 bg-[#FFFFFF] rounded border border-[#611609]/40 text-[#611609]">
+                  <span className="text-[10px] text-[#685C54] block">Warnings</span>
                   <span className="font-bold text-sm">{inspectingReport.validationReport.warnings}</span>
                 </div>
               </div>
 
               <div>
-                <h4 className="font-bold text-[#E6EDF7] mb-2">Detailed Log Entries</h4>
+                <h4 className="font-bold text-[#110300] mb-2">Detailed Log Entries</h4>
                 {inspectingReport.validationReport.issues.length === 0 ? (
-                  <p className="text-[#22C55E] text-center py-4 font-mono">✓ 100% clean dataset. No anomalies found.</p>
+                  <p className="text-[#1E5E3A] text-center py-4 font-mono">✓ 100% clean dataset. No anomalies found.</p>
                 ) : (
                   <div className="space-y-1.5 font-mono">
                     {inspectingReport.validationReport.issues.map((issue, idx) => (
-                      <div key={idx} className="p-2 rounded bg-[#16223A] border border-[#24324D] text-[11px] flex justify-between">
+                      <div key={idx} className="p-2 rounded bg-[#FFFFFF] border border-[#DFD5C6] text-[11px] flex justify-between">
                         <span>Row {issue.row}: [{issue.field}] {issue.message}</span>
-                        <span className="text-[#F59E0B]">{issue.type}</span>
+                        <span className="text-[#A4580C]">{issue.type}</span>
                       </div>
                     ))}
                   </div>
@@ -1015,7 +1015,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
               </div>
             </div>
 
-            <div className="p-3 border-t border-[#24324D] flex justify-end">
+            <div className="p-3 border-t border-[#DFD5C6] flex justify-end">
               <Button
                 variant="secondary"
                 onClick={() => setInspectingReport(null)}
@@ -1031,12 +1031,12 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
       {/* CONFIRM DELETE DIALOG */}
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#111A2E] border border-[#EF4444]/60 rounded-xl max-w-sm w-full p-5 shadow-2xl space-y-4">
-            <div className="flex items-center gap-2.5 text-[#EF4444]">
+          <div className="bg-[#ECE2D2] border border-[#8F1D14]/60 rounded-xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <div className="flex items-center gap-2.5 text-[#8F1D14]">
               <AlertTriangle className="w-5 h-5 shrink-0" />
-              <h3 className="font-bold text-sm text-[#E6EDF7]">Confirm Dataset Deletion</h3>
+              <h3 className="font-bold text-sm text-[#110300]">Confirm Dataset Deletion</h3>
             </div>
-            <p className="text-xs text-[#9FB0C9]">
+            <p className="text-xs text-[#685C54]">
               Are you sure you want to remove this dataset from local workspace memory? Connected downstream records will be retained unless purged.
             </p>
             <div className="flex justify-end gap-2 pt-2">
@@ -1053,7 +1053,7 @@ export const DataManagementView: React.FC<DataManagementViewProps> = ({
                   onDeleteFile(deleteConfirmId);
                   setDeleteConfirmId(null);
                 }}
-                className="text-xs py-1.5 px-3 bg-[#EF4444] hover:bg-[#DC2626] text-white"
+                className="text-xs py-1.5 px-3 bg-[#8F1D14] hover:bg-[#8F1D14] text-white"
               >
                 Delete Dataset
               </Button>
