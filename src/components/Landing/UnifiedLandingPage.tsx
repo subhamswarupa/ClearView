@@ -3,7 +3,6 @@ import {
   ArrowRight, 
   Calculator, 
   FileSpreadsheet, 
-  Sparkles,
   Lock
 } from 'lucide-react';
 
@@ -126,38 +125,7 @@ export const UnifiedLandingPage: React.FC<UnifiedLandingPageProps> = ({
 
       </section>
 
-      {/* ── 3. FINAL CALL TO ACTION (BEFORE FOOTER) ── */}
-      <section className="py-16 bg-[#FBFBFA] border-t border-[#E5E7EB] text-center">
-        <div className="max-w-xl mx-auto px-6 space-y-5">
-          <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center mx-auto text-[#111827] shadow-sm">
-            <Sparkles className="w-6 h-6 text-[#2563EB]" />
-          </div>
-
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
-            Ready to model your manufacturing operations?
-          </h3>
-
-          <p className="text-sm text-[#4B5563] leading-relaxed">
-            Set up your digital twin in 3 minutes. Connect your real operational spreadsheets, evaluate disruptions, and protect customer commitments.
-          </p>
-
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={onStartOnboarding}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-semibold transition-all shadow-md hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span>Set up my business</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <span className="block text-xs text-[#6B7280] mt-2">
-              Free setup · No credit card required
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. PROFESSIONAL MINIMAL FOOTER ── */}
+      {/* ── 3. PROFESSIONAL MINIMAL FOOTER ── */}
       <footer className="border-t border-[#E5E7EB] py-8 bg-white text-center text-xs text-[#6B7280]">
         <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-bold text-[#111827]">
