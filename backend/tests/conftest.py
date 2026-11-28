@@ -22,6 +22,7 @@ os.environ["DATABASE_URL"] = os.environ.get(
     "DATABASE_URL", "postgresql+psycopg://clearview:clearview_dev_password@127.0.0.1:5432/clearview_test"
 )
 
+import app.models  # noqa: E402,F401  (registers every model on Base.metadata)
 from app.core.database import SessionLocal, dispose_engine, engine  # noqa: E402
 from app.models.base import Base  # noqa: E402
 
@@ -62,6 +63,21 @@ def _bootstrap_test_db() -> None:
     _migrate_test_db()
     yield
     _truncate_all()
+
+
+@pytest.fixture()
+def client(session):
+    """Test client bound to a freshly truncated test database.
+
+    ``raise_server_exceptions=False`` lets tests assert on 500 responses
+    produced by unexpected server-side failures (for example rollback tests).
+    """
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    with TestClient(app, raise_server_exceptions=False) as c:
+        yield c
 
 
 @pytest.fixture(scope="function")
