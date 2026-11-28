@@ -1,7 +1,8 @@
 """Runtime configuration. Every value comes from environment variables so the
 same code runs in Docker and on a developer machine."""
 import os
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 
 def _env(key: str, default: str | None = None) -> str | None:
@@ -21,6 +22,7 @@ class Settings:
     demo_today: str | None = _env("DEMO_TODAY")  # YYYY-MM-DD, optional
     upload_max_mb: int = int(_env("UPLOAD_MAX_MB", "10"))
     quarantine_dir: str = _env("QUARANTINE_DIR", "./quarantine")
+    timezone: str = _env("APP_TIMEZONE", "Asia/Kolkata")
     cors_origins: str = _env("CORS_ORIGINS", "http://localhost:5173")
 
 
@@ -31,4 +33,4 @@ def today() -> date:
     """The business 'today'. DEMO_TODAY pins it for repeatable demos and tests."""
     if settings.demo_today:
         return date.fromisoformat(settings.demo_today)
-    return date.today()
+    return datetime.now(ZoneInfo(settings.timezone)).date()

@@ -371,7 +371,7 @@ def respond(db: Session, text: str, lang: str) -> Iterator[dict]:
     yield {"type": "meta", "intent": intent, "card": card, "facts": lines, "proposal": proposal}
 
     final, source = tmpl, "template"
-    use_llm = intent not in ("general", "targeted_search") and not t.empty and llm.usable_for(lang)
+    use_llm = intent not in ("general", "targeted_search", "report_event") and not t.empty and llm.usable_for(lang)
     if use_llm:
         history = list(db.scalars(select(m.ChatMessage).where(m.ChatMessage.channel == "ask")
                                   .order_by(m.ChatMessage.id.desc()).limit(5)))[1:][::-1]

@@ -11,12 +11,14 @@ import json
 import os
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 DATA = Path(os.environ.get("SCOUT_DATA", Path(__file__).parent / "data" / "scout_output.json"))
 FRESHNESS_DAYS = int(os.environ.get("FRESHNESS_DAYS", "30"))
+TZ = ZoneInfo(os.environ.get("APP_TIMEZONE", "Asia/Kolkata"))
 SLOTS = [("morning", time(6)), ("afternoon", time(12)), ("evening", time(18)), ("night", time(23))]
 
 app = FastAPI(title="ClearView Orchestrator", version="1.0.0")
@@ -24,7 +26,7 @@ app = FastAPI(title="ClearView Orchestrator", version="1.0.0")
 
 def base_today() -> date:
     pinned = os.environ.get("DEMO_TODAY")
-    return date.fromisoformat(pinned) if pinned else date.today()
+    return date.fromisoformat(pinned) if pinned else datetime.now(TZ).date()
 
 
 def current_slot(now: datetime) -> tuple[str, datetime]:
@@ -58,7 +60,7 @@ def label(ev: dict, age_days: int) -> str:
 def build_snapshot() -> dict:
     raw = json.loads(DATA.read_text(encoding="utf-8"))
     today = base_today()
-    slot, published = current_slot(datetime.now())
+    slot, published = current_slot(datetime.now(TZ).replace(tzinfo=None))
 
     # Group duplicate reports of the same event, keeping every source (SIG-7).
     groups: dict[str, list[dict]] = {}
