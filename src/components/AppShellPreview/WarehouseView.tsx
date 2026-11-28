@@ -623,7 +623,7 @@ export const WarehouseView: React.FC<WarehouseViewProps> = ({
                           fontSize: '11px',
                           color: '#E6EDF7'
                         }}
-                        formatter={(val: any, name: string) => {
+                        formatter={(val: any, name: any) => {
                           if (name === 'stockLevel') return [`${val} Tonnes`, 'Stock Level'];
                           if (name === 'minThreshold') return [`${val} Tonnes`, 'Min Safety Floor'];
                           return [val, name];
