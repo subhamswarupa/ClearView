@@ -153,29 +153,29 @@ export const VoiceAssistantDemo: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111A2E] rounded-card border border-[#24324D] overflow-hidden shadow-xl flex flex-col h-full">
+    <div className="bg-[#ECE2D2] rounded-card border border-[#DFD5C6] overflow-hidden shadow-xl flex flex-col h-full">
       {/* Top Bar with Language Toggle & STT/TTS Status */}
-      <div className="bg-[#16223A] px-4 py-3 border-b border-[#24324D] flex items-center justify-between">
+      <div className="bg-[#FFFFFF] px-4 py-3 border-b border-[#DFD5C6] flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-md bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+          <div className="w-6 h-6 rounded-md bg-[#611609]/20 border border-[#611609]/40 flex items-center justify-center">
+            <Sparkles className="w-3.5 h-3.5 text-[#611609]" />
           </div>
           <div>
-            <h4 className="text-xs font-semibold text-[#E6EDF7]">
+            <h4 className="text-xs font-semibold text-[#110300]">
               Voice & Conversational Intelligence
             </h4>
-            <span className="text-[10px] text-[#7A8BA8]">
+            <span className="text-[10px] text-[#685C54]">
               Whisper STT · Piper TTS (English + Hindi)
             </span>
           </div>
         </div>
 
         {/* English / Hindi Switch */}
-        <div className="flex items-center gap-1 bg-[#111A2E] border border-[#24324D] rounded-pill p-1 text-xs">
+        <div className="flex items-center gap-1 bg-[#ECE2D2] border border-[#DFD5C6] rounded-pill p-1 text-xs">
           <button
             onClick={() => setLang('en')}
             className={`px-2.5 py-0.5 rounded-full transition-colors ${
-              lang === 'en' ? 'bg-[#2563EB] text-white font-medium' : 'text-[#7A8BA8] hover:text-[#E6EDF7]'
+              lang === 'en' ? 'bg-[#611609] text-white font-medium' : 'text-[#685C54] hover:text-[#110300]'
             }`}
           >
             English
@@ -183,7 +183,7 @@ export const VoiceAssistantDemo: React.FC = () => {
           <button
             onClick={() => setLang('hi')}
             className={`px-2.5 py-0.5 rounded-full transition-colors ${
-              lang === 'hi' ? 'bg-[#2563EB] text-white font-medium' : 'text-[#7A8BA8] hover:text-[#E6EDF7]'
+              lang === 'hi' ? 'bg-[#611609] text-white font-medium' : 'text-[#685C54] hover:text-[#110300]'
             }`}
           >
             हिंदी
@@ -192,7 +192,7 @@ export const VoiceAssistantDemo: React.FC = () => {
       </div>
 
       {/* Chat Messages Transcript */}
-      <div className="p-4 sm:p-5 flex-1 min-h-[280px] max-h-[340px] overflow-y-auto space-y-3.5 bg-[#0B1220]/50">
+      <div className="p-4 sm:p-5 flex-1 min-h-[280px] max-h-[340px] overflow-y-auto space-y-3.5 bg-[#F6F0E9]/50">
         {messages.map((m, idx) => {
           const isUser = m.sender === 'user';
           return (
@@ -200,29 +200,29 @@ export const VoiceAssistantDemo: React.FC = () => {
               key={idx}
               className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
             >
-              <div className="flex items-center gap-1.5 mb-1 text-[10px] text-[#7A8BA8]">
+              <div className="flex items-center gap-1.5 mb-1 text-[10px] text-[#685C54]">
                 <span>{isUser ? 'Business Owner' : 'ClearView AI'}</span>
-                {m.isVoice && <span className="text-[#A78BFA] flex items-center gap-0.5"><Mic className="w-2.5 h-2.5" /> Voice</span>}
+                {m.isVoice && <span className="text-[#611609] flex items-center gap-0.5"><Mic className="w-2.5 h-2.5" /> Voice</span>}
                 <span>· {m.timestamp}</span>
               </div>
 
               <div
                 className={`max-w-[85%] sm:max-w-[78%] rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed ${
                   isUser
-                    ? 'bg-[#16223A] text-[#E6EDF7] border border-[#24324D] rounded-tr-none'
-                    : 'bg-[#8B5CF6]/15 text-[#E6EDF7] border border-[#8B5CF6]/40 rounded-tl-none shadow-sm'
+                    ? 'bg-[#FFFFFF] text-[#110300] border border-[#DFD5C6] rounded-tr-none'
+                    : 'bg-[#611609]/15 text-[#110300] border border-[#611609]/40 rounded-tl-none shadow-sm'
                 }`}
               >
                 <p>{lang === 'hi' && m.hindiText ? m.hindiText : m.text}</p>
 
                 {!isUser && (
-                  <div className="mt-2.5 pt-2 border-t border-[#8B5CF6]/30 flex items-center justify-between text-[11px]">
-                    <span className="text-[#A78BFA] font-medium flex items-center gap-1">
+                  <div className="mt-2.5 pt-2 border-t border-[#611609]/30 flex items-center justify-between text-[11px]">
+                    <span className="text-[#611609] font-medium flex items-center gap-1">
                       <Sparkles className="w-3 h-3" /> Grounded in Business Twin
                     </span>
                     <button
                       onClick={() => speakResponse(lang === 'hi' && m.hindiText ? m.hindiText : m.text)}
-                      className="text-[#60A5FA] hover:text-white flex items-center gap-1 text-[10px] focus-ring rounded p-1"
+                      className="text-[#611609] hover:text-white flex items-center gap-1 text-[10px] focus-ring rounded p-1"
                       title="Listen via Piper TTS"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -236,21 +236,21 @@ export const VoiceAssistantDemo: React.FC = () => {
         })}
 
         {isRecording && (
-          <div className="p-3 bg-[#16223A] border border-[#8B5CF6] rounded-xl text-xs text-[#A78BFA] flex items-center gap-2 animate-pulse">
-            <Radio className="w-4 h-4 text-[#EF4444] animate-ping" />
+          <div className="p-3 bg-[#FFFFFF] border border-[#611609] rounded-xl text-xs text-[#611609] flex items-center gap-2 animate-pulse">
+            <Radio className="w-4 h-4 text-[#8F1D14] animate-ping" />
             <span>{audioTranscript || 'Listening to speech...'}</span>
           </div>
         )}
       </div>
 
       {/* Suggested Questions Pills */}
-      <div className="px-4 py-2 bg-[#111A2E] border-t border-[#24324D] flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <span className="text-[10px] text-[#7A8BA8] shrink-0 font-medium">Try asking:</span>
+      <div className="px-4 py-2 bg-[#ECE2D2] border-t border-[#DFD5C6] flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span className="text-[10px] text-[#685C54] shrink-0 font-medium">Try asking:</span>
         {suggestedQuestions.map((q, i) => (
           <button
             key={i}
             onClick={() => submitQuestion(lang === 'hi' ? q.hi : q.en, false)}
-            className="text-[11px] bg-[#16223A] hover:bg-[#24324D] text-[#9FB0C9] hover:text-[#E6EDF7] border border-[#24324D] px-2.5 py-1 rounded-pill whitespace-nowrap transition-colors"
+            className="text-[11px] bg-[#FFFFFF] hover:bg-[#DFD5C6] text-[#685C54] hover:text-[#110300] border border-[#DFD5C6] px-2.5 py-1 rounded-pill whitespace-nowrap transition-colors"
           >
             {lang === 'hi' ? q.hi : q.en}
           </button>
@@ -258,13 +258,13 @@ export const VoiceAssistantDemo: React.FC = () => {
       </div>
 
       {/* Input / Push to talk controls */}
-      <div className="p-3 bg-[#16223A] border-t border-[#24324D] flex items-center gap-2">
+      <div className="p-3 bg-[#FFFFFF] border-t border-[#DFD5C6] flex items-center gap-2">
         <button
           onClick={handleToggleRecord}
           className={`h-10 px-3 rounded-btn flex items-center gap-2 text-xs font-semibold transition-all focus-ring ${
             isRecording
-              ? 'bg-[#EF4444] text-white animate-pulse'
-              : 'bg-[#8B5CF6]/20 border border-[#8B5CF6]/50 text-[#A78BFA] hover:bg-[#8B5CF6]/30'
+              ? 'bg-[#8F1D14] text-white animate-pulse'
+              : 'bg-[#611609]/20 border border-[#611609]/50 text-[#611609] hover:bg-[#611609]/30'
           }`}
           title="Push to talk (Speech to text)"
         >
@@ -284,11 +284,11 @@ export const VoiceAssistantDemo: React.FC = () => {
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder={lang === 'hi' ? 'ClearView से अपने व्यवसाय के बारे में पूछें...' : 'Ask ClearView about your stock, suppliers or orders...'}
-            className="w-full bg-[#111A2E] border border-[#24324D] rounded-btn px-3 py-2 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus-ring focus:border-[#8B5CF6]"
+            className="w-full bg-[#ECE2D2] border border-[#DFD5C6] rounded-btn px-3 py-2 text-xs text-[#110300] placeholder-[#685C54] focus-ring focus:border-[#611609]"
           />
           <button
             type="submit"
-            className="h-10 w-10 rounded-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white flex items-center justify-center shrink-0 focus-ring"
+            className="h-10 w-10 rounded-btn bg-[#611609] hover:bg-[#7D1E0C] text-white flex items-center justify-center shrink-0 focus-ring"
             aria-label="Send message"
           >
             <Send className="w-4 h-4" />

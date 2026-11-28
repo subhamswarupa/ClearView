@@ -15,20 +15,20 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
   const rec = mockRecommendation;
 
   return (
-    <aside className="fixed inset-y-0 right-0 w-full sm:w-[420px] bg-[#111A2E] border-l border-[#24324D] shadow-2xl z-50 flex flex-col justify-between animate-fadeIn select-none">
+    <aside className="fixed inset-y-0 right-0 w-full sm:w-[420px] bg-[#ECE2D2] border-l border-[#DFD5C6] shadow-2xl z-50 flex flex-col justify-between animate-fadeIn select-none">
       
       {/* Top Header */}
       <div>
-        <div className="p-4 bg-[#16223A] border-b border-[#24324D] flex items-center justify-between">
+        <div className="p-4 bg-[#FFFFFF] border-b border-[#DFD5C6] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#60A5FA]" />
-            <h3 className="text-sm font-bold text-[#E6EDF7]">
+            <Shield className="w-4 h-4 text-[#611609]" />
+            <h3 className="text-sm font-bold text-[#110300]">
               Recommendation Evidence Drawer
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-[#7A8BA8] hover:text-white hover:bg-[#24324D] transition-colors focus-ring"
+            className="p-1 rounded-md text-[#685C54] hover:text-white hover:bg-[#DFD5C6] transition-colors focus-ring"
             aria-label="Close evidence drawer"
           >
             <X className="w-5 h-5" />
@@ -36,13 +36,13 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
         </div>
 
         {/* 3 Tabs: Sources, Calculation, Assumptions */}
-        <div className="grid grid-cols-3 bg-[#0B1220] border-b border-[#24324D] text-xs">
+        <div className="grid grid-cols-3 bg-[#F6F0E9] border-b border-[#DFD5C6] text-xs">
           <button
             onClick={() => setActiveTab('sources')}
             className={`py-3 text-center font-medium border-b-2 transition-colors ${
               activeTab === 'sources'
-                ? 'border-[#2563EB] text-[#60A5FA]'
-                : 'border-transparent text-[#7A8BA8] hover:text-[#E6EDF7]'
+                ? 'border-[#611609] text-[#611609]'
+                : 'border-transparent text-[#685C54] hover:text-[#110300]'
             }`}
           >
             1. Sources
@@ -51,8 +51,8 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
             onClick={() => setActiveTab('calculation')}
             className={`py-3 text-center font-medium border-b-2 transition-colors ${
               activeTab === 'calculation'
-                ? 'border-[#2563EB] text-[#60A5FA]'
-                : 'border-transparent text-[#7A8BA8] hover:text-[#E6EDF7]'
+                ? 'border-[#611609] text-[#611609]'
+                : 'border-transparent text-[#685C54] hover:text-[#110300]'
             }`}
           >
             2. Calculation
@@ -61,8 +61,8 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
             onClick={() => setActiveTab('assumptions')}
             className={`py-3 text-center font-medium border-b-2 transition-colors ${
               activeTab === 'assumptions'
-                ? 'border-[#2563EB] text-[#60A5FA]'
-                : 'border-transparent text-[#7A8BA8] hover:text-[#E6EDF7]'
+                ? 'border-[#611609] text-[#611609]'
+                : 'border-transparent text-[#685C54] hover:text-[#110300]'
             }`}
           >
             3. Assumptions
@@ -76,30 +76,30 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
           {activeTab === 'sources' && (
             <div className="space-y-4">
               <div>
-                <span className="text-[10px] uppercase font-mono text-[#60A5FA] tracking-wider block mb-2">
+                <span className="text-[10px] uppercase font-mono text-[#611609] tracking-wider block mb-2">
                   External Verified Feeds
                 </span>
                 <div className="space-y-2">
                   {rec.evidence.external.map((ext, idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-[#16223A] border border-[#24324D]">
-                      <div className="flex justify-between font-mono text-[10px] text-[#7A8BA8] mb-1">
+                    <div key={idx} className="p-3 rounded-lg bg-[#FFFFFF] border border-[#DFD5C6]">
+                      <div className="flex justify-between font-mono text-[10px] text-[#685C54] mb-1">
                         <span>{ext.source}</span>
                         <span>{ext.date}</span>
                       </div>
-                      <p className="text-[#E6EDF7]">{ext.detail}</p>
+                      <p className="text-[#110300]">{ext.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-mono text-[#22C55E] tracking-wider block mb-2">
+                <span className="text-[10px] uppercase font-mono text-[#1E5E3A] tracking-wider block mb-2">
                   Internal Private Records
                 </span>
-                <div className="p-3 rounded-lg bg-[#16223A] border border-[#24324D] space-y-2">
+                <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#DFD5C6] space-y-2">
                   {rec.evidence.internal.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-[#9FB0C9]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2 text-[#685C54]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1E5E3A] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -111,21 +111,21 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
           {/* TAB 2: CALCULATION */}
           {activeTab === 'calculation' && (
             <div className="space-y-3">
-              <span className="text-[10px] uppercase font-mono text-[#60A5FA] tracking-wider block mb-1">
+              <span className="text-[10px] uppercase font-mono text-[#611609] tracking-wider block mb-1">
                 Deterministic Calculation Trace
               </span>
-              <p className="text-[#7A8BA8] text-[11px] mb-3">
+              <p className="text-[#685C54] text-[11px] mb-3">
                 All numbers are computed by Python domain micro-services with exact unit safety:
               </p>
 
               <div className="space-y-2">
                 {rec.calculationTrace.map((c, idx) => (
-                  <div key={idx} className="p-3 rounded-lg bg-[#16223A] border border-[#24324D] font-mono">
-                    <span className="text-[11px] text-[#60A5FA] font-sans font-semibold block mb-0.5">
+                  <div key={idx} className="p-3 rounded-lg bg-[#FFFFFF] border border-[#DFD5C6] font-mono">
+                    <span className="text-[11px] text-[#611609] font-sans font-semibold block mb-0.5">
                       {c.step}
                     </span>
-                    <div className="text-[10px] text-[#7A8BA8]">{c.formula}</div>
-                    <div className="text-xs font-bold text-[#E6EDF7] mt-1 text-right">
+                    <div className="text-[10px] text-[#685C54]">{c.formula}</div>
+                    <div className="text-xs font-bold text-[#110300] mt-1 text-right">
                       = {c.result}
                     </div>
                   </div>
@@ -137,20 +137,20 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
           {/* TAB 3: ASSUMPTIONS */}
           {activeTab === 'assumptions' && (
             <div className="space-y-3">
-              <span className="text-[10px] uppercase font-mono text-[#F59E0B] tracking-wider block mb-1">
+              <span className="text-[10px] uppercase font-mono text-[#A4580C] tracking-wider block mb-1">
                 Declared Assumptions & Uncertainty
               </span>
               
               <div className="space-y-2.5">
                 {rec.assumptions.map((assump, idx) => (
-                  <div key={idx} className="p-3 rounded-lg bg-[#16223A] border border-[#24324D] flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
-                    <p className="text-[#E6EDF7] leading-relaxed">{assump}</p>
+                  <div key={idx} className="p-3 rounded-lg bg-[#FFFFFF] border border-[#DFD5C6] flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-[#A4580C] shrink-0 mt-0.5" />
+                    <p className="text-[#110300] leading-relaxed">{assump}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="p-3 rounded-lg bg-[#0B1220] border border-[#24324D] text-[11px] text-[#7A8BA8]">
+              <div className="p-3 rounded-lg bg-[#F6F0E9] border border-[#DFD5C6] text-[11px] text-[#685C54]">
                 If any operational constraint changes, the local decision engine recomputes candidate rankings automatically.
               </div>
             </div>
@@ -160,11 +160,11 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ isOpen, onClose 
       </div>
 
       {/* Drawer Footer */}
-      <div className="p-4 bg-[#16223A] border-t border-[#24324D] flex items-center justify-between text-xs text-[#7A8BA8]">
-        <span>Audit ID: <code className="text-[#E6EDF7]">trace_hdpe_901</code></span>
+      <div className="p-4 bg-[#FFFFFF] border-t border-[#DFD5C6] flex items-center justify-between text-xs text-[#685C54]">
+        <span>Audit ID: <code className="text-[#110300]">trace_hdpe_901</code></span>
         <button
           onClick={onClose}
-          className="text-[#60A5FA] hover:underline font-medium"
+          className="text-[#611609] hover:underline font-medium"
         >
           Close Drawer
         </button>

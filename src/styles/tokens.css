@@ -1,34 +1,41 @@
 :root {
-  /* Backgrounds */
-  --bg: #080F12;
-  --surface: #0D1A1F;
-  --elevated: #132029;
-  --border: #1E3040;
+  /* Canvas & Primary Surfaces — Nevra Warm Oatmeal & Sand */
+  --bg: #F6F0E9;
+  --surface: #FFFFFF;
+  --elevated: #ECE2D2;
+  --border: #DFD5C6;
 
-  /* Primary accent — dark teal */
-  --primary: #2A7A7A;
-  --primary-hover: #35959A;
-  --link: #5BB8BC;
+  /* Primary signature accent — Nevra Deep Wine / Rust */
+  --primary: #611609;
+  --primary-hover: #7D1E0C;
+  --link: #611609;
 
   /* Accent tones */
-  --accent: #5BB8BC;
-  --accent-muted: #3D7F82;
-  --accent-subtle: rgba(91,184,188,0.08);
+  --accent: #611609;
+  --accent-muted: #8C2B1C;
+  --accent-subtle: rgba(97, 22, 9, 0.08);
 
-  /* Light surface for alternating sections */
-  --light-bg: #F4F7F8;
-  --light-surface: #EAEFF1;
-  --light-border: #CBD8DC;
+  /* Secondary surface for cards & wells */
+  --light-bg: #F6F0E9;
+  --light-surface: #ECE2D2;
+  --light-border: #DFD5C6;
 
-  /* Status */
-  --success: #2D9E6B;
-  --warning: #D4860A;
-  --danger: #C8403A;
+  /* Semantic status colors (adapted to warm palette) */
+  --success: #1E5E3A;
+  --warning: #A4580C;
+  --danger: #8F1D14;
 
-  /* Typography */
-  --text: #EDF2F4;
-  --text-muted: #8AAAB2;
-  --text-faint: #526870;
-  --text-dark: #0E1E24;
-  --text-dark-muted: #3A5560;
+  /* Typography — Nevra Obsidian Espresso & Warm Taupe */
+  --text: #110300;
+  --text-muted: #685C54;
+  --text-faint: #8C7F76;
+  --text-dark: #110300;
+  --text-dark-muted: #685C54;
+
+  /* Dark mode / dark card accents (Sidebar & dark containers) */
+  --dark-bg: #110300;
+  --dark-surface: #1C0804;
+  --dark-border: #2E120B;
+  --dark-text: #ECE2D2;
+  --dark-text-muted: #9E8B80;
 }

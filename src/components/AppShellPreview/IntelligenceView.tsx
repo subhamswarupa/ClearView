@@ -115,7 +115,7 @@ function formatTime(iso: string | null | undefined): string {
 
 /* ───────────────────────── Stale badge ───────────────────────── */
 const StaleBadge: React.FC<{ lastUpdated: string | null }> = ({ lastUpdated }) => (
-  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
+  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#A4580C]/15 text-[#A4580C] border border-[#A4580C]/30">
     <AlertTriangle className="w-3 h-3" /> Stale: last updated {formatTime(lastUpdated)}
   </span>
 );
@@ -130,10 +130,10 @@ class SectionErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="bg-[#111A2E] border border-[#EF4444]/30 rounded-xl p-6 text-center">
-          <AlertCircle className="w-8 h-8 text-[#EF4444] mx-auto mb-2" />
-          <p className="text-sm text-[#E6EDF7] font-semibold">{this.props.title} encountered an error</p>
-          <p className="text-xs text-[#7A8BA8] mt-1">{this.state.error}</p>
+        <div className="bg-[#ECE2D2] border border-[#8F1D14]/30 rounded-xl p-6 text-center">
+          <AlertCircle className="w-8 h-8 text-[#8F1D14] mx-auto mb-2" />
+          <p className="text-sm text-[#110300] font-semibold">{this.props.title} encountered an error</p>
+          <p className="text-xs text-[#685C54] mt-1">{this.state.error}</p>
         </div>
       );
     }
@@ -388,17 +388,17 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
   const detailImpact = detail && (detail.current.precipitation > 10 || detail.current.windSpeed > 40)
     ? 'Potential disruption' : 'Normal operations';
   const detailImpactColor = detailImpact === 'Normal operations'
-    ? 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30'
-    : 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30';
+    ? 'bg-[#1E5E3A]/15 text-[#1E5E3A] border-[#1E5E3A]/30'
+    : 'bg-[#A4580C]/15 text-[#A4580C] border-[#A4580C]/30';
 
   // Type badge styling
   const typeBadge = useMemo(() => {
     if (!detail) return null;
     const t = detail.type;
-    if (t === 'factory') return { label: 'Factory Site', bg: 'bg-[#3B82F6]/15 text-[#93C5FD] border-[#3B82F6]/30' };
-    if (t === 'state') return { label: 'State', bg: 'bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/30' };
-    if (t === 'ut') return { label: 'Union Territory', bg: 'bg-[#06B6D4]/15 text-[#67E8F9] border-[#06B6D4]/30' };
-    return { label: 'District', bg: 'bg-[#10B981]/15 text-[#6EE7B7] border-[#10B981]/30' };
+    if (t === 'factory') return { label: 'Factory Site', bg: 'bg-[#611609]/15 text-[#611609] border-[#611609]/30' };
+    if (t === 'state') return { label: 'State', bg: 'bg-[#611609]/15 text-[#611609] border-[#611609]/30' };
+    if (t === 'ut') return { label: 'Union Territory', bg: 'bg-[#611609]/15 text-[#611609] border-[#611609]/30' };
+    return { label: 'District', bg: 'bg-[#1E5E3A]/15 text-[#1E5E3A] border-[#1E5E3A]/30' };
   }, [detail]);
 
   // Selected district name display
@@ -415,26 +415,26 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
       {/* ═══ PAGE HEADER ═══ */}
       <div>
-        <h2 className="text-2xl font-bold text-[#E6EDF7]">Disruption Intelligence</h2>
-        <p className="text-sm text-[#9FB0C9] mt-1">
+        <h2 className="text-2xl font-bold text-[#110300]">Disruption Intelligence</h2>
+        <p className="text-sm text-[#685C54] mt-1">
           Live weather conditions across India and real-time business news affecting manufacturing operations.
         </p>
       </div>
 
       {/* ═══ 1. WEATHER SECTION ═══ */}
       <SectionErrorBoundary title="Weather">
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-5 shadow-lg space-y-5">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-5 shadow-lg space-y-5">
           
           {/* Controls Bar: Search Combobox + District Selector */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#24324D]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DFD5C6]">
             <div>
-              <h3 className="text-base font-bold text-[#E6EDF7] mb-2">1. Weather</h3>
+              <h3 className="text-base font-bold text-[#110300] mb-2">1. Weather</h3>
               <div className="flex flex-wrap items-center gap-3">
 
                 {/* ── Type-Ahead Search Combobox ── */}
                 <div className="relative w-72 sm:w-80">
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-[#7A8BA8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 text-[#685C54] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       ref={searchInputRef}
                       type="text"
@@ -447,12 +447,12 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                       onFocus={() => setIsSearchOpen(true)}
                       onKeyDown={handleSearchKeyDown}
                       placeholder={detail?.label ? `Current: ${detail.label}` : "Search a state, UT or factory..."}
-                      className="w-full bg-[#16223A] border border-[#24324D] rounded-lg pl-8 pr-8 py-2 text-xs text-[#E6EDF7] placeholder-[#9FB0C9] focus:outline-none focus:ring-1 focus:ring-[#60A5FA]"
+                      className="w-full bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg pl-8 pr-8 py-2 text-xs text-[#110300] placeholder-[#685C54] focus:outline-none focus:ring-1 focus:ring-[#611609]"
                     />
                     {searchQuery && (
                       <button
                         onClick={handleClearSearch}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7A8BA8] hover:text-[#E6EDF7]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#685C54] hover:text-[#110300]"
                         aria-label="Clear search"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -464,10 +464,10 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                   {isSearchOpen && (
                     <div
                       ref={searchDropdownRef}
-                      className="absolute z-50 left-0 right-0 mt-1 max-h-72 overflow-y-auto bg-[#16223A] border border-[#24324D] rounded-lg shadow-xl py-1 text-xs no-scrollbar"
+                      className="absolute z-50 left-0 right-0 mt-1 max-h-72 overflow-y-auto bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg shadow-xl py-1 text-xs no-scrollbar"
                     >
                       {flatSearchResults.length === 0 ? (
-                        <div className="px-3 py-3 text-center text-[#7A8BA8]">
+                        <div className="px-3 py-3 text-center text-[#685C54]">
                           No match found for "{searchQuery}"
                         </div>
                       ) : (
@@ -475,7 +475,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                           {/* Factories Group */}
                           {groupedResults.factories.length > 0 && (
                             <div>
-                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#60A5FA] uppercase tracking-wider bg-[#0E1726]/60">
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#611609] uppercase tracking-wider bg-[#ECE2D2]">
                                 Factories
                               </div>
                               {groupedResults.factories.map(item => {
@@ -484,15 +484,15 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                                   <button
                                     key={item.id}
                                     onClick={() => handleSelectLocation(item)}
-                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
-                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#F6F0E9] transition-colors ${
+                                      isSelected ? 'bg-[#611609]/20 text-[#611609] font-semibold' : 'text-[#110300]'
                                     }`}
                                   >
                                     <div className="flex items-center gap-2">
-                                      <Building className="w-3.5 h-3.5 text-[#3B82F6]" />
+                                      <Building className="w-3.5 h-3.5 text-[#611609]" />
                                       <span>{item.name}</span>
                                     </div>
-                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#611609]" />}
                                   </button>
                                 );
                               })}
@@ -502,7 +502,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                           {/* States Group */}
                           {groupedResults.states.length > 0 && (
                             <div>
-                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#A78BFA] uppercase tracking-wider bg-[#0E1726]/60">
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#611609] uppercase tracking-wider bg-[#ECE2D2]">
                                 States
                               </div>
                               {groupedResults.states.map(item => {
@@ -511,15 +511,15 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                                   <button
                                     key={item.id}
                                     onClick={() => handleSelectLocation(item)}
-                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
-                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#F6F0E9] transition-colors ${
+                                      isSelected ? 'bg-[#611609]/20 text-[#611609] font-semibold' : 'text-[#110300]'
                                     }`}
                                   >
                                     <div className="flex items-center gap-2">
-                                      <MapPin className="w-3.5 h-3.5 text-[#8B5CF6]" />
+                                      <MapPin className="w-3.5 h-3.5 text-[#611609]" />
                                       <span>{item.name}</span>
                                     </div>
-                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#611609]" />}
                                   </button>
                                 );
                               })}
@@ -529,7 +529,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                           {/* Union Territories Group */}
                           {groupedResults.uts.length > 0 && (
                             <div>
-                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#67E8F9] uppercase tracking-wider bg-[#0E1726]/60">
+                              <div className="px-3 py-1.5 text-[10px] font-bold text-[#611609] uppercase tracking-wider bg-[#ECE2D2]">
                                 Union Territories
                               </div>
                               {groupedResults.uts.map(item => {
@@ -538,15 +538,15 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                                   <button
                                     key={item.id}
                                     onClick={() => handleSelectLocation(item)}
-                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
-                                      isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                    className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#F6F0E9] transition-colors ${
+                                      isSelected ? 'bg-[#611609]/20 text-[#611609] font-semibold' : 'text-[#110300]'
                                     }`}
                                   >
                                     <div className="flex items-center gap-2">
-                                      <MapPin className="w-3.5 h-3.5 text-[#06B6D4]" />
+                                      <MapPin className="w-3.5 h-3.5 text-[#611609]" />
                                       <span>{item.name}</span>
                                     </div>
-                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                    {isSelected && <Check className="w-3.5 h-3.5 text-[#611609]" />}
                                   </button>
                                 );
                               })}
@@ -563,28 +563,28 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                   <div className="relative w-64" ref={districtDropdownRef}>
                     <button
                       onClick={() => setIsDistrictDropdownOpen(!isDistrictDropdownOpen)}
-                      className="w-full bg-[#16223A] border border-[#24324D] rounded-lg px-3 py-2 text-xs text-[#E6EDF7] flex items-center justify-between hover:border-[#60A5FA]/40 transition-colors"
+                      className="w-full bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg px-3 py-2 text-xs text-[#110300] flex items-center justify-between hover:border-[#611609]/40 transition-colors"
                     >
                       <span className="truncate">
                         {selectedDistrictName ? selectedDistrictName : `Select a district (${districtsList.length})`}
                       </span>
                       {loadingDistricts ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#60A5FA]" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#611609]" />
                       ) : (
-                        <ChevronDown className="w-3.5 h-3.5 text-[#7A8BA8]" />
+                        <ChevronDown className="w-3.5 h-3.5 text-[#685C54]" />
                       )}
                     </button>
 
                     {isDistrictDropdownOpen && (
-                      <div className="absolute z-50 left-0 right-0 mt-1 max-h-72 bg-[#16223A] border border-[#24324D] rounded-lg shadow-xl py-1 text-xs">
+                      <div className="absolute z-50 left-0 right-0 mt-1 max-h-72 bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg shadow-xl py-1 text-xs">
                         {/* Search filter inside district list */}
-                        <div className="p-2 border-b border-[#24324D]">
+                        <div className="p-2 border-b border-[#DFD5C6]">
                           <input
                             type="text"
                             value={districtSearchQuery}
                             onChange={e => setDistrictSearchQuery(e.target.value)}
                             placeholder="Filter districts..."
-                            className="w-full bg-[#0E1726] border border-[#24324D] rounded px-2.5 py-1 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus:outline-none focus:ring-1 focus:ring-[#60A5FA]"
+                            className="w-full bg-[#F6F0E9] border border-[#DFD5C6] rounded px-2.5 py-1 text-xs text-[#110300] placeholder-[#685C54] focus:outline-none focus:ring-1 focus:ring-[#611609]"
                             autoFocus
                           />
                         </div>
@@ -593,17 +593,17 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                           {/* Option 1: State overview */}
                           <button
                             onClick={() => handleSelectDistrict(null)}
-                            className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#1E293B] font-semibold border-b border-[#24324D]/60 ${
-                              selectedDistrictId === null ? 'bg-[#2563EB]/20 text-[#60A5FA]' : 'text-[#93C5FD]'
+                            className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-[#F6F0E9] font-semibold border-b border-[#DFD5C6]/60 ${
+                              selectedDistrictId === null ? 'bg-[#611609]/20 text-[#611609]' : 'text-[#611609]'
                             }`}
                           >
                             <span>State overview</span>
-                            {selectedDistrictId === null && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                            {selectedDistrictId === null && <Check className="w-3.5 h-3.5 text-[#611609]" />}
                           </button>
 
                           {/* Districts */}
                           {filteredDistricts.length === 0 ? (
-                            <div className="px-3 py-2 text-center text-[#7A8BA8]">No district found</div>
+                            <div className="px-3 py-2 text-center text-[#685C54]">No district found</div>
                           ) : (
                             filteredDistricts.map(d => {
                               const isSelected = selectedDistrictId === d.id;
@@ -611,12 +611,12 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                                 <button
                                   key={d.id}
                                   onClick={() => handleSelectDistrict(d.id)}
-                                  className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-[#1E293B] transition-colors ${
-                                    isSelected ? 'bg-[#2563EB]/20 text-[#60A5FA] font-semibold' : 'text-[#E6EDF7]'
+                                  className={`w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-[#F6F0E9] transition-colors ${
+                                    isSelected ? 'bg-[#611609]/20 text-[#611609] font-semibold' : 'text-[#110300]'
                                   }`}
                                 >
                                   <span>{d.name}</span>
-                                  {isSelected && <Check className="w-3.5 h-3.5 text-[#60A5FA]" />}
+                                  {isSelected && <Check className="w-3.5 h-3.5 text-[#611609]" />}
                                 </button>
                               );
                             })
@@ -642,8 +642,8 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
           {/* ── Weather Detail Card (Smooth Transition, No Jump) ── */}
           {isSwitching ? (
             <div className="py-12 flex flex-col items-center justify-center text-center">
-              <Loader2 className="w-7 h-7 text-[#60A5FA] animate-spin mb-2" />
-              <p className="text-xs text-[#9FB0C9]">Loading weather conditions...</p>
+              <Loader2 className="w-7 h-7 text-[#611609] animate-spin mb-2" />
+              <p className="text-xs text-[#685C54]">Loading weather conditions...</p>
             </div>
           ) : detail ? (
             <div className="space-y-4">
@@ -652,13 +652,13 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                 {/* Left: Temp & Primary Readings */}
                 <div className="flex items-center gap-5 min-w-0">
                   <div className="flex items-center gap-3">
-                    <DetailIcon className="w-14 h-14 text-[#F59E0B]" />
+                    <DetailIcon className="w-14 h-14 text-[#A4580C]" />
                     <div>
-                      <div className="text-4xl font-bold text-[#E6EDF7]">{detail.current.temperature}°C</div>
-                      <div className="text-sm text-[#9FB0C9]">{detail.current.description}</div>
+                      <div className="text-4xl font-bold text-[#110300]">{detail.current.temperature}°C</div>
+                      <div className="text-sm text-[#685C54]">{detail.current.description}</div>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-xs text-[#CBD5E1] font-semibold flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#60A5FA]" /> {detail.label}
+                        <span className="text-xs text-[#685C54] font-semibold flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#611609]" /> {detail.label}
                         </span>
                         {typeBadge && (
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold border uppercase ${typeBadge.bg}`}>
@@ -671,29 +671,29 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
                   <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs ml-4">
                     <div>
-                      <span className="text-[#7A8BA8]">Rainfall</span>
-                      <div className="text-[#E6EDF7] font-semibold">{detail.current.precipitation} mm</div>
+                      <span className="text-[#685C54]">Rainfall</span>
+                      <div className="text-[#110300] font-semibold">{detail.current.precipitation} mm</div>
                     </div>
                     <div>
-                      <span className="text-[#7A8BA8]">Humidity</span>
-                      <div className="text-[#E6EDF7] font-semibold">{detail.current.humidity}%</div>
+                      <span className="text-[#685C54]">Humidity</span>
+                      <div className="text-[#110300] font-semibold">{detail.current.humidity}%</div>
                     </div>
                     <div>
-                      <span className="text-[#7A8BA8]">Wind Speed</span>
-                      <div className="text-[#E6EDF7] font-semibold">{detail.current.windSpeed} km/h</div>
+                      <span className="text-[#685C54]">Wind Speed</span>
+                      <div className="text-[#110300] font-semibold">{detail.current.windSpeed} km/h</div>
                     </div>
                     <div>
-                      <span className="text-[#7A8BA8]">30-Day Trend</span>
-                      <div className="text-[#E6EDF7] font-semibold flex items-center gap-1">
-                        {detail.trend30 === 'Warming' && <TrendingUp className="w-3.5 h-3.5 text-[#EF4444]" />}
-                        {detail.trend30 === 'Cooling' && <TrendingDown className="w-3.5 h-3.5 text-[#3B82F6]" />}
+                      <span className="text-[#685C54]">30-Day Trend</span>
+                      <div className="text-[#110300] font-semibold flex items-center gap-1">
+                        {detail.trend30 === 'Warming' && <TrendingUp className="w-3.5 h-3.5 text-[#8F1D14]" />}
+                        {detail.trend30 === 'Cooling' && <TrendingDown className="w-3.5 h-3.5 text-[#611609]" />}
                         {detail.trend30}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="hidden lg:block w-px h-20 bg-[#24324D]" />
+                <div className="hidden lg:block w-px h-20 bg-[#DFD5C6]" />
 
                 {/* Center: 7-day forecast strip */}
                 <div className="flex items-center gap-3 overflow-x-auto no-scrollbar flex-1">
@@ -701,10 +701,10 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                     const FIcon = weatherIcon(d.weatherCode);
                     return (
                       <div key={i} className="flex flex-col items-center min-w-[52px] gap-1">
-                        <span className="text-[11px] text-[#7A8BA8] font-medium">{d.day}</span>
-                        <FIcon className="w-5 h-5 text-[#9FB0C9]" />
-                        <span className="text-xs text-[#E6EDF7] font-semibold">{d.tempMax}°</span>
-                        <span className="text-[10px] text-[#7A8BA8]">{d.tempMin}°</span>
+                        <span className="text-[11px] text-[#685C54] font-medium">{d.day}</span>
+                        <FIcon className="w-5 h-5 text-[#685C54]" />
+                        <span className="text-xs text-[#110300] font-semibold">{d.tempMax}°</span>
+                        <span className="text-[10px] text-[#685C54]">{d.tempMin}°</span>
                       </div>
                     );
                   })}
@@ -714,7 +714,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                 {detail.disruptions.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 self-start">
                     {detail.disruptions.map(d => (
-                      <span key={d} className="px-2 py-1 rounded text-[10px] font-bold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30">
+                      <span key={d} className="px-2 py-1 rounded text-[10px] font-bold bg-[#8F1D14]/15 text-[#8F1D14] border border-[#8F1D14]/30">
                         ⚠ {d}
                       </span>
                     ))}
@@ -724,27 +724,27 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
               {/* District headquarters disclaimer note (shown under district cards) */}
               {detail.type === 'district' && (
-                <p className="text-[11px] text-[#7A8BA8] italic">
+                <p className="text-[11px] text-[#685C54] italic">
                   * Forecast for the district headquarters point, not a district-wide average.
                 </p>
               )}
             </div>
           ) : (
-            <div className="py-8 text-center text-xs text-[#9FB0C9]">
+            <div className="py-8 text-center text-xs text-[#685C54]">
               Select a location to view weather intelligence.
             </div>
           )}
 
           {/* ── Disruption Alert Line (Lazy & Clickable) ── */}
           {weatherAlerts.data?.alertStripEnabled && (
-            <div className="pt-3 border-t border-[#24324D] flex items-center justify-between text-xs flex-wrap gap-2">
+            <div className="pt-3 border-t border-[#DFD5C6] flex items-center justify-between text-xs flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <Activity className="w-3.5 h-3.5 text-[#60A5FA]" />
+                <Activity className="w-3.5 h-3.5 text-[#611609]" />
                 {weatherAlerts.data.disruptions.length === 0 ? (
-                  <span className="text-[#9FB0C9]">No active disruptions across monitored locations</span>
+                  <span className="text-[#685C54]">No active disruptions across monitored locations</span>
                 ) : (
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[#EF4444] font-semibold">Active disruptions:</span>
+                    <span className="text-[#8F1D14] font-semibold">Active disruptions:</span>
                     {weatherAlerts.data.disruptions.map(d => (
                       <button
                         key={d.id}
@@ -752,7 +752,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                           const item = SEARCHABLE_LOCATIONS.find(l => l.id === d.id);
                           if (item) handleSelectLocation(item);
                         }}
-                        className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/30 transition-colors cursor-pointer"
+                        className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#8F1D14]/15 hover:bg-[#8F1D14]/25 text-[#8F1D14] border border-[#8F1D14]/30 transition-colors cursor-pointer"
                       >
                         {d.name} ({d.flags.join(', ')})
                       </button>
@@ -760,20 +760,20 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
                   </div>
                 )}
               </div>
-              <div className="text-[10px] text-[#7A8BA8]">
+              <div className="text-[10px] text-[#685C54]">
                 Coordinates: {detail?.lat?.toFixed(2)}°N, {detail?.lon?.toFixed(2)}°E
               </div>
             </div>
           )}
 
           {/* Footer Strip */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#24324D] text-[11px] text-[#7A8BA8]">
+          <div className="flex items-center justify-between pt-3 border-t border-[#DFD5C6] text-[11px] text-[#685C54]">
             <span>Last Updated: {formatTime(detail?.fetchedAt)}</span>
             <a
               href="https://open-meteo.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#60A5FA] hover:underline"
+              className="text-[#611609] hover:underline"
             >
               Weather data by Open-Meteo.com
             </a>
@@ -784,30 +784,30 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
       {/* ═══ 2. DAILY BUSINESS UPDATES (UNTOUCHED GOOGLE NEWS RSS) ═══ */}
       <SectionErrorBoundary title="Daily Business Updates">
-        <div className="bg-[#111A2E] border border-[#24324D] rounded-xl p-5 shadow-lg space-y-4">
+        <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-xl p-5 shadow-lg space-y-4">
 
           {/* Header + Refresh */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#24324D]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DFD5C6]">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-[#E6EDF7]">2. Daily Business Updates</h3>
+                <h3 className="text-base font-bold text-[#110300]">2. Daily Business Updates</h3>
                 {news.data?.stats && (
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                     news.data.stats.sourceStatus === 'live'
-                      ? 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/30'
+                      ? 'bg-[#1E5E3A]/15 text-[#1E5E3A] border-[#1E5E3A]/30'
                       : news.data.stats.sourceStatus === 'stale'
-                      ? 'bg-[#F59E0B]/15 text-[#F59E0B] border-[#F59E0B]/30'
-                      : 'bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444]/30'
+                      ? 'bg-[#A4580C]/15 text-[#A4580C] border-[#A4580C]/30'
+                      : 'bg-[#8F1D14]/15 text-[#8F1D14] border-[#8F1D14]/30'
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${
-                      news.data.stats.sourceStatus === 'live' ? 'bg-[#22C55E] animate-pulse' : 'bg-[#F59E0B]'
+                      news.data.stats.sourceStatus === 'live' ? 'bg-[#1E5E3A] animate-pulse' : 'bg-[#A4580C]'
                     }`} />
                     {news.data.stats.sourceName} — {news.data.stats.sourceStatus}
                   </span>
                 )}
                 {news.stale && <StaleBadge lastUpdated={news.lastUpdated} />}
               </div>
-              <p className="text-[11px] text-[#9FB0C9] mt-0.5">
+              <p className="text-[11px] text-[#685C54] mt-0.5">
                 News headlines (third-party) from Google News India affecting manufacturing operations.
               </p>
             </div>
@@ -816,11 +816,11 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
               disabled={refreshingNews}
               className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all shadow-md ${
                 refreshingNews
-                  ? 'bg-[#1E293B] text-[#7A8BA8] border border-[#334155] cursor-not-allowed'
-                  : 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#3B82F6]/40 cursor-pointer active:scale-95'
+                  ? 'bg-[#F6F0E9] text-[#685C54] border border-[#DFD5C6] cursor-not-allowed'
+                  : 'bg-[#611609] hover:bg-[#7D1E0C] text-white border border-[#611609]/40 cursor-pointer active:scale-95'
               }`}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshingNews ? 'animate-spin text-[#60A5FA]' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${refreshingNews ? 'animate-spin text-[#611609]' : ''}`} />
               {refreshingNews ? 'Refreshing...' : 'REFRESH ALL NEWS'}
             </button>
           </div>
@@ -828,21 +828,21 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
           {/* Stats tiles */}
           {news.data?.stats && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div className="bg-[#16223A] border border-[#24324D] rounded-lg p-2.5">
-                <span className="text-[10px] font-medium text-[#7A8BA8] block">Total Articles</span>
-                <span className="text-base font-bold text-[#E6EDF7] mt-0.5 block">{news.data.stats.totalArticles}</span>
+              <div className="bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg p-2.5">
+                <span className="text-[10px] font-medium text-[#685C54] block">Total Articles</span>
+                <span className="text-base font-bold text-[#110300] mt-0.5 block">{news.data.stats.totalArticles}</span>
               </div>
-              <div className="bg-[#16223A] border border-[#24324D] rounded-lg p-2.5">
-                <span className="text-[10px] font-medium text-[#7A8BA8] block">New Today</span>
-                <span className="text-base font-bold text-[#22C55E] mt-0.5 block">+{news.data.stats.newToday}</span>
+              <div className="bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg p-2.5">
+                <span className="text-[10px] font-medium text-[#685C54] block">New Today</span>
+                <span className="text-base font-bold text-[#1E5E3A] mt-0.5 block">+{news.data.stats.newToday}</span>
               </div>
-              <div className="bg-[#16223A] border border-[#24324D] rounded-lg p-2.5">
-                <span className="text-[10px] font-medium text-[#7A8BA8] block">Active Sources</span>
-                <span className="text-base font-bold text-[#60A5FA] mt-0.5 block">{news.data.stats.activeSources} / {news.data.stats.totalSources}</span>
+              <div className="bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg p-2.5">
+                <span className="text-[10px] font-medium text-[#685C54] block">Active Sources</span>
+                <span className="text-base font-bold text-[#611609] mt-0.5 block">{news.data.stats.activeSources} / {news.data.stats.totalSources}</span>
               </div>
-              <div className="bg-[#16223A] border border-[#24324D] rounded-lg p-2.5">
-                <span className="text-[10px] font-medium text-[#7A8BA8] block">Last Refresh</span>
-                <span className="text-[11px] font-semibold text-[#9FB0C9] mt-1 block truncate">
+              <div className="bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg p-2.5">
+                <span className="text-[10px] font-medium text-[#685C54] block">Last Refresh</span>
+                <span className="text-[11px] font-semibold text-[#685C54] mt-1 block truncate">
                   {news.data.stats.lastRefresh ? formatRelativeTime(news.data.stats.lastRefresh) : '—'}
                 </span>
               </div>
@@ -851,11 +851,11 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
 
           {/* Search bar */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#7A8BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#685C54] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text" value={newsSearch} onChange={e => setNewsSearch(e.target.value)}
               placeholder="Filter articles by keyword..."
-              className="w-full bg-[#16223A] border border-[#24324D] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus:outline-none focus:ring-1 focus:ring-[#60A5FA]"
+              className="w-full bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#110300] placeholder-[#685C54] focus:outline-none focus:ring-1 focus:ring-[#611609]"
             />
           </div>
 
@@ -863,59 +863,59 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
           <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
             {news.loading && !news.data ? (
               <div className="flex flex-col items-center justify-center py-10">
-                <Loader2 className="w-6 h-6 text-[#60A5FA] animate-spin mb-2" />
-                <p className="text-xs text-[#9FB0C9]">Loading business news...</p>
+                <Loader2 className="w-6 h-6 text-[#611609] animate-spin mb-2" />
+                <p className="text-xs text-[#685C54]">Loading business news...</p>
               </div>
             ) : filteredNews.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-10 bg-[#16223A]/40 rounded-xl border border-[#24324D]">
-                <Newspaper className="w-8 h-8 text-[#7A8BA8] mb-2" />
-                <p className="text-xs font-semibold text-[#E6EDF7]">No articles found</p>
-                <p className="text-[11px] text-[#7A8BA8] mt-1">Try a different keyword or click REFRESH ALL NEWS.</p>
+              <div className="flex flex-col items-center justify-center py-10 bg-[#FFFFFF]/40 rounded-xl border border-[#DFD5C6]">
+                <Newspaper className="w-8 h-8 text-[#685C54] mb-2" />
+                <p className="text-xs font-semibold text-[#110300]">No articles found</p>
+                <p className="text-[11px] text-[#685C54] mt-1">Try a different keyword or click REFRESH ALL NEWS.</p>
               </div>
             ) : (
               filteredNews.map((item: NewsArticle) => (
-                <div key={item.id} className="p-3.5 rounded-xl bg-[#16223A] border border-[#24324D] hover:border-[#60A5FA]/40 transition-all flex gap-3 group">
+                <div key={item.id} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#DFD5C6] hover:border-[#611609]/40 transition-all flex gap-3 group">
                   <div className="mt-1 shrink-0">
-                    <div className="w-2 h-2 rounded-full bg-[#3B82F6] group-hover:scale-125 transition-transform" />
+                    <div className="w-2 h-2 rounded-full bg-[#611609] group-hover:scale-125 transition-transform" />
                   </div>
                   <div className="min-w-0 flex-1">
                     {/* Meta bar */}
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#3B82F6]/15 text-[#93C5FD] border border-[#3B82F6]/30">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#611609]/15 text-[#611609] border border-[#611609]/30">
                           News headline (third-party)
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#7A8BA8] flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-[#685C54] flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {formatRelativeTime(item.pubDate)}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h4 className="text-xs font-bold text-[#E6EDF7] group-hover:text-white leading-snug">
+                    <h4 className="text-xs font-bold text-[#110300] group-hover:text-white leading-snug">
                       {item.title}
                     </h4>
 
                     {/* Snippet */}
                     {item.snippet && (
-                      <p className="text-[11px] text-[#9FB0C9] mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-[#685C54] mt-1 line-clamp-2 leading-relaxed">
                         {item.snippet}
                       </p>
                     )}
 
                     {/* Footer */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-[#24324D]/60 text-[10px]">
-                      <div className="text-[#7A8BA8]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-[#DFD5C6]/60 text-[10px]">
+                      <div className="text-[#685C54]">
                         <span>Publisher: </span>
-                        <span className="font-semibold text-[#CBD5E1]">{item.publisher}</span>
-                        <span className="text-[#60A5FA] ml-1.5">• {item.source}</span>
+                        <span className="font-semibold text-[#DFD5C6]">{item.publisher}</span>
+                        <span className="text-[#611609] ml-1.5">• {item.source}</span>
                       </div>
                       <a
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
+                        className="text-[#611609] hover:text-[#611609] font-semibold hover:underline inline-flex items-center gap-1 shrink-0"
                       >
                         Read Original Source
                         <ExternalLink className="w-3 h-3" />
@@ -928,7 +928,7 @@ export const IntelligenceView: React.FC<IntelligenceViewProps> = () => {
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between pt-3 border-t border-[#24324D] text-[11px] text-[#7A8BA8]">
+          <div className="flex items-center justify-between pt-3 border-t border-[#DFD5C6] text-[11px] text-[#685C54]">
             <span>Last Checked: {news.data?.stats?.lastRefresh ? formatRelativeTime(news.data.stats.lastRefresh) : '—'}</span>
             <span>Source: Google News India RSS</span>
           </div>

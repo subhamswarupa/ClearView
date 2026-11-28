@@ -63,27 +63,27 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
     switch (action) {
       case 'approved':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#22C55E]/15 text-[#22C55E] border border-[#22C55E]/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1E5E3A]/15 text-[#1E5E3A] border border-[#1E5E3A]/30">
             <CheckCircle2 className="w-3 h-3" />
             Approved
           </span>
         );
       case 'modified':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#60A5FA]/15 text-[#60A5FA] border border-[#60A5FA]/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#611609]/15 text-[#611609] border border-[#611609]/30">
             Modified Terms
           </span>
         );
       case 'deferred':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#A4580C]/15 text-[#A4580C] border border-[#A4580C]/30">
             <Clock className="w-3 h-3" />
             Deferred
           </span>
         );
       case 'rejected':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8F1D14]/15 text-[#8F1D14] border border-[#8F1D14]/30">
             <XCircle className="w-3 h-3" />
             Rejected
           </span>
@@ -97,14 +97,14 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-[#E6EDF7]">Decision History & Preference Memory</h2>
-          <p className="text-xs text-[#9FB0C9] mt-0.5">
+          <h2 className="text-xl font-bold text-[#110300]">Decision History & Preference Memory</h2>
+          <p className="text-xs text-[#685C54] mt-0.5">
             Audit trail of human operator sign-offs, operational overrides, and extracted business preference rules.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono text-[#22C55E] bg-[#22C55E]/15 border border-[#22C55E]/30 px-2.5 py-1 rounded-full flex items-center gap-1.5 font-semibold">
+          <span className="text-[11px] font-mono text-[#1E5E3A] bg-[#1E5E3A]/15 border border-[#1E5E3A]/30 px-2.5 py-1 rounded-full flex items-center gap-1.5 font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             Tamper-Proof Session Audit Trail
           </span>
@@ -118,7 +118,7 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
         <div className="lg:col-span-8 space-y-4">
           
           {/* Controls */}
-          <div className="bg-[#111A2E] p-3 rounded-card border border-[#24324D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-[#ECE2D2] p-3 rounded-card border border-[#DFD5C6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-1">
               {['all', 'approved', 'modified', 'deferred', 'rejected'].map(action => (
                 <button
@@ -126,8 +126,8 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
                   onClick={() => setFilterAction(action)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize transition-colors ${
                     filterAction === action
-                      ? 'bg-[#2563EB] text-white'
-                      : 'bg-[#16223A] text-[#7A8BA8] hover:text-[#E6EDF7]'
+                      ? 'bg-[#611609] text-white'
+                      : 'bg-[#FFFFFF] text-[#685C54] hover:text-[#110300]'
                   }`}
                 >
                   {action}
@@ -136,13 +136,13 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
             </div>
 
             <div className="relative min-w-[200px]">
-              <Search className="w-3.5 h-3.5 text-[#7A8BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#685C54] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search decision or reason..."
-                className="w-full bg-[#16223A] border border-[#24324D] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#E6EDF7] placeholder-[#7A8BA8] focus-ring"
+                className="w-full bg-[#FFFFFF] border border-[#DFD5C6] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#110300] placeholder-[#685C54] focus-ring"
               />
             </div>
           </div>
@@ -150,21 +150,21 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
           {/* Decision Cards List */}
           <div className="space-y-3">
             {filteredDecisions.length === 0 ? (
-              <div className="bg-[#111A2E] border border-[#24324D] rounded-card p-8 text-center text-xs text-[#7A8BA8]">
+              <div className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-card p-8 text-center text-xs text-[#685C54]">
                 No decision records match this filter.
               </div>
             ) : (
               filteredDecisions.map(rec => (
                 <div
                   key={rec.id}
-                  className="bg-[#111A2E] border border-[#24324D] rounded-card p-4 shadow-xl hover:border-[#60A5FA]/40 transition-colors space-y-3"
+                  className="bg-[#ECE2D2] border border-[#DFD5C6] rounded-card p-4 shadow-xl hover:border-[#611609]/40 transition-colors space-y-3"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-[#60A5FA] font-bold bg-[#16223A] px-2 py-0.5 rounded border border-[#24324D]">
+                      <span className="font-mono text-xs text-[#611609] font-bold bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#DFD5C6]">
                         {rec.id}
                       </span>
-                      <span className="text-xs text-[#7A8BA8] font-mono">
+                      <span className="text-xs text-[#685C54] font-mono">
                         {rec.timestamp} · Decided by {rec.decidedBy}
                       </span>
                     </div>
@@ -174,27 +174,27 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
                     </div>
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#E6EDF7]">
+                  <h3 className="text-sm font-bold text-[#110300]">
                     {rec.title}
                   </h3>
 
-                  <div className="p-3 bg-[#16223A] rounded-xl border border-[#24324D] text-xs space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-[#7A8BA8] block">
+                  <div className="p-3 bg-[#FFFFFF] rounded-xl border border-[#DFD5C6] text-xs space-y-1">
+                    <span className="text-[10px] uppercase font-mono text-[#685C54] block">
                       Operational Rationale
                     </span>
-                    <p className="text-[#9FB0C9] leading-relaxed">
+                    <p className="text-[#685C54] leading-relaxed">
                       {rec.rationale}
                     </p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs pt-1">
-                    <span className="text-[11px] text-[#22C55E] font-medium flex items-center gap-1">
+                    <span className="text-[11px] text-[#1E5E3A] font-medium flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {rec.financialSafeguard}
                     </span>
 
                     {rec.learnedPreference && (
-                      <span className="text-[10px] text-[#A78BFA] font-mono bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 px-2 py-0.5 rounded">
+                      <span className="text-[10px] text-[#611609] font-mono bg-[#611609]/10 border border-[#611609]/20 px-2 py-0.5 rounded">
                         Extracted Rule Learned
                       </span>
                     )}
@@ -206,38 +206,38 @@ export const DecisionHistoryView: React.FC<DecisionHistoryViewProps> = ({
         </div>
 
         {/* Business Preference Memory Right (4 cols) */}
-        <div className="lg:col-span-4 bg-[#111A2E] border border-[#24324D] rounded-card p-5 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#24324D]">
-            <Brain className="w-4 h-4 text-[#A78BFA]" />
+        <div className="lg:col-span-4 bg-[#ECE2D2] border border-[#DFD5C6] rounded-card p-5 shadow-xl space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#DFD5C6]">
+            <Brain className="w-4 h-4 text-[#611609]" />
             <div>
-              <h3 className="text-sm font-bold text-[#E6EDF7]">Business Preference Memory</h3>
-              <span className="text-[11px] text-[#7A8BA8]">Learned heuristics from owner decisions</span>
+              <h3 className="text-sm font-bold text-[#110300]">Business Preference Memory</h3>
+              <span className="text-[11px] text-[#685C54]">Learned heuristics from owner decisions</span>
             </div>
           </div>
 
-          <p className="text-xs text-[#9FB0C9] leading-relaxed">
+          <p className="text-xs text-[#685C54] leading-relaxed">
             ClearView does not hallucinate arbitrary rules. It distills heuristics directly from human decisions you make in this workspace.
           </p>
 
           <div className="space-y-3">
             {preferenceMemoryRules.map((rule) => (
-              <div key={rule.id} className="p-3 bg-[#16223A] rounded-xl border border-[#8B5CF6]/30 text-xs space-y-1.5">
-                <span className="font-bold text-[#A78BFA] block flex items-center justify-between">
+              <div key={rule.id} className="p-3 bg-[#FFFFFF] rounded-xl border border-[#611609]/30 text-xs space-y-1.5">
+                <span className="font-bold text-[#611609] block flex items-center justify-between">
                   <span>{rule.title}</span>
-                  <Sparkles className="w-3 h-3 text-[#A78BFA]" />
+                  <Sparkles className="w-3 h-3 text-[#611609]" />
                 </span>
-                <p className="text-[#E6EDF7] font-medium text-[11px] leading-relaxed">
+                <p className="text-[#110300] font-medium text-[11px] leading-relaxed">
                   "{rule.rule}"
                 </p>
-                <div className="pt-1.5 border-t border-[#24324D] text-[10px] text-[#7A8BA8] flex justify-between">
+                <div className="pt-1.5 border-t border-[#DFD5C6] text-[10px] text-[#685C54] flex justify-between">
                   <span>Origin: {rule.learnedFrom}</span>
-                  <span className="text-[#22C55E]">{rule.confidence}</span>
+                  <span className="text-[#1E5E3A]">{rule.confidence}</span>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-3 bg-[#16223A]/40 rounded-xl border border-[#24324D] text-[11px] text-[#7A8BA8]">
+          <div className="p-3 bg-[#FFFFFF]/40 rounded-xl border border-[#DFD5C6] text-[11px] text-[#685C54]">
             These rules automatically adjust future trade-off rankings to match owner intuition without retraining models.
           </div>
         </div>

@@ -210,26 +210,26 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
   ];
 
   return (
-    <div className="min-h-screen bg-[#FBFBFA] text-[#111827] font-sans flex flex-col justify-between selection:bg-[#111827] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#110300] font-sans flex flex-col justify-between selection:bg-[#110300] selection:text-white">
       
       {/* Top Simple Header */}
-      <header className="border-b border-[#E5E7EB] bg-[#FBFBFA]/90 backdrop-blur sticky top-0 z-40">
+      <header className="border-b border-[#DFD5C6] bg-[#FFFFFF]/90 backdrop-blur sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="1" width="22" height="22" rx="4" stroke="#111827" strokeWidth="2" />
-              <path d="M7 12L10.5 8.5L14 12L10.5 15.5L7 12Z" fill="#111827" stroke="#111827" strokeWidth="1.2" />
-              <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="#111827" fillOpacity="0.25" stroke="#111827" strokeWidth="1" />
+              <rect x="1" y="1" width="22" height="22" rx="4" stroke="#110300" strokeWidth="2" />
+              <path d="M7 12L10.5 8.5L14 12L10.5 15.5L7 12Z" fill="#110300" stroke="#110300" strokeWidth="1.2" />
+              <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="#110300" fillOpacity="0.25" stroke="#110300" strokeWidth="1" />
             </svg>
-            <span className="font-semibold text-lg tracking-tight text-[#111827]">ClearView</span>
-            <span className="text-xs font-mono text-[#6B7280] hidden sm:inline border-l border-[#D1D5DB] pl-2.5">
+            <span className="font-semibold text-lg tracking-tight text-[#110300]">ClearView</span>
+            <span className="text-xs font-mono text-[#685C54] hidden sm:inline border-l border-[#DFD5C6] pl-2.5">
               Setup Wizard
             </span>
           </div>
 
           <button 
             onClick={onExit}
-            className="text-xs text-[#6B7280] hover:text-[#111827] font-medium flex items-center gap-1 transition-colors"
+            className="text-xs text-[#685C54] hover:text-[#110300] font-medium flex items-center gap-1 transition-colors"
           >
             Exit to Home
             <X className="w-3.5 h-3.5 ml-0.5" />
@@ -252,16 +252,16 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   <div 
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                       isPast 
-                        ? 'bg-[#111827] text-white shadow-sm' 
+                        ? 'bg-[#110300] text-white shadow-sm' 
                         : isCurrent
-                        ? 'bg-[#111827] text-white ring-4 ring-[#E5E7EB]'
-                        : 'bg-[#F3F4F6] text-[#9CA3AF] border border-[#E5E7EB]'
+                        ? 'bg-[#110300] text-white ring-4 ring-[#DFD5C6]'
+                        : 'bg-[#ECE2D2] text-[#8C7F76] border border-[#DFD5C6]'
                     }`}
                   >
                     {isPast ? <Check className="w-4 h-4" /> : stepNum}
                   </div>
                   <span className={`text-[11px] font-medium mt-1.5 hidden sm:block text-center ${
-                    isCurrent ? 'text-[#111827] font-semibold' : 'text-[#9CA3AF]'
+                    isCurrent ? 'text-[#110300] font-semibold' : 'text-[#8C7F76]'
                   }`}>
                     {stepNum === 1 && 'Business'}
                     {stepNum === 2 && 'Data'}
@@ -275,16 +275,16 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
           </div>
 
           {/* Connected progress bar track */}
-          <div className="w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[#DFD5C6] h-1.5 rounded-full overflow-hidden">
             <div 
-              className="bg-[#111827] h-full transition-all duration-300"
+              className="bg-[#110300] h-full transition-all duration-300"
               style={{ width: `${(currentStep / 5) * 100}%` }}
             />
           </div>
 
-          <div className="flex justify-between items-center mt-3 text-xs text-[#6B7280]">
+          <div className="flex justify-between items-center mt-3 text-xs text-[#685C54]">
             <span>Step {currentStep} of 5</span>
-            <span className="font-medium text-[#111827]">{stepTitles[currentStep - 1]}</span>
+            <span className="font-medium text-[#110300]">{stepTitles[currentStep - 1]}</span>
           </div>
         </div>
 
@@ -292,10 +292,10 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         {currentStep === 1 && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Tell us about your business.
               </h2>
-              <p className="text-sm text-[#4B5563] mt-2">
+              <p className="text-sm text-[#685C54] mt-2">
                 ClearView customizes its monitoring algorithms and dependency models around your specific manufacturing operations.
               </p>
             </div>
@@ -310,7 +310,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
             <div className="space-y-4 pt-1">
               {/* Business Name */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Business / Company Name *
                 </label>
                 <input 
@@ -318,19 +318,19 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. Apex Industrial Polymers"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] focus:border-transparent transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] focus:border-transparent transition-all"
                 />
               </div>
 
               {/* Business Type */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Business Type
                 </label>
                 <select
                   value={businessType}
                   onChange={(e) => setBusinessType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] focus:border-transparent transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] focus:outline-none focus:ring-2 focus:ring-[#110300] focus:border-transparent transition-all"
                 >
                   <option value="Discrete Manufacturing & Polymer Extrusion">Discrete Manufacturing & Polymer Extrusion</option>
                   <option value="Process & Chemical Manufacturing">Process & Chemical Manufacturing</option>
@@ -343,7 +343,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
 
               {/* Manufacturing Category / Subtype */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Manufacturing Category / Subtype
                 </label>
                 <input 
@@ -351,23 +351,23 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   value={manufacturingCategory}
                   onChange={(e) => setManufacturingCategory(e.target.value)}
                   placeholder="e.g. Rigid Polymer Pipes & Industrial Conduit"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] focus:border-transparent transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] focus:border-transparent transition-all"
                 />
               </div>
 
               {/* Location */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Primary Plant / Business Location
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <MapPin className="w-4 h-4 text-[#8C7F76] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input 
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="e.g. Cuttack Industrial Estate, Odisha, India"
-                    className="w-full pl-9 pr-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] focus:border-transparent transition-all"
+                    className="w-full pl-9 pr-3.5 py-2.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -379,10 +379,10 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         {currentStep === 2 && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Connect your operational data.
               </h2>
-              <p className="text-sm text-[#4B5563] mt-2">
+              <p className="text-sm text-[#685C54] mt-2">
                 Provide your existing business spreadsheets, BOMs or vendor schedules. You can connect datasets now or skip to connect later.
               </p>
             </div>
@@ -407,7 +407,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                 }
               }}
               className={`border-2 border-dashed rounded-xl p-8 text-center transition-all bg-white cursor-pointer ${
-                isDragOver ? 'border-[#111827] bg-[#F3F4F6]' : 'border-[#D1D5DB] hover:border-[#9CA3AF]'
+                isDragOver ? 'border-[#110300] bg-[#ECE2D2]' : 'border-[#DFD5C6] hover:border-[#8C7F76]'
               }`}
               onClick={() => document.getElementById('onboarding-file-input')?.click()}
             >
@@ -418,33 +418,33 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                 className="hidden" 
                 onChange={handleFileUpload}
               />
-              <UploadCloud className="w-10 h-10 text-[#6B7280] mx-auto mb-2.5" />
-              <p className="text-sm font-semibold text-[#111827]">
+              <UploadCloud className="w-10 h-10 text-[#685C54] mx-auto mb-2.5" />
+              <p className="text-sm font-semibold text-[#110300]">
                 Click or drag Excel/CSV files here
               </p>
-              <p className="text-xs text-[#6B7280] mt-1">
+              <p className="text-xs text-[#685C54] mt-1">
                 Supports .xlsx, .xls and .csv (BOMs, Suppliers, Materials, Purchase Orders)
               </p>
             </div>
 
             {/* List of Connected / Uploaded Files */}
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#374151] block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#685C54] block">
                 Connected Datasets ({uploadedFiles.length}):
               </span>
               <div className="space-y-2">
                 {uploadedFiles.map((file, idx) => (
-                  <div key={idx} className="p-3 bg-white border border-[#E5E7EB] rounded-lg flex items-center justify-between text-xs">
+                  <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-lg flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2.5">
                       <FileSpreadsheet className="w-4 h-4 text-emerald-600 shrink-0" />
                       <div>
-                        <span className="font-semibold text-[#111827] block">{file.filename}</span>
-                        <span className="text-[#6B7280] text-[11px]">{file.category} · {file.rowCount} rows verified</span>
+                        <span className="font-semibold text-[#110300] block">{file.filename}</span>
+                        <span className="text-[#685C54] text-[11px]">{file.category} · {file.rowCount} rows verified</span>
                       </div>
                     </div>
                     <button 
                       onClick={() => setUploadedFiles(uploadedFiles.filter((_, i) => i !== idx))}
-                      className="text-[#9CA3AF] hover:text-red-600 p-1 transition-colors"
+                      className="text-[#8C7F76] hover:text-red-600 p-1 transition-colors"
                       title="Remove file"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -454,7 +454,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
               </div>
             </div>
 
-            <div className="p-3 bg-[#F3F4F6] rounded-lg border border-[#E5E7EB] text-xs text-[#4B5563] flex items-center justify-between">
+            <div className="p-3 bg-[#ECE2D2] rounded-lg border border-[#DFD5C6] text-xs text-[#685C54] flex items-center justify-between">
               <span>Don't have files ready? You can skip this step and upload anytime in Data Management.</span>
             </div>
           </div>
@@ -464,24 +464,24 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         {currentStep === 3 && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Build your digital twin.
               </h2>
-              <p className="text-sm text-[#4B5563] mt-2">
+              <p className="text-sm text-[#685C54] mt-2">
                 Review or configure the physical facilities, lines, raw materials, and suppliers that comprise your private operational graph.
               </p>
             </div>
 
             {/* Facilities */}
-            <div className="space-y-2 bg-white p-4 border border-[#E5E7EB] rounded-xl">
-              <label className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+            <div className="space-y-2 bg-white p-4 border border-[#DFD5C6] rounded-xl">
+              <label className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                 1. Manufacturing Facilities ({facilities.length})
               </label>
               <div className="space-y-1.5">
                 {facilities.map((fac, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB] text-xs">
-                    <span className="text-[#111827] font-medium">{fac}</span>
-                    <button onClick={() => setFacilities(facilities.filter((_, i) => i !== idx))} className="text-[#9CA3AF] hover:text-red-600">
+                  <div key={idx} className="flex items-center justify-between p-2 bg-[#F6F0E9] rounded border border-[#DFD5C6] text-xs">
+                    <span className="text-[#110300] font-medium">{fac}</span>
+                    <button onClick={() => setFacilities(facilities.filter((_, i) => i !== idx))} className="text-[#8C7F76] hover:text-red-600">
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -493,12 +493,12 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   value={newFacility} 
                   onChange={(e) => setNewFacility(e.target.value)} 
                   placeholder="Add facility name..." 
-                  className="flex-1 px-3 py-1.5 text-xs border border-[#D1D5DB] rounded focus:outline-none focus:ring-1 focus:ring-[#111827]"
+                  className="flex-1 px-3 py-1.5 text-xs border border-[#DFD5C6] rounded focus:outline-none focus:ring-1 focus:ring-[#110300]"
                   onKeyDown={(e) => e.key === 'Enter' && addItem('facility')}
                 />
                 <button 
                   onClick={() => addItem('facility')}
-                  className="px-3 py-1.5 bg-[#111827] text-white text-xs font-semibold rounded hover:bg-[#374151]"
+                  className="px-3 py-1.5 bg-[#110300] text-white text-xs font-semibold rounded hover:bg-[#685C54]"
                 >
                   Add
                 </button>
@@ -506,15 +506,15 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
             </div>
 
             {/* Production Lines */}
-            <div className="space-y-2 bg-white p-4 border border-[#E5E7EB] rounded-xl">
-              <label className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+            <div className="space-y-2 bg-white p-4 border border-[#DFD5C6] rounded-xl">
+              <label className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                 2. Key Production Lines ({productionLines.length})
               </label>
               <div className="space-y-1.5">
                 {productionLines.map((line, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB] text-xs">
-                    <span className="text-[#111827] font-medium">{line}</span>
-                    <button onClick={() => setProductionLines(productionLines.filter((_, i) => i !== idx))} className="text-[#9CA3AF] hover:text-red-600">
+                  <div key={idx} className="flex items-center justify-between p-2 bg-[#F6F0E9] rounded border border-[#DFD5C6] text-xs">
+                    <span className="text-[#110300] font-medium">{line}</span>
+                    <button onClick={() => setProductionLines(productionLines.filter((_, i) => i !== idx))} className="text-[#8C7F76] hover:text-red-600">
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -526,12 +526,12 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   value={newLine} 
                   onChange={(e) => setNewLine(e.target.value)} 
                   placeholder="Add production line..." 
-                  className="flex-1 px-3 py-1.5 text-xs border border-[#D1D5DB] rounded focus:outline-none focus:ring-1 focus:ring-[#111827]"
+                  className="flex-1 px-3 py-1.5 text-xs border border-[#DFD5C6] rounded focus:outline-none focus:ring-1 focus:ring-[#110300]"
                   onKeyDown={(e) => e.key === 'Enter' && addItem('line')}
                 />
                 <button 
                   onClick={() => addItem('line')}
-                  className="px-3 py-1.5 bg-[#111827] text-white text-xs font-semibold rounded hover:bg-[#374151]"
+                  className="px-3 py-1.5 bg-[#110300] text-white text-xs font-semibold rounded hover:bg-[#685C54]"
                 >
                   Add
                 </button>
@@ -540,15 +540,15 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
 
             {/* Raw Materials & Suppliers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2 bg-white p-4 border border-[#E5E7EB] rounded-xl">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+              <div className="space-y-2 bg-white p-4 border border-[#DFD5C6] rounded-xl">
+                <label className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                   Critical Raw Materials
                 </label>
                 <div className="space-y-1">
                   {rawMaterials.map((mat, idx) => (
-                    <div key={idx} className="flex items-center justify-between p-1.5 bg-[#F9FAFB] rounded border border-[#E5E7EB] text-[11px]">
+                    <div key={idx} className="flex items-center justify-between p-1.5 bg-[#F6F0E9] rounded border border-[#DFD5C6] text-[11px]">
                       <span className="truncate max-w-[170px]">{mat}</span>
-                      <button onClick={() => setRawMaterials(rawMaterials.filter((_, i) => i !== idx))} className="text-[#9CA3AF] hover:text-red-600">
+                      <button onClick={() => setRawMaterials(rawMaterials.filter((_, i) => i !== idx))} className="text-[#8C7F76] hover:text-red-600">
                         <X className="w-3 h-3" />
                       </button>
                     </div>
@@ -556,15 +556,15 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                 </div>
               </div>
 
-              <div className="space-y-2 bg-white p-4 border border-[#E5E7EB] rounded-xl">
-                <label className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+              <div className="space-y-2 bg-white p-4 border border-[#DFD5C6] rounded-xl">
+                <label className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                   Primary Suppliers
                 </label>
                 <div className="space-y-1">
                   {suppliers.map((sup, idx) => (
-                    <div key={idx} className="flex items-center justify-between p-1.5 bg-[#F9FAFB] rounded border border-[#E5E7EB] text-[11px]">
+                    <div key={idx} className="flex items-center justify-between p-1.5 bg-[#F6F0E9] rounded border border-[#DFD5C6] text-[11px]">
                       <span className="truncate max-w-[170px]">{sup}</span>
-                      <button onClick={() => setSuppliers(suppliers.filter((_, i) => i !== idx))} className="text-[#9CA3AF] hover:text-red-600">
+                      <button onClick={() => setSuppliers(suppliers.filter((_, i) => i !== idx))} className="text-[#8C7F76] hover:text-red-600">
                         <X className="w-3 h-3" />
                       </button>
                     </div>
@@ -580,10 +580,10 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         {currentStep === 4 && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Configure business intelligence.
               </h2>
-              <p className="text-sm text-[#4B5563] mt-2">
+              <p className="text-sm text-[#685C54] mt-2">
                 Select the external events and market signals you want ClearView to scan and link against your operations.
               </p>
             </div>
@@ -630,32 +630,32 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   key={item.id} 
                   onClick={item.toggle}
                   className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 bg-white ${
-                    item.checked ? 'border-[#111827] shadow-sm' : 'border-[#E5E7EB] opacity-75'
+                    item.checked ? 'border-[#110300] shadow-sm' : 'border-[#DFD5C6] opacity-75'
                   }`}
                 >
                   <div className={`w-5 h-5 rounded mt-0.5 flex items-center justify-center transition-colors ${
-                    item.checked ? 'bg-[#111827] text-white' : 'border border-[#D1D5DB]'
+                    item.checked ? 'bg-[#110300] text-white' : 'border border-[#DFD5C6]'
                   }`}>
                     {item.checked && <Check className="w-3.5 h-3.5" />}
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-[#111827]">{item.title}</h4>
-                    <p className="text-xs text-[#6B7280] mt-0.5">{item.desc}</p>
+                    <h4 className="text-sm font-semibold text-[#110300]">{item.title}</h4>
+                    <p className="text-xs text-[#685C54] mt-0.5">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Custom Watchlist Keywords */}
-            <div className="bg-white p-4 border border-[#E5E7EB] rounded-xl space-y-2">
-              <label className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+            <div className="bg-white p-4 border border-[#DFD5C6] rounded-xl space-y-2">
+              <label className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                 Custom Regional Watchlist Keywords
               </label>
               <div className="flex flex-wrap gap-2">
                 {customKeywords.map((kw, idx) => (
-                  <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F3F4F6] text-[#111827] border border-[#E5E7EB]">
+                  <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#ECE2D2] text-[#110300] border border-[#DFD5C6]">
                     {kw}
-                    <button onClick={() => setCustomKeywords(customKeywords.filter((_, i) => i !== idx))} className="text-[#9CA3AF] hover:text-red-600">
+                    <button onClick={() => setCustomKeywords(customKeywords.filter((_, i) => i !== idx))} className="text-[#8C7F76] hover:text-red-600">
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -667,12 +667,12 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   value={keywordInput} 
                   onChange={(e) => setKeywordInput(e.target.value)} 
                   placeholder="e.g. Paradip Port, Haldia, Naphtha price..." 
-                  className="flex-1 px-3 py-1.5 text-xs border border-[#D1D5DB] rounded focus:outline-none focus:ring-1 focus:ring-[#111827]"
+                  className="flex-1 px-3 py-1.5 text-xs border border-[#DFD5C6] rounded focus:outline-none focus:ring-1 focus:ring-[#110300]"
                   onKeyDown={(e) => e.key === 'Enter' && addKeyword()}
                 />
                 <button 
                   onClick={addKeyword}
-                  className="px-3 py-1.5 bg-[#111827] text-white text-xs font-semibold rounded hover:bg-[#374151]"
+                  className="px-3 py-1.5 bg-[#110300] text-white text-xs font-semibold rounded hover:bg-[#685C54]"
                 >
                   Add Keyword
                 </button>
@@ -686,25 +686,25 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         {currentStep === 5 && (
           <div className="space-y-6 animate-fadeIn">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Operational rules & confirmation.
               </h2>
-              <p className="text-sm text-[#4B5563] mt-2">
+              <p className="text-sm text-[#685C54] mt-2">
                 Define the operational thresholds that recommendations and decision simulations must respect before opening your workspace.
               </p>
             </div>
 
             {/* Threshold Sliders / Inputs */}
-            <div className="bg-white p-5 border border-[#E5E7EB] rounded-xl space-y-4">
-              <span className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
+            <div className="bg-white p-5 border border-[#DFD5C6] rounded-xl space-y-4">
+              <span className="text-xs font-bold text-[#110300] uppercase tracking-wider block">
                 Decision Constraints & Safety Floors
               </span>
 
               {/* Cash Reserve Floor */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs font-medium">
-                  <span className="text-[#374151]">Minimum Cash Reserve Floor</span>
-                  <span className="font-mono font-bold text-[#111827]">₹{minCashReserveFloor.toFixed(1)} Lakhs</span>
+                  <span className="text-[#685C54]">Minimum Cash Reserve Floor</span>
+                  <span className="font-mono font-bold text-[#110300]">₹{minCashReserveFloor.toFixed(1)} Lakhs</span>
                 </div>
                 <input 
                   type="range" 
@@ -713,16 +713,16 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   step="1"
                   value={minCashReserveFloor} 
                   onChange={(e) => setMinCashReserveFloor(Number(e.target.value))}
-                  className="w-full accent-[#111827] cursor-pointer"
+                  className="w-full accent-[#110300] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#6B7280] block">ClearView will never recommend procurement choices that breach this liquid floor.</span>
+                <span className="text-[11px] text-[#685C54] block">ClearView will never recommend procurement choices that breach this liquid floor.</span>
               </div>
 
               {/* Safety Stock Cover Days */}
-              <div className="space-y-1 pt-2 border-t border-[#E5E7EB]">
+              <div className="space-y-1 pt-2 border-t border-[#DFD5C6]">
                 <div className="flex justify-between text-xs font-medium">
-                  <span className="text-[#374151]">Safety Stock Runway Threshold</span>
-                  <span className="font-mono font-bold text-[#111827]">{safetyStockCoverDays} Days</span>
+                  <span className="text-[#685C54]">Safety Stock Runway Threshold</span>
+                  <span className="font-mono font-bold text-[#110300]">{safetyStockCoverDays} Days</span>
                 </div>
                 <input 
                   type="range" 
@@ -731,16 +731,16 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   step="1"
                   value={safetyStockCoverDays} 
                   onChange={(e) => setSafetyStockCoverDays(Number(e.target.value))}
-                  className="w-full accent-[#111827] cursor-pointer"
+                  className="w-full accent-[#110300] cursor-pointer"
                 />
-                <span className="text-[11px] text-[#6B7280] block">Triggers automatic alert when material cover drops below this threshold.</span>
+                <span className="text-[11px] text-[#685C54] block">Triggers automatic alert when material cover drops below this threshold.</span>
               </div>
 
               {/* Minimum Supplier Reliability Score */}
-              <div className="space-y-1 pt-2 border-t border-[#E5E7EB]">
+              <div className="space-y-1 pt-2 border-t border-[#DFD5C6]">
                 <div className="flex justify-between text-xs font-medium">
-                  <span className="text-[#374151]">Minimum Supplier Reliability Score</span>
-                  <span className="font-mono font-bold text-[#111827]">{minSupplierReliability}%</span>
+                  <span className="text-[#685C54]">Minimum Supplier Reliability Score</span>
+                  <span className="font-mono font-bold text-[#110300]">{minSupplierReliability}%</span>
                 </div>
                 <input 
                   type="range" 
@@ -749,19 +749,19 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
                   step="1"
                   value={minSupplierReliability} 
                   onChange={(e) => setMinSupplierReliability(Number(e.target.value))}
-                  className="w-full accent-[#111827] cursor-pointer"
+                  className="w-full accent-[#110300] cursor-pointer"
                 />
               </div>
             </div>
 
             {/* Profile Summary Card */}
-            <div className="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl space-y-2.5 text-xs">
-              <span className="font-bold text-[#111827] uppercase tracking-wider block">Ready to Launch Private Workspace:</span>
-              <div className="grid grid-cols-2 gap-2 text-[#4B5563]">
-                <div><span className="font-semibold text-[#111827]">Business:</span> {businessName}</div>
-                <div><span className="font-semibold text-[#111827]">Type:</span> {businessType}</div>
-                <div><span className="font-semibold text-[#111827]">Facilities:</span> {facilities.length} configured</div>
-                <div><span className="font-semibold text-[#111827]">Active Lines:</span> {productionLines.length} configured</div>
+            <div className="p-4 bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl space-y-2.5 text-xs">
+              <span className="font-bold text-[#110300] uppercase tracking-wider block">Ready to Launch Private Workspace:</span>
+              <div className="grid grid-cols-2 gap-2 text-[#685C54]">
+                <div><span className="font-semibold text-[#110300]">Business:</span> {businessName}</div>
+                <div><span className="font-semibold text-[#110300]">Type:</span> {businessType}</div>
+                <div><span className="font-semibold text-[#110300]">Facilities:</span> {facilities.length} configured</div>
+                <div><span className="font-semibold text-[#110300]">Active Lines:</span> {productionLines.length} configured</div>
               </div>
             </div>
 
@@ -769,10 +769,10 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
         )}
 
         {/* Footer Navigation Buttons (Back & Continue) */}
-        <div className="mt-10 pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+        <div className="mt-10 pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
           <button
             onClick={handleBack}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white hover:text-[#111827] transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-white hover:text-[#110300] transition-all"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             {currentStep === 1 ? 'Cancel' : 'Back'}
@@ -780,7 +780,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
 
           <button
             onClick={handleNext}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#111827] text-xs font-semibold text-white hover:bg-[#374151] shadow-sm transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#110300] text-xs font-semibold text-white hover:bg-[#685C54] shadow-sm transition-all"
           >
             {currentStep === 5 ? 'Launch ClearView Workspace' : 'Continue'}
             <ArrowRight className="w-3.5 h-3.5" />
@@ -790,7 +790,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
       </main>
 
       {/* Subtle Footer */}
-      <footer className="border-t border-[#E5E7EB] py-4 bg-[#FBFBFA] text-center text-xs text-[#9CA3AF]">
+      <footer className="border-t border-[#DFD5C6] py-4 bg-[#FFFFFF] text-center text-xs text-[#8C7F76]">
         ClearView Manufacturing Intelligence · Private Local Business Twin
       </footer>
 

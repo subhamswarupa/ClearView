@@ -72,12 +72,12 @@ const ENTITY_CONFIGS: Record<EntityNodeType, EntityMetadata> = {
     code: 'SUP',
     label: 'SUP · Suppliers',
     fullName: 'Suppliers & Vendor Network',
-    color: '#0D9488',
-    headerBg: 'bg-[#0D9488]',
+    color: '#611609',
+    headerBg: 'bg-[#611609]',
     badgeBg: 'bg-teal-50',
     badgeText: 'text-teal-700',
-    borderColor: 'border-[#0D9488]',
-    ringColor: 'ring-[#0D9488]/20',
+    borderColor: 'border-[#611609]',
+    ringColor: 'ring-[#611609]/20',
     icon: Truck,
     description: 'Procurement sources, regional vendor hubs, lead times, and fulfillment reliability.',
     schemaFields: [
@@ -92,12 +92,12 @@ const ENTITY_CONFIGS: Record<EntityNodeType, EntityMetadata> = {
     code: 'MAT',
     label: 'MAT · Materials',
     fullName: 'Raw Materials & Usable Stock',
-    color: '#EAB308',
-    headerBg: 'bg-[#EAB308]',
+    color: '#A4580C',
+    headerBg: 'bg-[#A4580C]',
     badgeBg: 'bg-amber-50',
     badgeText: 'text-amber-800',
-    borderColor: 'border-[#EAB308]',
-    ringColor: 'ring-[#EAB308]/25',
+    borderColor: 'border-[#A4580C]',
+    ringColor: 'ring-[#A4580C]/25',
     icon: Boxes,
     description: 'Inventory batches, resin silos, usable stock levels, and safety buffer thresholds.',
     schemaFields: [
@@ -113,12 +113,12 @@ const ENTITY_CONFIGS: Record<EntityNodeType, EntityMetadata> = {
     code: 'PRD',
     label: 'PRD · Products',
     fullName: 'Finished Products & Output SKUs',
-    color: '#0F172A',
-    headerBg: 'bg-[#0F172A]',
+    color: '#F6F0E9',
+    headerBg: 'bg-[#F6F0E9]',
     badgeBg: 'bg-slate-100',
     badgeText: 'text-slate-800',
-    borderColor: 'border-[#0F172A]',
-    ringColor: 'ring-[#0F172A]/20',
+    borderColor: 'border-[#F6F0E9]',
+    ringColor: 'ring-[#F6F0E9]/20',
     icon: Package,
     description: 'Manufactured catalog items, specifications, and assigned production workcells.',
     schemaFields: [
@@ -133,12 +133,12 @@ const ENTITY_CONFIGS: Record<EntityNodeType, EntityMetadata> = {
     code: 'ORD',
     label: 'ORD · Orders',
     fullName: 'Customer Orders & Commitments',
-    color: '#10B981',
-    headerBg: 'bg-[#10B981]',
+    color: '#1E5E3A',
+    headerBg: 'bg-[#1E5E3A]',
     badgeBg: 'bg-emerald-50',
     badgeText: 'text-emerald-700',
-    borderColor: 'border-[#10B981]',
-    ringColor: 'ring-[#10B981]/20',
+    borderColor: 'border-[#1E5E3A]',
+    ringColor: 'ring-[#1E5E3A]/20',
     icon: ShoppingBag,
     description: 'Contracted client orders, order quantities, committed delivery dates, and schedules.',
     schemaFields: [
@@ -154,12 +154,12 @@ const ENTITY_CONFIGS: Record<EntityNodeType, EntityMetadata> = {
     code: 'LINE',
     label: 'LINE · Production Lines',
     fullName: 'Production Lines & Machinery',
-    color: '#475569',
-    headerBg: 'bg-[#475569]',
+    color: '#685C54',
+    headerBg: 'bg-[#685C54]',
     badgeBg: 'bg-blue-50',
     badgeText: 'text-blue-700',
-    borderColor: 'border-[#475569]',
-    ringColor: 'ring-[#475569]/20',
+    borderColor: 'border-[#685C54]',
+    ringColor: 'ring-[#685C54]/20',
     icon: Factory,
     description: 'Extrusion and injection lines, machine cycle throughputs, and real-time operational states.',
     schemaFields: [
@@ -320,19 +320,19 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
       
       {/* ── SECTION HEADER ── */}
       <div>
-        <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider flex items-center gap-2">
+        <h3 className="text-sm font-bold text-[#110300] uppercase tracking-wider flex items-center gap-2">
           <span>Your Business Digital Twin</span>
           <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
             Live Topology
           </span>
         </h3>
-        <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">
+        <p className="text-xs text-[#685C54] mt-1 leading-relaxed">
           ClearView maps the live relationships between your suppliers, raw materials, finished products, production lines and orders. Click any entity to inspect its data fields and mapped records below.
         </p>
       </div>
 
       {/* ── MAIN FLOWCHART CONTAINER ── */}
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 sm:p-8 shadow-sm">
         
         {/* Scroll wrapper for mobile responsiveness */}
         <div className="overflow-x-auto pb-2">
@@ -349,12 +349,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                   onClick={() => setSelectedNode(selectedNode === 'SUP' ? null : 'SUP')}
                   className={`w-full text-left bg-white border rounded-xl overflow-hidden shadow-xs transition-all duration-150 cursor-pointer ${
                     selectedNode === 'SUP'
-                      ? 'border-[#0D9488] ring-3 ring-[#0D9488]/20 shadow-md scale-[1.02]'
-                      : 'border-[#CBD5E1] hover:border-[#0D9488]'
+                      ? 'border-[#611609] ring-3 ring-[#611609]/20 shadow-md scale-[1.02]'
+                      : 'border-[#DFD5C6] hover:border-[#611609]'
                   }`}
                 >
                   {/* Teal Header with Icon */}
-                  <div className="bg-[#0D9488] text-white px-3 py-2 flex items-center justify-between">
+                  <div className="bg-[#611609] text-white px-3 py-2 flex items-center justify-between">
                     <span className="font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
                       <Truck className="w-3.5 h-3.5" />
                       SUP · Suppliers
@@ -364,16 +364,16 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
                   {/* Clean Box Body */}
                   <div className="p-3 bg-white text-center">
-                    <div className="text-sm font-bold text-[#0F172A] leading-tight">
+                    <div className="text-sm font-bold text-[#F6F0E9] leading-tight">
                       {finalSuppliersCount} Suppliers
                     </div>
-                    <div className="text-[10px] text-[#64748B] mt-0.5 font-medium">
+                    <div className="text-[10px] text-[#685C54] mt-0.5 font-medium">
                       Tier 1 Vendors
                     </div>
                   </div>
 
                   {/* Clean Bottom Status Badge */}
-                  <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] px-2 py-1.5 text-center">
+                  <div className="bg-[#F6F0E9] border-t border-[#DFD5C6] px-2 py-1.5 text-center">
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-700">
                       <span className="w-1.5 h-1.5 rounded-full bg-teal-500" />
                       Connected
@@ -389,12 +389,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                   onClick={() => setSelectedNode(selectedNode === 'MAT' ? null : 'MAT')}
                   className={`w-full text-left bg-white border rounded-xl overflow-hidden shadow-xs transition-all duration-150 cursor-pointer ${
                     selectedNode === 'MAT'
-                      ? 'border-[#EAB308] ring-3 ring-[#EAB308]/25 shadow-md scale-[1.02]'
-                      : 'border-[#CBD5E1] hover:border-[#EAB308]'
+                      ? 'border-[#A4580C] ring-3 ring-[#A4580C]/25 shadow-md scale-[1.02]'
+                      : 'border-[#DFD5C6] hover:border-[#A4580C]'
                   }`}
                 >
                   {/* Amber Header with Icon */}
-                  <div className="bg-[#EAB308] text-[#1E293B] px-3 py-2 flex items-center justify-between">
+                  <div className="bg-[#A4580C] text-[#F6F0E9] px-3 py-2 flex items-center justify-between">
                     <span className="font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
                       <Boxes className="w-3.5 h-3.5" />
                       MAT · Materials
@@ -404,16 +404,16 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
                   {/* Clean Box Body */}
                   <div className="p-3 bg-white text-center">
-                    <div className="text-sm font-bold text-[#0F172A] leading-tight">
+                    <div className="text-sm font-bold text-[#F6F0E9] leading-tight">
                       {finalMaterialsCount} Materials
                     </div>
-                    <div className="text-[10px] text-[#64748B] mt-0.5 font-medium">
+                    <div className="text-[10px] text-[#685C54] mt-0.5 font-medium">
                       Resins &amp; Silos
                     </div>
                   </div>
 
                   {/* Clean Bottom Status Badge */}
-                  <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] px-2 py-1.5 text-center">
+                  <div className="bg-[#F6F0E9] border-t border-[#DFD5C6] px-2 py-1.5 text-center">
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-800">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                       Usable Stock
@@ -429,12 +429,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                   onClick={() => setSelectedNode(selectedNode === 'PRD' ? null : 'PRD')}
                   className={`w-full text-left bg-white border rounded-xl overflow-hidden shadow-xs transition-all duration-150 cursor-pointer ${
                     selectedNode === 'PRD'
-                      ? 'border-[#0F172A] ring-3 ring-[#0F172A]/20 shadow-md scale-[1.02]'
-                      : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                      ? 'border-[#F6F0E9] ring-3 ring-[#F6F0E9]/20 shadow-md scale-[1.02]'
+                      : 'border-[#DFD5C6] hover:border-[#F6F0E9]'
                   }`}
                 >
                   {/* Dark Navy Header with Icon */}
-                  <div className="bg-[#0F172A] text-white px-3 py-2 flex items-center justify-between">
+                  <div className="bg-[#F6F0E9] text-white px-3 py-2 flex items-center justify-between">
                     <span className="font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
                       <Package className="w-3.5 h-3.5" />
                       PRD · Products
@@ -444,16 +444,16 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
                   {/* Clean Box Body */}
                   <div className="p-3 bg-white text-center">
-                    <div className="text-sm font-bold text-[#0F172A] leading-tight">
+                    <div className="text-sm font-bold text-[#F6F0E9] leading-tight">
                       {finalProductsCount} Products
                     </div>
-                    <div className="text-[10px] text-[#64748B] mt-0.5 font-medium">
+                    <div className="text-[10px] text-[#685C54] mt-0.5 font-medium">
                       SKUs Produced
                     </div>
                   </div>
 
                   {/* Clean Bottom Status Badge */}
-                  <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] px-2 py-1.5 text-center">
+                  <div className="bg-[#F6F0E9] border-t border-[#DFD5C6] px-2 py-1.5 text-center">
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-800">
                       <span className="w-1.5 h-1.5 rounded-full bg-slate-700" />
                       Active Lines
@@ -469,12 +469,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                   onClick={() => setSelectedNode(selectedNode === 'ORD' ? null : 'ORD')}
                   className={`w-full text-left bg-white border rounded-xl overflow-hidden shadow-xs transition-all duration-150 cursor-pointer ${
                     selectedNode === 'ORD'
-                      ? 'border-[#10B981] ring-3 ring-[#10B981]/20 shadow-md scale-[1.02]'
-                      : 'border-[#CBD5E1] hover:border-[#10B981]'
+                      ? 'border-[#1E5E3A] ring-3 ring-[#1E5E3A]/20 shadow-md scale-[1.02]'
+                      : 'border-[#DFD5C6] hover:border-[#1E5E3A]'
                   }`}
                 >
                   {/* Green Header with Icon */}
-                  <div className="bg-[#10B981] text-white px-3 py-2 flex items-center justify-between">
+                  <div className="bg-[#1E5E3A] text-white px-3 py-2 flex items-center justify-between">
                     <span className="font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
                       <ShoppingBag className="w-3.5 h-3.5" />
                       ORD · Orders
@@ -484,16 +484,16 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
                   {/* Clean Box Body */}
                   <div className="p-3 bg-white text-center">
-                    <div className="text-sm font-bold text-[#0F172A] leading-tight">
+                    <div className="text-sm font-bold text-[#F6F0E9] leading-tight">
                       {finalOrdersCount} Orders
                     </div>
-                    <div className="text-[10px] text-[#64748B] mt-0.5 font-medium">
+                    <div className="text-[10px] text-[#685C54] mt-0.5 font-medium">
                       Commitments
                     </div>
                   </div>
 
                   {/* Clean Bottom Status Badge */}
-                  <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] px-2 py-1.5 text-center">
+                  <div className="bg-[#F6F0E9] border-t border-[#DFD5C6] px-2 py-1.5 text-center">
                     <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                       On Schedule
@@ -513,12 +513,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                     onClick={() => setSelectedNode(selectedNode === 'LINE' ? null : 'LINE')}
                     className={`w-full text-left bg-white border rounded-xl overflow-hidden shadow-xs transition-all duration-150 cursor-pointer ${
                       selectedNode === 'LINE'
-                        ? 'border-[#475569] ring-3 ring-[#475569]/20 shadow-md scale-[1.02]'
-                        : 'border-[#CBD5E1] hover:border-[#475569]'
+                        ? 'border-[#685C54] ring-3 ring-[#685C54]/20 shadow-md scale-[1.02]'
+                        : 'border-[#DFD5C6] hover:border-[#685C54]'
                     }`}
                   >
                     {/* Slate Header with Icon */}
-                    <div className="bg-[#475569] text-white px-3 py-2 flex items-center justify-between">
+                    <div className="bg-[#685C54] text-white px-3 py-2 flex items-center justify-between">
                       <span className="font-bold text-xs uppercase tracking-wide flex items-center gap-1.5">
                         <Factory className="w-3.5 h-3.5" />
                         LINE · Lines
@@ -528,16 +528,16 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
                     {/* Clean Box Body */}
                     <div className="p-3 bg-white text-center">
-                      <div className="text-sm font-bold text-[#0F172A] leading-tight">
+                      <div className="text-sm font-bold text-[#F6F0E9] leading-tight">
                         {finalLinesCount} Production Lines
                       </div>
-                      <div className="text-[10px] text-[#64748B] mt-0.5 font-medium">
+                      <div className="text-[10px] text-[#685C54] mt-0.5 font-medium">
                         Factory Machinery
                       </div>
                     </div>
 
                     {/* Clean Bottom Status Badge */}
-                    <div className="bg-[#F8FAFC] border-t border-[#E2E8F0] px-2 py-1.5 text-center">
+                    <div className="bg-[#F6F0E9] border-t border-[#DFD5C6] px-2 py-1.5 text-center">
                       <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-700">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                         Running
@@ -555,19 +555,19 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
               preserveAspectRatio="none"
             >
               {/* Connection 1: SUP -> MAT (1:N) */}
-              <line x1="165" y1="48" x2="215" y2="48" stroke="#94A3B8" strokeWidth="1.5" />
+              <line x1="165" y1="48" x2="215" y2="48" stroke="#8C7F76" strokeWidth="1.5" />
               
               {/* Connection 2: MAT -> PRD (N:M) */}
-              <line x1="355" y1="48" x2="405" y2="48" stroke="#94A3B8" strokeWidth="1.5" />
+              <line x1="355" y1="48" x2="405" y2="48" stroke="#8C7F76" strokeWidth="1.5" />
 
               {/* Connection 3: PRD -> ORD (1:N) */}
-              <line x1="545" y1="48" x2="595" y2="48" stroke="#94A3B8" strokeWidth="1.5" />
+              <line x1="545" y1="48" x2="595" y2="48" stroke="#8C7F76" strokeWidth="1.5" />
 
               {/* Connection 4: MAT -> LINE (1:N) Stepped connector */}
               <path 
                 d="M 285 96 L 285 185 L 330 185" 
                 fill="none" 
-                stroke="#94A3B8" 
+                stroke="#8C7F76" 
                 strokeWidth="1.5" 
               />
 
@@ -575,7 +575,7 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
               <path 
                 d="M 430 145 L 430 96" 
                 fill="none" 
-                stroke="#94A3B8" 
+                stroke="#8C7F76" 
                 strokeWidth="1.5" 
               />
             </svg>
@@ -584,51 +584,51 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
             
             {/* 1:N between SUP & MAT */}
             <div className="absolute left-[22.5%] top-[36px] -translate-x-1/2 flex items-center gap-1.5 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 1
               </span>
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 N
               </span>
             </div>
 
             {/* N:M between MAT & PRD */}
             <div className="absolute left-[47.5%] top-[36px] -translate-x-1/2 flex items-center gap-1.5 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 N
               </span>
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 M
               </span>
             </div>
 
             {/* 1:N between PRD & ORD */}
             <div className="absolute left-[72.5%] top-[36px] -translate-x-1/2 flex items-center gap-1.5 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 1
               </span>
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 N
               </span>
             </div>
 
             {/* [1] on MAT exit down to LINE */}
             <div className="absolute left-[36%] top-[102px] -translate-x-1/2 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 1
               </span>
             </div>
 
             {/* [N] entering LINE from left */}
             <div className="absolute left-[38.5%] top-[173px] -translate-x-1/2 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 N
               </span>
             </div>
 
             {/* [1] on LINE exit up to PRD */}
             <div className="absolute left-[54%] top-[102px] -translate-x-1/2 z-20 pointer-events-none">
-              <span className="w-5 h-5 rounded bg-white border border-[#94A3B8] text-[10px] font-mono font-bold text-[#1E293B] flex items-center justify-center shadow-xs">
+              <span className="w-5 h-5 rounded bg-white border border-[#8C7F76] text-[10px] font-mono font-bold text-[#F6F0E9] flex items-center justify-center shadow-xs">
                 1
               </span>
             </div>
@@ -641,10 +641,10 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
       {/* ── EXTERNAL DETAILS PANEL ("DETAILS OUTSIDE TO BE PUT IN IT") ── */}
       {/* All schema definitions, mapped input fields, and live compatible records are now organized here */}
       {selectedNode && currentEntityConfig && (
-        <div className="bg-white border border-[#CBD5E1] rounded-2xl p-6 shadow-sm space-y-6 animate-fadeIn">
+        <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 shadow-sm space-y-6 animate-fadeIn">
           
           {/* Header Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E2E8F0] gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#DFD5C6] gap-3">
             <div className="flex items-center gap-3">
               <div 
                 className="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-xs"
@@ -655,10 +655,10 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-sm font-bold text-[#0F172A] uppercase tracking-wide">
+                  <h4 className="text-sm font-bold text-[#F6F0E9] uppercase tracking-wide">
                     {currentEntityConfig.fullName}
                   </h4>
-                  <span className="px-2 py-0.5 bg-[#F8FAFC] border border-[#CBD5E1] text-[#475569] text-[10px] font-mono font-bold rounded">
+                  <span className="px-2 py-0.5 bg-[#F6F0E9] border border-[#DFD5C6] text-[#685C54] text-[10px] font-mono font-bold rounded">
                     {selectedNode === 'SUP' && `${suppliers.length} records mapped`}
                     {selectedNode === 'MAT' && `${materials.length} records mapped`}
                     {selectedNode === 'PRD' && `${products.length} records mapped`}
@@ -669,7 +669,7 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                     <CheckCircle2 className="w-3 h-3" /> Data Compatible & Connected
                   </span>
                 </div>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-[#685C54] mt-0.5">
                   {currentEntityConfig.description}
                 </p>
               </div>
@@ -678,7 +678,7 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
             <button
               type="button"
               onClick={() => setSelectedNode(null)}
-              className="text-[#94A3B8] hover:text-[#0F172A] p-1.5 rounded-lg hover:bg-[#F1F5F9] transition-colors self-start sm:self-center cursor-pointer"
+              className="text-[#8C7F76] hover:text-[#110300] p-1.5 rounded-lg hover:bg-[#ECE2D2] transition-colors self-start sm:self-center cursor-pointer"
               title="Close details panel"
             >
               <X className="w-4 h-4" />
@@ -688,33 +688,33 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
           {/* 1. SCHEMA DETAILS OUTSIDE THE BOX (What feeds into this entity box) */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#334155] flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-[#64748B]" />
+              <div className="text-xs font-bold uppercase tracking-wider text-[#DFD5C6] flex items-center gap-1.5">
+                <Database className="w-3.5 h-3.5 text-[#685C54]" />
                 <span>Entity Schema &amp; Data Fields Put Into Box</span>
               </div>
-              <span className="text-[11px] text-[#64748B]">
+              <span className="text-[11px] text-[#685C54]">
                 {currentEntityConfig.schemaFields.length} active attributes feeding digital twin
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
               {currentEntityConfig.schemaFields.map((field, fIdx) => (
-                <div key={fIdx} className="p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl hover:border-[#CBD5E1] transition-all">
+                <div key={fIdx} className="p-3 bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl hover:border-[#DFD5C6] transition-all">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-mono font-bold text-[#0F172A] truncate">
+                    <span className="text-[11px] font-mono font-bold text-[#F6F0E9] truncate">
                       {field.name}
                     </span>
                     {field.keyType ? (
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-[#0F172A] text-white rounded">
+                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-[#F6F0E9] text-white rounded">
                         {field.keyType}
                       </span>
                     ) : (
-                      <span className="text-[9px] font-mono px-1 py-0.2 bg-white border border-[#CBD5E1] text-[#64748B] rounded">
+                      <span className="text-[9px] font-mono px-1 py-0.2 bg-white border border-[#DFD5C6] text-[#685C54] rounded">
                         {field.type}
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-[#64748B] mt-1.5 leading-snug">
+                  <p className="text-[10px] text-[#685C54] mt-1.5 leading-snug">
                     {field.desc}
                   </p>
                 </div>
@@ -723,10 +723,10 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
           </div>
 
           {/* 2. LIVE COMPATIBLE RECORDS LIST */}
-          <div className="space-y-2.5 pt-2 border-t border-[#E2E8F0]">
+          <div className="space-y-2.5 pt-2 border-t border-[#DFD5C6]">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#334155] flex items-center gap-1.5">
-                <FileSpreadsheet className="w-3.5 h-3.5 text-[#64748B]" />
+              <div className="text-xs font-bold uppercase tracking-wider text-[#DFD5C6] flex items-center gap-1.5">
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[#685C54]" />
                 <span>Live Mapped Records In Entity ({
                   selectedNode === 'SUP' ? suppliers.length :
                   selectedNode === 'MAT' ? materials.length :
@@ -734,7 +734,7 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                   selectedNode === 'ORD' ? orders.length : productionLines.length
                 })</span>
               </div>
-              <span className="text-[11px] text-[#64748B] font-mono">
+              <span className="text-[11px] text-[#685C54] font-mono">
                 Auto-synchronized with Step 3 &amp; Step 4 inputs
               </span>
             </div>
@@ -747,12 +747,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                 suppliers.map((rawItem, idx) => {
                   const item = getSupplierProps(rawItem, idx);
                   return (
-                    <div key={idx} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between hover:border-[#94A3B8] transition-all shadow-xs">
+                    <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-xl flex items-center justify-between hover:border-[#8C7F76] transition-all shadow-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">
+                        <span className="font-bold text-xs text-[#F6F0E9] block">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-[#64748B] font-mono">
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           Code: {item.code} · Lead Time: {item.leadTime} · Hub: {item.location}
                         </span>
                       </div>
@@ -769,17 +769,17 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                 materials.map((rawItem, idx) => {
                   const item = getMaterialProps(rawItem, idx);
                   return (
-                    <div key={idx} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between hover:border-[#94A3B8] transition-all shadow-xs">
+                    <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-xl flex items-center justify-between hover:border-[#8C7F76] transition-all shadow-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">
+                        <span className="font-bold text-xs text-[#F6F0E9] block">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-[#64748B] font-mono">
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           Code: {item.code} · Category: {item.category} · UOM: {item.uom}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#0F172A] bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
+                        <span className="font-mono text-xs font-bold text-[#F6F0E9] bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
                           {item.stock} Available
                         </span>
                       </div>
@@ -793,12 +793,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                 products.map((rawItem, idx) => {
                   const item = getProductProps(rawItem, idx);
                   return (
-                    <div key={idx} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between hover:border-[#94A3B8] transition-all shadow-xs">
+                    <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-xl flex items-center justify-between hover:border-[#8C7F76] transition-all shadow-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">
+                        <span className="font-bold text-xs text-[#F6F0E9] block">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-[#64748B] font-mono">
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           Code: {item.code} · UOM: {item.uom}
                         </span>
                       </div>
@@ -815,12 +815,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                 orders.map((rawItem, idx) => {
                   const item = getOrderProps(rawItem, idx);
                   return (
-                    <div key={idx} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between hover:border-[#94A3B8] transition-all shadow-xs">
+                    <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-xl flex items-center justify-between hover:border-[#8C7F76] transition-all shadow-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">
+                        <span className="font-bold text-xs text-[#F6F0E9] block">
                           {item.customer}
                         </span>
-                        <span className="text-[11px] text-[#64748B] font-mono">
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           Ref: {item.code} · Product: {item.product} · Volume: {item.quantity} · Due: {item.date}
                         </span>
                       </div>
@@ -837,12 +837,12 @@ export const BusinessDigitalTwinGraph: React.FC<BusinessDigitalTwinGraphProps> =
                 productionLines.map((rawItem, idx) => {
                   const item = getLineProps(rawItem, idx);
                   return (
-                    <div key={idx} className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between hover:border-[#94A3B8] transition-all shadow-xs">
+                    <div key={idx} className="p-3 bg-white border border-[#DFD5C6] rounded-xl flex items-center justify-between hover:border-[#8C7F76] transition-all shadow-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">
+                        <span className="font-bold text-xs text-[#F6F0E9] block">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-[#64748B] font-mono">
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           Machine ID: {item.code} · Output Capacity: {item.capacity}
                         </span>
                       </div>

@@ -20,22 +20,22 @@ export const DashboardPreviewCard: React.FC<DashboardPreviewCardProps> = ({ onSt
     <div className="relative group">
       {/* Soft restrained teal glow */}
       <div
-        className="absolute -inset-4 bg-[#67C6C9]/10 rounded-2xl blur-2xl pointer-events-none"
+        className="absolute -inset-4 bg-[#611609]/10 rounded-2xl blur-2xl pointer-events-none"
         aria-hidden="true"
       />
 
-      <div className="relative rounded-card bg-[#0D1B1F] border border-[#213A42] shadow-2xl overflow-hidden">
+      <div className="relative rounded-card bg-[#110300] border border-[#ECE2D2] shadow-2xl overflow-hidden">
         {/* Enterprise Top Chrome */}
-        <div className="bg-[#060D0F] px-4 py-2.5 border-b border-[#213A42] flex items-center justify-between">
+        <div className="bg-[#F6F0E9] px-4 py-2.5 border-b border-[#ECE2D2] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#213A42]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#213A42]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#79A8A6]" />
-            <span className="ml-2 text-[11px] font-mono text-[#6A7C83]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ECE2D2]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ECE2D2]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#611609]" />
+            <span className="ml-2 text-[11px] font-mono text-[#8C7F76]">
               clearview.enterprise / executive-overview
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#67C6C9] bg-[#213A42]/60 px-2.5 py-0.5 rounded-pill border border-[#79A8A6]/30">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-[#611609] bg-[#ECE2D2]/60 px-2.5 py-0.5 rounded-pill border border-[#611609]/30">
             <Activity className="w-3 h-3" />
             Health Index: 88.4%
           </span>
@@ -44,60 +44,60 @@ export const DashboardPreviewCard: React.FC<DashboardPreviewCardProps> = ({ onSt
         <div className="p-5 space-y-4">
           {/* Top KPI Row: Business Performance & Inventory Intelligence */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="p-3 rounded-lg bg-[#060D0F]/80 border border-[#213A42]">
-              <span className="text-[10px] uppercase tracking-wider text-[#6A7C83] block">
+            <div className="p-3 rounded-lg bg-[#F6F0E9]/80 border border-[#ECE2D2]">
+              <span className="text-[10px] uppercase tracking-wider text-[#8C7F76] block">
                 Operating Revenue
               </span>
-              <div className="text-lg font-semibold text-[#F1F8FA] tabular-nums mt-0.5">
+              <div className="text-lg font-semibold text-[#110300] tabular-nums mt-0.5">
                 ₹59.4L
               </div>
-              <span className="text-[10px] text-[#67C6C9] flex items-center gap-1 mt-0.5">
+              <span className="text-[10px] text-[#611609] flex items-center gap-1 mt-0.5">
                 <TrendingUp className="w-3 h-3" /> +9.2% forecast
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#060D0F]/80 border border-[#213A42]">
-              <span className="text-[10px] uppercase tracking-wider text-[#6A7C83] block">
+            <div className="p-3 rounded-lg bg-[#F6F0E9]/80 border border-[#ECE2D2]">
+              <span className="text-[10px] uppercase tracking-wider text-[#8C7F76] block">
                 Inventory Cover
               </span>
-              <div className="text-lg font-semibold text-[#F1F8FA] tabular-nums mt-0.5">
+              <div className="text-lg font-semibold text-[#110300] tabular-nums mt-0.5">
                 9 Days
               </div>
-              <span className="text-[10px] text-[#F59E0B] flex items-center gap-1 mt-0.5">
+              <span className="text-[10px] text-[#A4580C] flex items-center gap-1 mt-0.5">
                 <Package className="w-3 h-3" /> 4.2t shortfall
               </span>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#060D0F]/80 border border-[#213A42]">
-              <span className="text-[10px] uppercase tracking-wider text-[#6A7C83] block">
+            <div className="p-3 rounded-lg bg-[#F6F0E9]/80 border border-[#ECE2D2]">
+              <span className="text-[10px] uppercase tracking-wider text-[#8C7F76] block">
                 Orders Exposed
               </span>
-              <div className="text-lg font-semibold text-[#F1F8FA] tabular-nums mt-0.5">
+              <div className="text-lg font-semibold text-[#110300] tabular-nums mt-0.5">
                 3 POs
               </div>
-              <span className="text-[10px] text-[#EF4444] flex items-center gap-1 mt-0.5">
+              <span className="text-[10px] text-[#8F1D14] flex items-center gap-1 mt-0.5">
                 <AlertTriangle className="w-3 h-3" /> ₹28.5L at risk
               </span>
             </div>
           </div>
 
           {/* Revenue & Expense Trends + Project Forecasting */}
-          <div className="p-3.5 rounded-lg bg-[#060D0F]/70 border border-[#213A42]">
+          <div className="p-3.5 rounded-lg bg-[#F6F0E9]/70 border border-[#ECE2D2]">
             <div className="flex items-center justify-between mb-2">
               <div>
-                <span className="text-xs font-medium text-[#F1F8FA] block">
+                <span className="text-xs font-medium text-[#110300] block">
                   Revenue vs Procurement Expense Trend
                 </span>
-                <span className="text-[10px] text-[#6A7C83]">
+                <span className="text-[10px] text-[#8C7F76]">
                   6-month deterministic operational projection (₹ Lakhs)
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-[10px] text-[#95B1B5]">
+              <div className="flex items-center gap-3 text-[10px] text-[#8C7F76]">
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#67C6C9]" /> Revenue
+                  <span className="w-2 h-2 rounded-full bg-[#611609]" /> Revenue
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#79A8A6]/50" /> Expense
+                  <span className="w-2 h-2 rounded-full bg-[#611609]/50" /> Expense
                 </span>
               </div>
             </div>
@@ -107,43 +107,43 @@ export const DashboardPreviewCard: React.FC<DashboardPreviewCardProps> = ({ onSt
                 <AreaChart data={miniTrendData} margin={{ top: 5, right: 5, left: 5, bottom: 0 }}>
                   <defs>
                     <linearGradient id="tealRev" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#67C6C9" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#67C6C9" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#611609" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#611609" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="m" stroke="#6A7C83" fontSize={10} tickLine={false} axisLine={false} />
+                  <XAxis dataKey="m" stroke="#8C7F76" fontSize={10} tickLine={false} axisLine={false} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#060D0F',
-                      borderColor: '#213A42',
+                      backgroundColor: '#F6F0E9',
+                      borderColor: '#ECE2D2',
                       fontSize: '11px',
-                      color: '#F1F8FA',
+                      color: '#110300',
                       borderRadius: '6px'
                     }}
                   />
-                  <Area type="monotone" dataKey="rev" stroke="#67C6C9" strokeWidth={2} fill="url(#tealRev)" />
-                  <Area type="monotone" dataKey="exp" stroke="#79A8A6" strokeWidth={1.5} strokeDasharray="3 3" fill="transparent" />
+                  <Area type="monotone" dataKey="rev" stroke="#611609" strokeWidth={2} fill="url(#tealRev)" />
+                  <Area type="monotone" dataKey="exp" stroke="#611609" strokeWidth={1.5} strokeDasharray="3 3" fill="transparent" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* AI-Generated Insight Banner */}
-          <div className="p-3.5 rounded-lg bg-[#213A42]/50 border border-[#79A8A6]/40 flex items-start justify-between gap-3">
+          <div className="p-3.5 rounded-lg bg-[#ECE2D2]/50 border border-[#611609]/40 flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-[#67C6C9] shrink-0 mt-0.5" />
+              <Sparkles className="w-4 h-4 text-[#611609] shrink-0 mt-0.5" />
               <div className="text-xs">
-                <span className="font-semibold text-[#F1F8FA] block">
+                <span className="font-semibold text-[#110300] block">
                   AI Decision Insight · Supplier Disruption Detected
                 </span>
-                <p className="text-[#95B1B5] mt-0.5 leading-relaxed">
+                <p className="text-[#8C7F76] mt-0.5 leading-relaxed">
                   Supplier Y shutdown may stop Line 2 in 9 days. Pre-approved Supplier Z can cover 4.2t within 4 days.
                 </p>
               </div>
             </div>
             <button
               onClick={onStartDemo}
-              className="text-[11px] font-semibold text-[#060D0F] bg-[#79A8A6] hover:bg-[#67C6C9] px-3 py-1.5 rounded-btn shrink-0 transition-colors focus-ring"
+              className="text-[11px] font-semibold text-[#F6F0E9] bg-[#611609] hover:bg-[#611609] px-3 py-1.5 rounded-btn shrink-0 transition-colors focus-ring"
             >
               Inspect
             </button>

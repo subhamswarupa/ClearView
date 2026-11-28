@@ -47,49 +47,49 @@ export const WalkthroughModal: React.FC<WalkthroughModalProps> = ({
   const slide = slides[currentSlide];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#060D0F]/90 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0D1B1F] border border-[#213A42] rounded-card max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative">
+    <div className="fixed inset-0 z-50 bg-[#F6F0E9]/90 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="bg-[#110300] border border-[#ECE2D2] rounded-card max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative">
         
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-btn text-[#6A7C83] hover:text-[#F1F8FA] hover:bg-[#213A42]/50 transition-colors focus-ring"
+          className="absolute top-4 right-4 p-2 rounded-btn text-[#8C7F76] hover:text-[#110300] hover:bg-[#ECE2D2]/50 transition-colors focus-ring"
           aria-label="Close walkthrough"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-2 mb-2">
-          <PlayCircle className="w-4 h-4 text-[#67C6C9]" />
-          <span className="text-xs uppercase font-mono tracking-wider text-[#79A8A6]">
+          <PlayCircle className="w-4 h-4 text-[#611609]" />
+          <span className="text-xs uppercase font-mono tracking-wider text-[#611609]">
             ClearView Walkthrough · 0{currentSlide + 1} / 0{slides.length}
           </span>
         </div>
 
-        <h3 className="text-xl sm:text-2xl font-bold text-[#F1F8FA] mt-1">
+        <h3 className="text-xl sm:text-2xl font-bold text-[#110300] mt-1">
           {slide.title}
         </h3>
-        <p className="text-xs text-[#95B1B5] mt-0.5 font-medium">
+        <p className="text-xs text-[#8C7F76] mt-0.5 font-medium">
           {slide.subtitle}
         </p>
 
-        <div className="my-6 p-5 rounded-lg bg-[#060D0F] border border-[#213A42] space-y-3">
-          <p className="text-sm text-[#95B1B5] leading-relaxed">
+        <div className="my-6 p-5 rounded-lg bg-[#F6F0E9] border border-[#ECE2D2] space-y-3">
+          <p className="text-sm text-[#8C7F76] leading-relaxed">
             {slide.text}
           </p>
-          <div className="p-3 rounded-btn bg-[#213A42]/40 border border-[#79A8A6]/30 flex items-center gap-2 text-xs text-[#67C6C9] font-medium">
+          <div className="p-3 rounded-btn bg-[#ECE2D2]/40 border border-[#611609]/30 flex items-center gap-2 text-xs text-[#611609] font-medium">
             <Sparkles className="w-4 h-4 shrink-0" />
             <span>{slide.highlight}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-4 border-t border-[#213A42]">
+        <div className="flex items-center justify-between pt-4 border-t border-[#ECE2D2]">
           <div className="flex gap-1.5">
             {slides.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrentSlide(i)}
                 className={`h-1.5 rounded-full transition-all ${
-                  currentSlide === i ? 'w-6 bg-[#67C6C9]' : 'w-2 bg-[#213A42] hover:bg-[#79A8A6]'
+                  currentSlide === i ? 'w-6 bg-[#611609]' : 'w-2 bg-[#ECE2D2] hover:bg-[#611609]'
                 }`}
                 aria-label={`Slide ${i + 1}`}
               />

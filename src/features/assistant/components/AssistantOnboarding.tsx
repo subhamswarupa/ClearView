@@ -29,12 +29,12 @@ export const AssistantOnboarding: React.FC<AssistantOnboardingProps> = ({
     <div className="space-y-2.5">
       {/* Progress indicator */}
       <div className="flex items-center gap-2.5">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-[#60A5FA] shrink-0">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-[#611609] shrink-0">
           Setup {questionNumber}/{totalQuestions}
         </span>
-        <div className="flex-1 h-1 rounded-full bg-[#24324D] overflow-hidden">
+        <div className="flex-1 h-1 rounded-full bg-[#DFD5C6] overflow-hidden">
           <div
-            className="h-full bg-[#60A5FA] transition-all duration-300"
+            className="h-full bg-[#611609] transition-all duration-300"
             style={{ width: `${progress}%` }}
             role="progressbar"
             aria-valuenow={questionNumber}
@@ -46,7 +46,7 @@ export const AssistantOnboarding: React.FC<AssistantOnboardingProps> = ({
           <button
             type="button"
             onClick={onSkip}
-            className="text-[10px] text-[#7A8BA8] hover:text-[#E6EDF7] inline-flex items-center gap-1 shrink-0"
+            className="text-[10px] text-[#685C54] hover:text-[#110300] inline-flex items-center gap-1 shrink-0"
           >
             <SkipForward className="w-3 h-3" />
             Skip
@@ -61,7 +61,7 @@ export const AssistantOnboarding: React.FC<AssistantOnboardingProps> = ({
               key={option.value}
               type="button"
               onClick={() => onSelectOption(option.value)}
-              className="text-left px-3 py-2 rounded-btn bg-[#16223A] border border-[#24324D] text-[11px] sm:text-xs text-[#9FB0C9] hover:text-[#E6EDF7] hover:border-[#60A5FA]/60 hover:bg-[#1B2A45] transition-colors focus-ring"
+              className="text-left px-3 py-2 rounded-btn bg-[#FFFFFF] border border-[#DFD5C6] text-[11px] sm:text-xs text-[#685C54] hover:text-[#110300] hover:border-[#611609]/60 hover:bg-[#1B2A45] transition-colors focus-ring"
             >
               {option.label}
             </button>
@@ -82,11 +82,11 @@ export const AssistantOnboarding: React.FC<AssistantOnboardingProps> = ({
                   aria-pressed={isSelected}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-[11px] transition-colors focus-ring ${
                     isSelected
-                      ? 'bg-[#2563EB]/25 border-[#2563EB] text-[#E6EDF7]'
-                      : 'bg-[#16223A] border-[#24324D] text-[#9FB0C9] hover:border-[#60A5FA]/50'
+                      ? 'bg-[#611609]/25 border-[#611609] text-[#110300]'
+                      : 'bg-[#FFFFFF] border-[#DFD5C6] text-[#685C54] hover:border-[#611609]/50'
                   }`}
                 >
-                  {isSelected && <Check className="w-3 h-3 text-[#60A5FA]" />}
+                  {isSelected && <Check className="w-3 h-3 text-[#611609]" />}
                   {option.label}
                 </button>
               );
@@ -96,7 +96,7 @@ export const AssistantOnboarding: React.FC<AssistantOnboardingProps> = ({
             type="button"
             onClick={onSubmitDraft}
             disabled={!draftSelection.length}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-btn bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-semibold disabled:bg-[#24324D] disabled:text-[#7A8BA8] disabled:cursor-not-allowed transition-colors focus-ring"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-btn bg-[#611609] hover:bg-[#7D1E0C] text-white text-[11px] font-semibold disabled:bg-[#DFD5C6] disabled:text-[#685C54] disabled:cursor-not-allowed transition-colors focus-ring"
           >
             Continue
             <ChevronRight className="w-3 h-3" />

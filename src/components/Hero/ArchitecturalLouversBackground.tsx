@@ -4,7 +4,7 @@ export const ArchitecturalLouversBackground: React.FC<{ className?: string }> = 
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none select-none ${className}`}>
       {/* Deep atmospheric base gradients */}
-      <div className="absolute inset-0 bg-[#060D0F]" />
+      <div className="absolute inset-0 bg-[#F6F0E9]" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#04080A] via-[#081519]/70 to-[#0C1F24]/50" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(103,198,201,0.12),transparent_65%)]" />
 
@@ -31,9 +31,9 @@ export const ArchitecturalLouversBackground: React.FC<{ className?: string }> = 
           </linearGradient>
 
           <linearGradient id="rimLight1" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#67C6C9" stopOpacity="0.7" />
-            <stop offset="40%" stopColor="#79A8A6" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#213A42" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="#611609" stopOpacity="0.7" />
+            <stop offset="40%" stopColor="#611609" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#ECE2D2" stopOpacity="0.05" />
           </linearGradient>
 
           <linearGradient id="rimLight2" x1="100%" y1="0%" x2="100%" y2="100%">
@@ -43,9 +43,9 @@ export const ArchitecturalLouversBackground: React.FC<{ className?: string }> = 
           </linearGradient>
 
           <linearGradient id="centralGlow" x1="50%" y1="100%" x2="50%" y2="0%">
-            <stop offset="0%" stopColor="#060D0F" stopOpacity="1" />
+            <stop offset="0%" stopColor="#F6F0E9" stopOpacity="1" />
             <stop offset="60%" stopColor="#10252B" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#67C6C9" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#611609" stopOpacity="0.1" />
           </linearGradient>
 
           <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
@@ -56,11 +56,11 @@ export const ArchitecturalLouversBackground: React.FC<{ className?: string }> = 
 
         {/* Central Architectural Structure (Oculus / Spine) */}
         <g opacity="0.65">
-          <path d="M720 0 L720 900" stroke="#67C6C9" strokeWidth="1" strokeOpacity="0.15" />
-          <path d="M700 0 L705 900" stroke="#79A8A6" strokeWidth="1" strokeOpacity="0.08" />
-          <path d="M740 0 L735 900" stroke="#79A8A6" strokeWidth="1" strokeOpacity="0.08" />
-          <path d="M680 0 L690 900" stroke="#79A8A6" strokeWidth="1" strokeOpacity="0.05" />
-          <path d="M760 0 L750 900" stroke="#79A8A6" strokeWidth="1" strokeOpacity="0.05" />
+          <path d="M720 0 L720 900" stroke="#611609" strokeWidth="1" strokeOpacity="0.15" />
+          <path d="M700 0 L705 900" stroke="#611609" strokeWidth="1" strokeOpacity="0.08" />
+          <path d="M740 0 L735 900" stroke="#611609" strokeWidth="1" strokeOpacity="0.08" />
+          <path d="M680 0 L690 900" stroke="#611609" strokeWidth="1" strokeOpacity="0.05" />
+          <path d="M760 0 L750 900" stroke="#611609" strokeWidth="1" strokeOpacity="0.05" />
         </g>
 
         {/* Left Curved Louvers (Fins) */}
@@ -198,17 +198,17 @@ export const ArchitecturalLouversBackground: React.FC<{ className?: string }> = 
         />
 
         {/* Translucent horizontal rib depth lines */}
-        <ellipse cx="720" cy="950" rx="600" ry="240" stroke="#67C6C9" strokeWidth="1" strokeOpacity="0.2" fill="none" />
-        <ellipse cx="720" cy="980" rx="750" ry="290" stroke="#79A8A6" strokeWidth="1.5" strokeOpacity="0.15" fill="none" />
-        <ellipse cx="720" cy="1020" rx="900" ry="340" stroke="#213A42" strokeWidth="2" strokeOpacity="0.2" fill="none" />
+        <ellipse cx="720" cy="950" rx="600" ry="240" stroke="#611609" strokeWidth="1" strokeOpacity="0.2" fill="none" />
+        <ellipse cx="720" cy="980" rx="750" ry="290" stroke="#611609" strokeWidth="1.5" strokeOpacity="0.15" fill="none" />
+        <ellipse cx="720" cy="1020" rx="900" ry="340" stroke="#ECE2D2" strokeWidth="2" strokeOpacity="0.2" fill="none" />
 
         {/* Vignette Overlay to darken the outer edges */}
         <rect width="1440" height="900" fill="url(#vignette)" />
       </svg>
 
       {/* Atmospheric lighting gradients */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#060D0F] via-transparent to-transparent opacity-90" />
-      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#060D0F]/90 via-[#060D0F]/40 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E9] via-transparent to-transparent opacity-90" />
+      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#F6F0E9]/90 via-[#F6F0E9]/40 to-transparent pointer-events-none" />
     </div>
   );
 };
