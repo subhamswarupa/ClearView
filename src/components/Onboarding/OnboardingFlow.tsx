@@ -32,6 +32,9 @@ import {
 } from '../../utils/excelParser';
 import { BusinessDataCategory } from '../../types';
 import { BusinessDigitalTwinGraph } from './BusinessDigitalTwinGraph';
+import { onboardingApi } from '../../services/onboardingApi';
+import { ApiError } from '../../services/apiClient';
+import { setActiveWorkspaceId } from '../../services/workspaceApi';
 import { UnifiedLandingPage } from '../Landing/UnifiedLandingPage';
 
 export interface BusinessProfileData {
@@ -62,7 +65,7 @@ export interface UploadedDatasetItem {
   totalRecords: number;
   validRecords: number;
   invalidRecords: number;
-  status: 'Imported & Stored' | 'Pending Mapping' | 'Has Issues';
+  status: 'Imported & Stored' | 'Pending Ingestion' | 'Pending Mapping' | 'Has Issues';
   uploadedAt: string;
   mappedRows: any[];
   headers: string[];
@@ -322,6 +325,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
   });
 
   const [selectedDatasetType, setSelectedDatasetType] = useState<PrimaryDatasetType>('Supplier Data');
+
+  // Workspace persistence state (Step 5)
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [currentFile, setCurrentFile] = useState<File | null>(null);
   const [isParsing, setIsParsing] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -465,7 +472,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       totalRecords: sheetRows.length,
       validRecords: sheetRows.length - (validationIssues.length > 0 ? 1 : 0),
       invalidRecords: validationIssues.length > 0 ? 1 : 0,
-      status: 'Imported & Stored',
+      status: 'Pending Ingestion',
       uploadedAt: 'Just now',
       mappedRows,
       headers: sheetHeaders
@@ -568,8 +575,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Page 5 Complete Onboarding (No hardcoded fallback business data)
-  const handleFinalCreateWorkspace = () => {
+  // Page 5 Complete Onboarding — persists the workspace to PostgreSQL through the API
+  const handleFinalCreateWorkspace = async () => {
+    if (isSubmitting) return;
+
     const finalProfile: BusinessProfileData = {
       businessName: businessName.trim(),
       businessType: businessType.trim(),
@@ -586,7 +595,52 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       manufacturingProcess: manufacturingProcess.trim() || undefined,
       uploadedDatasets
     };
-    onComplete(finalProfile);
+
+    if (!finalProfile.businessName) {
+      setPage2Error('Business Name is required before creating a workspace.');
+      setCurrentPage(2);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const { data } = await onboardingApi.create({
+        workspace: {
+          name: finalProfile.businessName,
+          industry: manufacturingCategory.trim() || businessType.trim() || 'Manufacturing'
+        },
+        business_profile: {
+          business_name: finalProfile.businessName,
+          business_type: finalProfile.businessType || 'Manufacturing',
+          manufacturing_sector: manufacturingCategory.trim() || undefined,
+          manufacturing_category: manufacturingCategory.trim() || undefined,
+          manufacturing_subtype: manufacturingSubtype.trim() || undefined,
+          company_size: businessSize || undefined,
+          business_location: businessLocation.trim() || undefined,
+          website: website.trim() || undefined,
+          products_manufactured: productsManufactured.trim() || undefined,
+          manufacturing_facilities: finalProfile.numFacilities,
+          production_lines: finalProfile.numProductionLines,
+          number_of_suppliers: finalProfile.numSuppliers,
+          major_raw_materials: majorRawMaterials.trim() || undefined,
+          manufacturing_process: manufacturingProcess.trim() || undefined
+        }
+      });
+
+      // PostgreSQL confirmed the write; keep only the identifier locally.
+      setActiveWorkspaceId(data.workspace.id);
+      onComplete(finalProfile);
+    } catch (error) {
+      const message =
+        error instanceof ApiError
+          ? error.message
+          : 'Could not reach the ClearView backend. Please check that the API is running and try again.';
+      setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const stepsList = [
@@ -1028,6 +1082,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <p className="text-xs sm:text-sm text-[#685C54] mt-1.5">
                 Upload your business data in Excel or CSV format. ClearView will automatically parse and map it to your Digital Twin.
               </p>
+              <div className="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
+                <strong>Pending integration:</strong> uploaded files are staged in this browser for review only.
+                Excel/CSV ingestion is a separate ClearView module and nothing from these files is written
+                to the database in this phase.
+              </div>
             </div>
 
             {/* Main Data Upload Container */}
@@ -1201,7 +1260,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     Connected Datasets ({uploadedDatasets.length}):
                   </span>
                   <span className="text-[11px] text-[#685C54]">
-                    Saved into active business profile
+                    Staged for review — not written to PostgreSQL in this phase
                   </span>
                 </div>
 
@@ -1508,7 +1567,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               }
             />
 
-            {/* Final Navigation Buttons */}
+            {/* Final Action — Create My Workspace */}
+            {submitError && (
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
             <div className="pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
               <button
                 type="button"
@@ -1516,7 +1582,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   setCurrentPage(4);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1525,9 +1592,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <button
                 type="button"
                 onClick={handleFinalCreateWorkspace}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#110300] hover:bg-[#611609] text-white text-sm font-bold shadow-lg transition-all cursor-pointer"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#110300] hover:bg-[#611609] text-white text-sm font-bold shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Create My Workspace →
+                {isSubmitting ? (
+                  <>
+                    <RotateCw className="w-4 h-4 animate-spin" />
+                    Creating workspace…
+                  </>
+                ) : (
+                  <>Create My Workspace →</>
+                )}
               </button>
             </div>
 

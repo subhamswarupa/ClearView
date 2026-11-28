@@ -251,11 +251,90 @@ Current coverage (13 tests):
 - All timestamps are timezone-aware (`TIMESTAMP WITH TIME ZONE`) and serialised
   as ISO-8601 strings; the profile `id` is serialised as a string.
 - CORS defaults allow the Vite dev origins on `localhost` and `127.0.0.1`
-  (ports 5173 and 5199). Add your own origin via `CORS_ORIGINS` if needed.
+  (ports 3000, 5173 and 5199). Add your own origin via `CORS_ORIGINS` if needed.
 - SQLite is deliberately unsupported.
+
+---
+
+## Phase 2 — workspaces, suppliers and materials
+
+Phase 2 adds a persistent, workspace-scoped business database on top of the
+Phase 1 foundation. Nothing from Phase 1 was rebuilt: the same app, engine,
+`Base`, Alembic history and response envelopes are extended.
+
+### Tables
+
+| Table                | Purpose                                             |
+| -------------------- | --------------------------------------------------- |
+| `workspaces`         | Parent scope: name (unique) + industry              |
+| `business_profiles`  | Phase 1 columns + `workspace_id` + onboarding fields |
+| `suppliers`          | Workspace-scoped suppliers, unique `supplier_code`  |
+| `materials`          | Workspace-scoped raw materials, unique `material_code`, JSONB `specifications` |
+| `supplier_materials` | Many-to-many links with supplier-specific terms     |
+
+Relationships: one workspace ↔ one business profile, one workspace → many
+suppliers, many materials, and supplier ↔ material through `supplier_materials`.
+Workspace → supplier/material/profile foreign keys use `ON DELETE RESTRICT`;
+deleteing a supplier or material cascades only its association rows.
+
+### Migration
+
+```bash
+cd backend
+python -m alembic current      # expect 354efa1920bc before Phase 2, 8a1f4c7d2b90 after
+python -m alembic upgrade head
+```
+
+`8a1f4c7d2b90_phase2_workspaces_suppliers_materials.py` extends
+`business_profiles` in place, creates the new tables, and has a full downgrade.
+
+### New endpoints (summary)
+
+| Method | Path |
+| --- | --- |
+| `POST` | `/api/v1/workspaces` |
+| `GET` | `/api/v1/workspaces/{workspace_id}` |
+| `GET/POST/PUT/DELETE` | `/api/v1/workspaces/{workspace_id}/business-profile` |
+| `POST` | `/api/v1/onboarding` |
+| `GET/PUT` | `/api/v1/workspaces/{workspace_id}/onboarding` |
+| `POST/GET` | `/api/v1/workspaces/{workspace_id}/suppliers` |
+| `GET/PUT/DELETE` | `/api/v1/workspaces/{workspace_id}/suppliers/{supplier_id}` |
+| `POST/GET` | `/api/v1/workspaces/{workspace_id}/materials` |
+| `GET/PUT/DELETE` | `/api/v1/workspaces/{workspace_id}/materials/{material_id}` |
+| `POST/GET` | `/api/v1/workspaces/{workspace_id}/supplier-materials` |
+| `GET` | `/api/v1/workspaces/{workspace_id}/suppliers/{supplier_id}/materials` |
+| `GET` | `/api/v1/workspaces/{workspace_id}/materials/{material_id}/suppliers` |
+| `PUT/DELETE` | `/api/v1/workspaces/{workspace_id}/supplier-materials/{association_id}` |
+
+Full request/response examples, validation rules and error codes:
+[API_ENDPOINTS.md](API_ENDPOINTS.md) and `/docs`.
+
+### Tests
+
+```bash
+cd backend
+python -m pytest tests -v
+```
+
+The suite runs against the isolated `clearview_test` PostgreSQL database (it
+applies `alembic upgrade head` itself and truncates between tests). Phase 2 adds
+workspace, onboarding, supplier, material and supplier–material coverage on top
+of the Phase 1 health/profile tests.
+
+### Honest limitations
+
+- **No authentication/authorization.** Workspace-scoped URLs are not a security
+  boundary.
+- **No Excel/CSV ingestion.** The onboarding upload step stages files in the
+  browser and displays them as *Pending Ingestion*; nothing is written to
+  PostgreSQL from uploads.
+- No inventory, BOM, production, analytics or AI endpoints in this phase.
+- A workspace profile cannot be deleted while the workspace has suppliers or
+  materials.
 
 See also:
 
 - [DEVELOPMENT_GUIDELINES.md](DEVELOPMENT_GUIDELINES.md)
 - [MODULE_CONTRACTS.md](MODULE_CONTRACTS.md)
 - [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md)
+- [API_ENDPOINTS.md](API_ENDPOINTS.md)

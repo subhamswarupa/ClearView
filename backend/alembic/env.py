@@ -19,6 +19,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
+import app.models  # noqa: E402,F401  (registers every model on Base.metadata)
 from app.models.base import Base  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 

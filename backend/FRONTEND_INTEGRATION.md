@@ -193,3 +193,153 @@ onboarding — treat it as "no profile yet", not as an error banner.
 - `number_of_suppliers` is a non-negative integer or `null`.
 - Timestamps are ISO-8601 UTC strings; format them in the UI as needed.
 - Do not send `id`, `created_at` or `updated_at` — they are server-managed.
+
+---
+
+# Phase 2 — Onboarding, workspaces, suppliers and materials
+
+## What the frontend calls
+
+The five-step wizard (`src/components/Onboarding/OnboardingFlow.tsx`) keeps its
+layout, branding and step indicators. Only **Step 5 → “Create My Workspace”** now
+persists data:
+
+1. Validate the collected fields (business name is required).
+2. `POST /api/v1/onboarding` with the workspace and business profile.
+3. Wait for `201`; on any error, stay on the review step and show the backend
+   `message`.
+4. Store the returned workspace id in `localStorage` under
+   `clearview_workspace_id` (`setActiveWorkspaceId`).
+5. Call `onComplete(profile)`, which opens the existing dashboard.
+
+`src/App.tsx` restores business information from PostgreSQL on load when a
+workspace id is present (`onboardingApi.get`), and falls back to the local copy
+if the backend is unreachable.
+
+## API service layer
+
+| File | Responsibility |
+| --- | --- |
+| `src/services/apiClient.ts` | Base URL (`VITE_API_BASE_URL`), JSON fetch, `ApiError` with `status`/`code` |
+| `src/services/workspaceApi.ts` | Workspace CRUD, profile CRUD, active workspace id helpers |
+| `src/services/onboardingApi.ts` | `POST /onboarding`, `GET/PUT /workspaces/{id}/onboarding` |
+| `src/services/supplierApi.ts` | Supplier CRUD, list filters/pagination, supplier materials |
+| `src/services/materialApi.ts` | Material CRUD, list filters/pagination, material suppliers, link CRUD |
+| `src/services/types.ts` | DTO types mirroring backend schemas |
+
+Configure the backend origin once:
+
+```bash
+# .env (frontend root, git-ignored)
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Never hardcode `localhost` in a component.
+
+## Onboarding request
+
+```json
+{
+  "workspace": { "name": "Test Workspace Alpha", "industry": "Polymer Extrusion" },
+  "business_profile": {
+    "business_name": "Test Workspace Alpha",
+    "business_type": "Discrete Manufacturing & Polymer Extrusion",
+    "manufacturing_sector": "Polymer Extrusion",
+    "manufacturing_category": "Rigid Polymer Pipes",
+    "manufacturing_subtype": "High-Density Polyethylene",
+    "company_size": "Medium",
+    "business_location": "Test Industrial Estate, Test City",
+    "website": "https://example.test",
+    "products_manufactured": "Test conduit",
+    "manufacturing_facilities": 2,
+    "production_lines": 3,
+    "number_of_suppliers": 6,
+    "major_raw_materials": "HDPE resin",
+    "manufacturing_process": "Twin-screw extrusion"
+  }
+}
+```
+
+Field mapping from the wizard state:
+
+| Wizard state | API field |
+| --- | --- |
+| `businessName` | `workspace.name` + `business_profile.business_name` |
+| `manufacturingCategory` | `workspace.industry` + `business_profile.manufacturing_sector` / `manufacturing_category` |
+| `businessType` | `business_profile.business_type` |
+| `manufacturingSubtype` | `business_profile.manufacturing_subtype` |
+| `businessSize` | `business_profile.company_size` |
+| `businessLocation` | `business_profile.business_location` |
+| `website` | `business_profile.website` (must be `http(s)://`) |
+| `productsManufactured` | `business_profile.products_manufactured` |
+| `numFacilities` | `business_profile.manufacturing_facilities` |
+| `numProductionLines` | `business_profile.production_lines` |
+| `numSuppliers` | `business_profile.number_of_suppliers` |
+| `majorRawMaterials` | `business_profile.major_raw_materials` |
+| `manufacturingProcess` | `business_profile.manufacturing_process` |
+
+## Dataset upload boundary (Step 4)
+
+The upload UI is preserved but ingestion is **not implemented** in Phase 2:
+
+- Accepted files continue to be parsed in the browser for preview and column
+  mapping only.
+- Staged datasets are labelled **Pending Ingestion**; the UI states that nothing
+  is written to PostgreSQL.
+- No `"Imported & Stored"` status is produced, and staged files are not pushed
+  into the dashboard's stored supplier/material/warehouse records.
+- Member 5's future ingestion API should take a multipart file plus
+  `workspace_id`, return a job/row mapping, and only then may the UI show
+  `Imported & Stored`.
+
+## Workspace id handling
+
+- `workspace_id` is the only value kept in the browser
+  (`clearview_workspace_id`); it is an identifier, not a cache of the data.
+- PostgreSQL is the source of truth. Never treat `localStorage` as the database.
+- When adding supplier/material screens, read the id with
+  `getActiveWorkspaceId()` and refuse to call the API when it is missing.
+
+## Supplier / material calls
+
+```ts
+import { supplierApi } from './services/supplierApi';
+import { materialApi, supplierMaterialApi } from './services/materialApi';
+
+const workspaceId = getActiveWorkspaceId();
+if (!workspaceId) throw new Error('No active workspace');
+
+await supplierApi.create(workspaceId, {
+  supplier_code: 'SUP-TEST-01',
+  supplier_name: 'Test Supplier One',
+  status: 'active',
+});
+
+const page = await supplierApi.list(workspaceId, { status: 'active', page: 1, page_size: 20 });
+// page.data -> SupplierDto[], page.meta -> { total, page, page_size, pages }
+
+const materials = await materialApi.list(workspaceId, { search: 'resin' });
+
+await supplierMaterialApi.create(workspaceId, {
+  supplier_id: supplier.id,
+  material_id: material.id,
+  purchase_price: 12.5,
+  minimum_order_quantity: 100,
+  lead_time_days: 5,
+});
+```
+
+## Error and loading states
+
+- Show a disabled button + spinner while a mutation is in flight
+  (`isSubmitting` in the wizard).
+- Never navigate to the dashboard before the API confirms persistence.
+- `ApiError.status`: `404` “not found in this workspace”, `409` duplicate code,
+  `422` show field messages from `details.errors`, `503` “service temporarily
+  unavailable, retry”.
+- Treat `GET …/onboarding` `404` as “no saved profile yet”, not a crash.
+
+## Still not available
+
+- Authentication, multi-tenancy and per-user isolation.
+- Excel/CSV ingestion, inventory, BOM, production and analytics APIs.
