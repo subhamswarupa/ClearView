@@ -271,27 +271,44 @@ def get_impact(impact_id: int, admin=Depends(auth.require_admin), db: Session = 
             "decisions": [_decision_out(d) for d in decisions]}
 
 
-def _explain_facts(i: m.Impact) -> tuple[str, str, str]:
+def _explain_facts(i: m.Impact, f: dict) -> tuple[str, str, str]:
+    """Facts for the explanation, written so cause and effect cannot be mixed up."""
     d = i.data
     a = d["analysis"]
     u = a["unit"]
-    ev = "; ".join(f"{e['title']} ({e['verification_status']})" for e in d.get("events", []))
-    lines = [
-        f"What is happening: {ev or d.get('observation', {}).get('text', '')}",
-        f"Material: {a['material_name']}",
-        f"Stock: {qty(a['on_hand'], u)}; daily use {qty(a['avg_daily_use'], u)}",
-        f"Stock lasts {a['stock_cover_days']:g} days until {day(a['stockout_date'])} (forecast); "
-        f"without this event it would last {d['baseline']['stock_cover_days']:g} days" if a["stock_cover_days"] is not None and d["baseline"]["stock_cover_days"] is not None else "",
-        f"Production could stop about {a['shortfall_days']:g} days; orders at risk {inr(a['order_value_exposed'])}" if a["shortfall_days"] else "",
-    ]
+    loc = f.get("location") or {}
+    lines = []
+    if loc.get("city"):
+        lines.append(f"The owner's factory is in {loc.get('city')}, {loc.get('state')}.")
+    for e in d.get("events", []):
+        eff = e.get("expected_effect") or {}
+        lines.append(f"News item ({e['verification_status']}): {e['title']}.")
+        if eff.get("kind") == "logistics_delay":
+            for x in a["deliveries_not_counted"]:
+                if x.get("delay_event_id") == e["event_id"]:
+                    lines.append(f"Effect of this news: supplier {x['supplier_name']} is in that area. Its delivery of "
+                                 f"{qty(x['quantity'], u)} due {day(x['expected_date'])} may be up to {x['delay_days']:g} days late, "
+                                 f"so it is not counted. The owner's own factory is not in that area.")
+        if eff.get("kind") == "price_change":
+            lines.append(f"Effect of this news: {a['material_name']} may cost Rs {eff.get('per_unit'):g} more per {eff.get('unit', u)} "
+                         f"from {day(eff.get('effective_date'))}. This is a separate news item.")
+    if d.get("observation"):
+        lines.append(f"Owner statement (unverified): {d['observation']['text']}")
+    lines.append(f"Stock of {a['material_name']}: {qty(a['on_hand'], u)}; daily use {qty(a['avg_daily_use'], u)}.")
+    if a["stock_cover_days"] is not None:
+        base = d.get("baseline", {}).get("stock_cover_days")
+        lines.append(f"Forecast: stock lasts {a['stock_cover_days']:g} days, until {day(a['stockout_date'])}"
+                     + (f" (it would last {base:g} days without the news)." if base is not None and base != a["stock_cover_days"] else "."))
+    if a["shortfall_days"]:
+        lines.append(f"Forecast: production could stop for about {a['shortfall_days']:g} days; "
+                     f"{inr(a['order_value_exposed'])} of orders are at risk.")
     rec = next((o for o in d["options"] if o["key"] == d.get("recommended")), None)
-    if rec:
-        lines.append(f"Top option: {rec['type']} with {', '.join(s['name'] for s in rec['suppliers'])}, "
-                     f"total {inr(rec['total_cost'])}, extra {inr(rec['extra_cost_vs_usual'])}, arrives {day(rec['arrival_date'])}")
-    facts = "\n".join(f"- {x}" for x in lines if x)
+    facts = "\n".join(f"- {x}" for x in lines)
+    ev = "; ".join(e["title"] for e in d.get("events", []))
+    ev_hi = "; ".join(e.get("title_hi") or e["title"] for e in d.get("events", []))
     tmpl_en = (f"{ev}. Because of this, your {a['material_name']} may last only about {a['stock_cover_days']:g} days "
                f"(until {day(a['stockout_date'])}). ")
-    tmpl_hi = (f"इस वजह से आपका {a['material_name']} सिर्फ़ लगभग {a['stock_cover_days']:g} दिन "
+    tmpl_hi = (f"{ev_hi}। इस वजह से आपका {a['material_name']} सिर्फ़ लगभग {a['stock_cover_days']:g} दिन "
                f"({day(a['stockout_date'], 'hi')} तक) चल सकता है। ")
     if a["shortfall_days"]:
         tmpl_en += f"Production could stop for about {a['shortfall_days']:g} days, putting {inr(a['order_value_exposed'])} of orders at risk. "
@@ -312,20 +329,22 @@ def explain(impact_id: int, admin=Depends(auth.require_admin), db: Session = Dep
     cache_key = f"explain_{lang}_{i.updated_at.isoformat() if i.updated_at else ''}"
     if i.data.get(cache_key):
         return i.data[cache_key]
-    facts, en, hi = _explain_facts(i)
+    facts, en, hi = _explain_facts(i, engine.facts(db))
     tmpl = hi if lang == "hi" else en
     out = {"text": tmpl, "source": "template"}
-    if llm.status()["state"] == "ready":
+    if llm.usable_for(lang):
         language = "Hindi (Devanagari)" if lang == "hi" else "simple English"
         try:
             reply = llm.chat([
-                {"role": "system", "content": f"Explain this business alert to a small factory owner in {language}, in 3 short sentences. "
-                                              "Use only these facts and numbers; do not add any number. Say it is a forecast. "
-                                              "Do not tell them what to decide.\nFACTS:\n" + facts},
-                {"role": "user", "content": "Explain what is happening and what it means for my business."},
-            ]).strip()
+                {"role": "system", "content": f"You explain a business alert to a small factory owner in {language}. "
+                                              "Write exactly 3 short sentences: what is happening, what it means for their stock and orders, "
+                                              "and that these are forecasts. Use only the facts below. Do not add numbers, causes or links "
+                                              "between news items that the facts do not state. Do not recommend or decide anything.\nFACTS:\n" + facts},
+                {"role": "user", "content": "Explain this alert."},
+            ], max_tokens=200).strip()
             ok, _ = llm.numbers_ok(reply, facts + "\n" + tmpl)
-            if ok and reply:
+            # Long or rambling replies fall back to the fixed wording.
+            if ok and reply and len(reply) <= 700:
                 out = {"text": reply, "source": "llm"}
         except llm.LLMUnavailable:
             pass

@@ -41,9 +41,9 @@ def status(force: bool = False) -> dict:
     return value
 
 
-def stream_chat(messages: list[dict], temperature: float = 0.2) -> Iterator[str]:
+def stream_chat(messages: list[dict], temperature: float = 0.1, max_tokens: int = 260) -> Iterator[str]:
     payload = {"model": settings.ollama_model, "messages": messages, "stream": True,
-               "options": {"temperature": temperature, "num_ctx": 4096}}
+               "options": {"temperature": temperature, "num_ctx": 4096, "num_predict": max_tokens}}
     try:
         with httpx.Client(timeout=httpx.Timeout(settings.llm_timeout, connect=3.0)) as c:
             with c.stream("POST", f"{settings.ollama_url}/api/chat", json=payload) as r:
@@ -59,13 +59,20 @@ def stream_chat(messages: list[dict], temperature: float = 0.2) -> Iterator[str]
                     if chunk:
                         yield chunk
                     if data.get("done"):
+                        if data.get("done_reason") == "length":
+                            raise LLMUnavailable("reply cut off at the length limit")
                         break
     except (httpx.HTTPError, json.JSONDecodeError) as exc:
         raise LLMUnavailable(str(exc)) from exc
 
 
-def chat(messages: list[dict], temperature: float = 0.2) -> str:
-    return "".join(stream_chat(messages, temperature))
+def usable_for(lang: str) -> bool:
+    """Whether to let the local model write text in this language."""
+    return status()["state"] == "ready" and (lang != "hi" or settings.llm_hindi)
+
+
+def chat(messages: list[dict], temperature: float = 0.1, max_tokens: int = 220) -> str:
+    return "".join(stream_chat(messages, temperature, max_tokens))
 
 
 def extract_json(instruction: str, text: str, schema: dict, timeout: float = 20.0) -> dict | None:

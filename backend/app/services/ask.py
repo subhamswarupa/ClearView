@@ -7,6 +7,7 @@ those facts only -> check the numbers -> fall back to a fixed template.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterator
 from datetime import date, timedelta
 
@@ -26,8 +27,8 @@ INTENT_PATTERNS = [
     ("targeted_search", r"search (online|the internet|the web)|on the internet|online|google|internet|ऑनलाइन|इंटरनेट"),
     ("report_event", r"shut|closing|closed|band ho|बंद|strike|हड़ताल|fire\b|आग|told me|i heard|suna|सुना|"
                      r"will stop|stopping|bankrupt|दिवालिया|not supply|supply nahi"),
-    ("do_nothing", r"do nothing|nothing happens|if i wait|ignore|कुछ न करूँ|कुछ नहीं करूँ|कुछ न करें|इंतज़ार करूँ"),
-    ("options", r"what should i do|options|recommend|suggest|kya karu|क्या करूँ|क्या करें|सुझाव|विकल्प"),
+    ("do_nothing", r"do nothing|nothing happens|if i wait|ignore|कुछ (भी )?न(हीं)? कर|इंतज़ार कर|इंतजार कर"),
+    ("options", r"what should i do|options|recommend|suggest|kya karu|क्या कर|सुझाव|विकल्प"),
     ("stock", r"stock|how long|last|run out|kitne din|कितने दिन|स्टॉक|माल|खत्म|चलेगा"),
     ("orders", r"order|deliver|due|customer|ऑर्डर|डिलीवरी|ग्राहक"),
     ("supplier", r"supplier|vendor|सप्लायर|विक्रेता|depend|reliance|निर्भर"),
@@ -54,7 +55,7 @@ T = {
 # --- Entity and intent detection ---------------------------------------------------------
 
 def detect(text: str, t: tw.Twin) -> tuple[str, dict]:
-    low = text.lower()
+    low = unicodedata.normalize("NFC", text).lower()
     intent = "general"
     for name, pat in INTENT_PATTERNS:
         if re.search(pat, low):
@@ -370,7 +371,7 @@ def respond(db: Session, text: str, lang: str) -> Iterator[dict]:
     yield {"type": "meta", "intent": intent, "card": card, "facts": lines, "proposal": proposal}
 
     final, source = tmpl, "template"
-    use_llm = intent not in ("general", "targeted_search") and not t.empty and llm.status()["state"] == "ready"
+    use_llm = intent not in ("general", "targeted_search") and not t.empty and llm.usable_for(lang)
     if use_llm:
         history = list(db.scalars(select(m.ChatMessage).where(m.ChatMessage.channel == "ask")
                                   .order_by(m.ChatMessage.id.desc()).limit(5)))[1:][::-1]

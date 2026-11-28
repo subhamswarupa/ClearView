@@ -13,7 +13,9 @@ class Settings:
     database_url: str = _env("DATABASE_URL", "sqlite:///./clearview_dev.db")
     orchestrator_url: str = _env("ORCHESTRATOR_URL", "http://localhost:8100")
     ollama_url: str = _env("OLLAMA_URL", "http://localhost:11434")
-    ollama_model: str = _env("OLLAMA_MODEL", "qwen2.5:3b")
+    ollama_model: str = _env("OLLAMA_MODEL", "llama3.2:3b")
+    # Small local models write weak Hindi; Hindi uses fixed wording unless this is turned on.
+    llm_hindi: bool = (_env("LLM_HINDI", "false") or "").lower() in ("1", "true", "yes")
     llm_timeout: float = float(_env("LLM_TIMEOUT_SECONDS", "90"))
     session_minutes: int = int(_env("SESSION_TIMEOUT_MINUTES", "30"))
     demo_today: str | None = _env("DEMO_TODAY")  # YYYY-MM-DD, optional

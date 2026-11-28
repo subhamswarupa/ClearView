@@ -24,7 +24,16 @@ class AskIn(BaseModel):
 @router.get("/ask/history")
 def history(admin=Depends(auth.require_admin), db: Session = Depends(get_db)):
     rows = db.scalars(select(m.ChatMessage).where(m.ChatMessage.channel == "ask").order_by(m.ChatMessage.id))
-    return [{"id": r.id, "role": r.role, "content": r.content, "meta": r.meta, "at": r.created_at.isoformat()} for r in rows]
+    out = []
+    for r in rows:
+        meta = dict(r.meta or {})
+        prop = meta.get("proposal")
+        if prop:
+            log = db.get(m.OutboundLog, prop["id"])
+            if log and log.status != "proposed":
+                meta["proposalDone"] = log.status
+        out.append({"id": r.id, "role": r.role, "content": r.content, "meta": meta, "at": r.created_at.isoformat()})
+    return out
 
 
 @router.post("/ask")
