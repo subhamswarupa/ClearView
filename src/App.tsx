@@ -74,10 +74,14 @@ export const AppContent: React.FC = () => {
   const handleCompleteOnboarding = (profile: BusinessProfileData) => {
     setBusinessProfile(profile);
 
+    const orgDomain = profile.website 
+      ? profile.website.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0]
+      : `${profile.businessName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'company'}.com`;
+
     const activeUser: LoggedInUser = {
-      name: profile.businessName,
-      email: 'operations@kalingapolymers.in',
-      organization: profile.businessName,
+      name: profile.businessName || 'Operations Manager',
+      email: `operations@${orgDomain}`,
+      organization: profile.businessName || 'Manufacturing Enterprise',
       loggedInAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
     setUser(activeUser);
@@ -128,7 +132,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Supplier datasets
-        const suppDatasets = ingestedDatasets.filter(d => d.datasetType === 'Supplier Information');
+        const suppDatasets = ingestedDatasets.filter(d => d.datasetType === 'Supplier Information' || (d.datasetType as string) === 'Supplier Data');
         if (suppDatasets.length > 0) {
           const currentSuppliers = JSON.parse(localStorage.getItem('clearview_suppliers') || '[]');
           suppDatasets.forEach(ds => {
@@ -158,7 +162,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Inventory datasets
-        const matDatasets = ingestedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory');
+        const matDatasets = ingestedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory' || (d.datasetType as string) === 'Raw Materials and Inventory');
         if (matDatasets.length > 0) {
           const currentMaterials = JSON.parse(localStorage.getItem('clearview_materials') || '[]');
           matDatasets.forEach(ds => {

@@ -1,0 +1,651 @@
+{
+  "andhra-pradesh:prakasam": {
+    "lat": 15.5057,
+    "lon": 80.0499,
+    "hq": "Ongole"
+  },
+  "andhra-pradesh:y-s-r-kadapa": {
+    "lat": 14.4673,
+    "lon": 78.8242,
+    "hq": "Kadapa"
+  },
+  "goa:north-goa": {
+    "lat": 15.4989,
+    "lon": 73.8278,
+    "hq": "Panaji"
+  },
+  "goa:south-goa": {
+    "lat": 15.2832,
+    "lon": 73.9862,
+    "hq": "Margao"
+  },
+  "goa:kushavati": {
+    "lat": 15.2167,
+    "lon": 74.0667,
+    "hq": "Quepem"
+  },
+  "bihar:lakhisarai": {
+    "lat": 25.1833,
+    "lon": 86.0917,
+    "hq": "Lakhisarai"
+  },
+  "bihar:nalanda": {
+    "lat": 25.1982,
+    "lon": 85.5149,
+    "hq": "Bihar Sharif"
+  },
+  "bihar:pashchim-champaran": {
+    "lat": 26.8016,
+    "lon": 84.5029,
+    "hq": "Bettiah"
+  },
+  "bihar:purbi-champaran": {
+    "lat": 26.647,
+    "lon": 84.9089,
+    "hq": "Motihari"
+  },
+  "chhattisgarh:balodabazar-bhatapara": {
+    "lat": 21.6583,
+    "lon": 82.1583,
+    "hq": "Baloda Bazar"
+  },
+  "chhattisgarh:balrampur-ramanujganj": {
+    "lat": 23.6167,
+    "lon": 83.6167,
+    "hq": "Balrampur"
+  },
+  "chhattisgarh:dakshin-bastar-dantewada": {
+    "lat": 18.9,
+    "lon": 81.35,
+    "hq": "Dantewada"
+  },
+  "chhattisgarh:gariyaband": {
+    "lat": 20.9667,
+    "lon": 82.0833,
+    "hq": "Gariaband"
+  },
+  "chhattisgarh:janjgir-champa": {
+    "lat": 22.0167,
+    "lon": 82.5667,
+    "hq": "Janjgir"
+  },
+  "chhattisgarh:kabeerdham": {
+    "lat": 22.0167,
+    "lon": 81.25,
+    "hq": "Kawardha"
+  },
+  "chhattisgarh:manendragarh-chirmiri-bharatpur-m-c-b": {
+    "lat": 23.2167,
+    "lon": 82.2,
+    "hq": "Manendragarh"
+  },
+  "chhattisgarh:mohla-manpur-ambagarh-chouki": {
+    "lat": 20.6667,
+    "lon": 80.75,
+    "hq": "Mohla"
+  },
+  "chhattisgarh:rajnandgaon": {
+    "lat": 21.1,
+    "lon": 81.0333,
+    "hq": "Rajnandgaon"
+  },
+  "chhattisgarh:uttar-bastar-kanker": {
+    "lat": 20.2719,
+    "lon": 81.4931,
+    "hq": "Kanker"
+  },
+  "gujarat:arvalli": {
+    "lat": 23.5333,
+    "lon": 73.2667,
+    "hq": "Modasa"
+  },
+  "gujarat:dahod": {
+    "lat": 22.8333,
+    "lon": 74.25,
+    "hq": "Dahod"
+  },
+  "gujarat:kachchh": {
+    "lat": 23.25,
+    "lon": 69.6667,
+    "hq": "Bhuj"
+  },
+  "gujarat:mahisagar": {
+    "lat": 23.1333,
+    "lon": 73.6167,
+    "hq": "Lunawada"
+  },
+  "gujarat:morbi": {
+    "lat": 22.8167,
+    "lon": 70.8333,
+    "hq": "Morbi"
+  },
+  "gujarat:narmada": {
+    "lat": 21.8667,
+    "lon": 73.5,
+    "hq": "Rajpipla"
+  },
+  "gujarat:tapi": {
+    "lat": 21.3167,
+    "lon": 73.4333,
+    "hq": "Vyara"
+  },
+  "gujarat:vav-tharad": {
+    "lat": 24.39,
+    "lon": 71.63,
+    "hq": "Tharad"
+  },
+  "jharkhand:east-singhbum": {
+    "lat": 22.8,
+    "lon": 86.2,
+    "hq": "Jamshedpur"
+  },
+  "jharkhand:koderma": {
+    "lat": 24.4667,
+    "lon": 85.6,
+    "hq": "Koderma"
+  },
+  "jharkhand:sahebganj": {
+    "lat": 25.25,
+    "lon": 87.65,
+    "hq": "Sahibganj"
+  },
+  "jharkhand:saraikela-kharsawan": {
+    "lat": 22.7,
+    "lon": 85.9333,
+    "hq": "Saraikela"
+  },
+  "kerala:wayanad": {
+    "lat": 11.605,
+    "lon": 76.083,
+    "hq": "Kalpetta"
+  },
+  "ladakh:leh-ladakh": {
+    "lat": 34.1526,
+    "lon": 77.5771,
+    "hq": "Leh"
+  },
+  "karnataka:bagalkote": {
+    "lat": 16.1833,
+    "lon": 75.7,
+    "hq": "Bagalkot"
+  },
+  "karnataka:bengaluru-south": {
+    "lat": 12.9167,
+    "lon": 77.5667,
+    "hq": "Bengaluru"
+  },
+  "karnataka:chikkaballapura": {
+    "lat": 13.4333,
+    "lon": 77.7333,
+    "hq": "Chikkaballapur"
+  },
+  "karnataka:davanagere": {
+    "lat": 14.4667,
+    "lon": 75.9167,
+    "hq": "Davangere"
+  },
+  "himachal-pradesh:lahaul-and-spiti": {
+    "lat": 32.57,
+    "lon": 77.03,
+    "hq": "Keylong"
+  },
+  "himachal-pradesh:sirmaur": {
+    "lat": 30.56,
+    "lon": 77.3,
+    "hq": "Nahan"
+  },
+  "delhi:central": {
+    "lat": 28.6444,
+    "lon": 77.2405,
+    "hq": "Daryaganj"
+  },
+  "delhi:outer-north": {
+    "lat": 28.8527,
+    "lon": 77.0931,
+    "hq": "Narela"
+  },
+  "jammu-kashmir:bandipora": {
+    "lat": 34.42,
+    "lon": 74.64,
+    "hq": "Bandipora"
+  },
+  "jammu-kashmir:baramulla": {
+    "lat": 34.2,
+    "lon": 74.35,
+    "hq": "Baramulla"
+  },
+  "jammu-kashmir:budgam": {
+    "lat": 34.02,
+    "lon": 74.72,
+    "hq": "Budgam"
+  },
+  "manipur:imphal-east": {
+    "lat": 24.8167,
+    "lon": 93.95,
+    "hq": "Porompat"
+  },
+  "manipur:imphal-west": {
+    "lat": 24.8,
+    "lon": 93.9333,
+    "hq": "Lamphelpat"
+  },
+  "manipur:noney": {
+    "lat": 24.7833,
+    "lon": 93.5833,
+    "hq": "Longmai"
+  },
+  "manipur:senapati": {
+    "lat": 25.2667,
+    "lon": 94.0167,
+    "hq": "Senapati"
+  },
+  "meghalaya:south-garo-hills": {
+    "lat": 25.2,
+    "lon": 90.6333,
+    "hq": "Baghmara"
+  },
+  "mizoram:champhai": {
+    "lat": 23.4756,
+    "lon": 93.3282,
+    "hq": "Champhai"
+  },
+  "mizoram:siaha": {
+    "lat": 22.4833,
+    "lon": 92.9667,
+    "hq": "Siaha"
+  },
+  "maharashtra:buldhana": {
+    "lat": 20.5333,
+    "lon": 76.1833,
+    "hq": "Buldhana"
+  },
+  "maharashtra:raigad": {
+    "lat": 18.5167,
+    "lon": 73.1833,
+    "hq": "Alibag"
+  },
+  "nagaland:chumoukedima": {
+    "lat": 25.79,
+    "lon": 93.77,
+    "hq": "Chumoukedima"
+  },
+  "nagaland:phek": {
+    "lat": 25.67,
+    "lon": 94.48,
+    "hq": "Phek"
+  },
+  "nagaland:shamator": {
+    "lat": 25.98,
+    "lon": 94.88,
+    "hq": "Shamator"
+  },
+  "punjab:fatehgarh-sahib": {
+    "lat": 30.65,
+    "lon": 76.4,
+    "hq": "Fatehgarh Sahib"
+  },
+  "punjab:malerkotla": {
+    "lat": 30.52,
+    "lon": 75.88,
+    "hq": "Malerkotla"
+  },
+  "punjab:shahid-bhagat-singh-nagar": {
+    "lat": 31.13,
+    "lon": 76.12,
+    "hq": "Nawanshahr"
+  },
+  "punjab:sri-muktsar-sahib": {
+    "lat": 30.48,
+    "lon": 74.52,
+    "hq": "Muktsar"
+  },
+  "madhya-pradesh:khandwa-east-nimar": {
+    "lat": 21.83,
+    "lon": 76.35,
+    "hq": "Khandwa"
+  },
+  "madhya-pradesh:khargone-west-nimar": {
+    "lat": 21.82,
+    "lon": 75.6,
+    "hq": "Khargone"
+  },
+  "madhya-pradesh:narsinghpur": {
+    "lat": 22.95,
+    "lon": 79.2,
+    "hq": "Narsinghpur"
+  },
+  "odisha:debagada": {
+    "lat": 21.5383,
+    "lon": 84.7334,
+    "hq": "Deogarh"
+  },
+  "odisha:kandhamala": {
+    "lat": 20.481,
+    "lon": 84.2306,
+    "hq": "Phulbani"
+  },
+  "odisha:kendrapada": {
+    "lat": 20.5017,
+    "lon": 86.4223,
+    "hq": "Kendrapara"
+  },
+  "odisha:nayagada": {
+    "lat": 20.1288,
+    "lon": 85.0963,
+    "hq": "Nayagarh"
+  },
+  "odisha:sundaragada": {
+    "lat": 22.1167,
+    "lon": 84.0333,
+    "hq": "Sundargarh"
+  },
+  "odisha:boudh": {
+    "lat": 20.8385,
+    "lon": 84.3242,
+    "hq": "Boudh"
+  },
+  "odisha:gajapati": {
+    "lat": 18.7762,
+    "lon": 84.095,
+    "hq": "Paralakhemundi"
+  },
+  "telangana:jangoan": {
+    "lat": 17.72,
+    "lon": 79.18,
+    "hq": "Jangaon"
+  },
+  "telangana:jayashankar-bhupalapally": {
+    "lat": 18.43,
+    "lon": 79.86,
+    "hq": "Bhupalpally"
+  },
+  "telangana:kamareddy": {
+    "lat": 18.32,
+    "lon": 78.34,
+    "hq": "Kamareddy"
+  },
+  "telangana:kumuram-bheem-asifabad": {
+    "lat": 19.36,
+    "lon": 79.29,
+    "hq": "Asifabad"
+  },
+  "telangana:mahabubabad": {
+    "lat": 17.6,
+    "lon": 80,
+    "hq": "Mahabubabad"
+  },
+  "telangana:mahabubnagar": {
+    "lat": 16.74,
+    "lon": 77.98,
+    "hq": "Mahbubnagar"
+  },
+  "telangana:nagarkurnool": {
+    "lat": 16.48,
+    "lon": 78.33,
+    "hq": "Nagarkurnool"
+  },
+  "telangana:rajanna-sircilla": {
+    "lat": 18.38,
+    "lon": 78.83,
+    "hq": "Sircilla"
+  },
+  "telangana:ranga-reddy": {
+    "lat": 17.32,
+    "lon": 78.43,
+    "hq": "Shamshabad"
+  },
+  "telangana:sangareddy": {
+    "lat": 17.62,
+    "lon": 78.08,
+    "hq": "Sangareddy"
+  },
+  "tripura:north-tripura": {
+    "lat": 24.28,
+    "lon": 92.16,
+    "hq": "Dharmanagar"
+  },
+  "tripura:south-tripura": {
+    "lat": 23.16,
+    "lon": 91.46,
+    "hq": "Belonia"
+  },
+  "tripura:west-tripura": {
+    "lat": 23.83,
+    "lon": 91.28,
+    "hq": "Agartala"
+  },
+  "rajasthan:ganganagar": {
+    "lat": 29.91,
+    "lon": 73.88,
+    "hq": "Sri Ganganagar"
+  },
+  "uttarakhand:pauri-garhwal": {
+    "lat": 30.15,
+    "lon": 78.78,
+    "hq": "Pauri"
+  },
+  "tamil-nadu:chengalpattu": {
+    "lat": 12.69,
+    "lon": 79.98,
+    "hq": "Chengalpattu"
+  },
+  "tamil-nadu:kallakurichi": {
+    "lat": 11.73,
+    "lon": 78.96,
+    "hq": "Kallakkurichi"
+  },
+  "tamil-nadu:ranipet": {
+    "lat": 12.92,
+    "lon": 79.33,
+    "hq": "Ranipettai"
+  },
+  "tamil-nadu:tenkasi": {
+    "lat": 8.95,
+    "lon": 77.31,
+    "hq": "Tenkasi"
+  },
+  "tamil-nadu:tirupathur": {
+    "lat": 12.49,
+    "lon": 78.57,
+    "hq": "Tirupattur"
+  },
+  "tamil-nadu:mayiladuthurai": {
+    "lat": 11.1,
+    "lon": 79.65,
+    "hq": "Mayiladuthurai"
+  },
+  "west-bengal:alipurduar": {
+    "lat": 26.48,
+    "lon": 89.52,
+    "hq": "Alipurduar"
+  },
+  "west-bengal:birbhum": {
+    "lat": 23.9,
+    "lon": 87.53,
+    "hq": "Suri"
+  },
+  "west-bengal:dakshin-dinajpur": {
+    "lat": 25.22,
+    "lon": 88.76,
+    "hq": "Balurghat"
+  },
+  "west-bengal:nadia": {
+    "lat": 23.4,
+    "lon": 88.5,
+    "hq": "Krishnanagar"
+  },
+  "west-bengal:uttar-dinajpur": {
+    "lat": 25.62,
+    "lon": 88.12,
+    "hq": "Raiganj"
+  },
+  "uttar-pradesh:ambedkar-nagar": {
+    "lat": 26.45,
+    "lon": 82.68,
+    "hq": "Akbarpur"
+  },
+  "uttar-pradesh:gautam-buddha-nagar": {
+    "lat": 28.53,
+    "lon": 77.39,
+    "hq": "Noida"
+  },
+  "uttar-pradesh:hamirpur": {
+    "lat": 25.9553,
+    "lon": 80.1484,
+    "hq": "Hamirpur"
+  },
+  "uttar-pradesh:kanpur-nagar": {
+    "lat": 26.45,
+    "lon": 80.33,
+    "hq": "Kanpur"
+  },
+  "uttar-pradesh:kaushambi": {
+    "lat": 25.53,
+    "lon": 81.38,
+    "hq": "Manjhanpur"
+  },
+  "uttar-pradesh:mahrajganj": {
+    "lat": 27.15,
+    "lon": 83.56,
+    "hq": "Maharajganj"
+  },
+  "uttar-pradesh:sonbhadra": {
+    "lat": 24.68,
+    "lon": 83.07,
+    "hq": "Robertsganj"
+  },
+  "assam:chirang": {
+    "lat": 26.55,
+    "lon": 90.5,
+    "hq": "Kajalgaon"
+  },
+  "arunachal-pradesh:anjaw": {
+    "lat": 27.91,
+    "lon": 96.83
+  },
+  "arunachal-pradesh:bichom": {
+    "lat": 27.35,
+    "lon": 92.58
+  },
+  "arunachal-pradesh:dibang-valley": {
+    "lat": 28.6,
+    "lon": 95.84
+  },
+  "arunachal-pradesh:east-kameng": {
+    "lat": 27.3,
+    "lon": 93.03
+  },
+  "arunachal-pradesh:east-siang": {
+    "lat": 28.07,
+    "lon": 95.33
+  },
+  "arunachal-pradesh:kamle": {
+    "lat": 27.75,
+    "lon": 94.02
+  },
+  "arunachal-pradesh:keyi-panyor": {
+    "lat": 27.5,
+    "lon": 93.8
+  },
+  "arunachal-pradesh:kra-daadi": {
+    "lat": 27.9,
+    "lon": 93.5
+  },
+  "arunachal-pradesh:kurung-kumey": {
+    "lat": 27.98,
+    "lon": 93.45
+  },
+  "arunachal-pradesh:leparada": {
+    "lat": 27.9,
+    "lon": 94.6
+  },
+  "arunachal-pradesh:lohit": {
+    "lat": 27.8,
+    "lon": 96.17
+  },
+  "arunachal-pradesh:lower-dibang-valley": {
+    "lat": 28.14,
+    "lon": 95.84
+  },
+  "arunachal-pradesh:lower-siang": {
+    "lat": 27.78,
+    "lon": 94.85
+  },
+  "arunachal-pradesh:lower-subansiri": {
+    "lat": 27.55,
+    "lon": 93.83
+  },
+  "arunachal-pradesh:pakke-kessang": {
+    "lat": 27.05,
+    "lon": 93.18
+  },
+  "arunachal-pradesh:papum-pare": {
+    "lat": 27.1,
+    "lon": 93.62
+  },
+  "arunachal-pradesh:siang": {
+    "lat": 28.25,
+    "lon": 94.95
+  },
+  "arunachal-pradesh:upper-siang": {
+    "lat": 28.6,
+    "lon": 95
+  },
+  "arunachal-pradesh:upper-subansiri": {
+    "lat": 28,
+    "lon": 94.13
+  },
+  "arunachal-pradesh:west-kameng": {
+    "lat": 27.35,
+    "lon": 92.42
+  },
+  "arunachal-pradesh:west-siang": {
+    "lat": 28.17,
+    "lon": 94.67
+  },
+  "madhya-pradesh:neemuch": {
+    "lat": 24.47,
+    "lon": 74.87,
+    "hq": "Neemuch"
+  },
+  "odisha:anugola": {
+    "lat": 20.8409,
+    "lon": 85.1019,
+    "hq": "Angul"
+  },
+  "odisha:baragada": {
+    "lat": 21.3335,
+    "lon": 83.6191,
+    "hq": "Bargarh"
+  },
+  "tamil-nadu:kancheepuram": {
+    "lat": 12.83,
+    "lon": 79.7,
+    "hq": "Kanchipuram"
+  },
+  "tamil-nadu:the-nilgiris": {
+    "lat": 11.41,
+    "lon": 76.7,
+    "hq": "Udhagamandalam"
+  },
+  "tamil-nadu:thiruvallur": {
+    "lat": 13.14,
+    "lon": 79.91,
+    "hq": "Tiruvallur"
+  },
+  "tamil-nadu:thoothukkudi": {
+    "lat": 8.81,
+    "lon": 78.14,
+    "hq": "Thoothukudi"
+  },
+  "tamil-nadu:viluppuram": {
+    "lat": 11.94,
+    "lon": 79.49,
+    "hq": "Viluppuram"
+  },
+  "tamil-nadu:virudhunagar": {
+    "lat": 9.58,
+    "lon": 77.96,
+    "hq": "Virudhunagar"
+  }
+}

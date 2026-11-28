@@ -64,47 +64,28 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ onComplete, 
   const [currentStep, setCurrentStep] = useState<number>(1);
 
   // STEP 1 STATE
-  const [businessName, setBusinessName] = useState('Kalinga Polymers & Conduit Corp');
-  const [businessType, setBusinessType] = useState('Discrete Manufacturing & Polymer Extrusion');
-  const [manufacturingCategory, setManufacturingCategory] = useState('Rigid Polymer Pipes & Industrial Conduit');
-  const [location, setLocation] = useState('Cuttack Industrial Estate, Odisha, India');
+  const [businessName, setBusinessName] = useState('');
+  const [businessType, setBusinessType] = useState('');
+  const [manufacturingCategory, setManufacturingCategory] = useState('');
+  const [location, setLocation] = useState('');
   const [step1Error, setStep1Error] = useState<string | null>(null);
 
   // STEP 2 STATE (DATA CONNECT)
-  const [uploadedFiles, setUploadedFiles] = useState<{ filename: string; rowCount: number; category: string }[]>([
-    { filename: 'kalinga_polymer_master_bom.xlsx', rowCount: 42, category: 'Materials & BOM' },
-    { filename: 'odisha_regional_suppliers.csv', rowCount: 16, category: 'Suppliers' }
-  ]);
+  const [uploadedFiles, setUploadedFiles] = useState<{ filename: string; rowCount: number; category: string }[]>([]);
   const [isDragOver, setIsDragOver] = useState(false);
   const [uploadNotice, setUploadNotice] = useState<string | null>(null);
 
   // STEP 3 STATE (DIGITAL TWIN)
-  const [facilities, setFacilities] = useState<string[]>([
-    'Plant 1 — Main Polymer Extrusion Facility (Cuttack)',
-    'Facility 2 — Central Raw Resins Holding Yard (Choudwar)'
-  ]);
+  const [facilities, setFacilities] = useState<string[]>([]);
   const [newFacility, setNewFacility] = useState('');
 
-  const [productionLines, setProductionLines] = useState<string[]>([
-    'Extrusion Line 1 (Single-Wall Conduit)',
-    'Extrusion Line 2 (Heavy-Duty Double-Wall Corrugated)',
-    'Injection Moulding Line 3 (Fittings & Bins)'
-  ]);
+  const [productionLines, setProductionLines] = useState<string[]>([]);
   const [newLine, setNewLine] = useState('');
 
-  const [rawMaterials, setRawMaterials] = useState<string[]>([
-    'HDPE 500 Virgin Polymer Resins',
-    'PP Copolymer High Flow',
-    'LDPE Extrusion Granules',
-    'Black Carbon Masterbatch #B01'
-  ]);
+  const [rawMaterials, setRawMaterials] = useState<string[]>([]);
   const [newMaterial, setNewMaterial] = useState('');
 
-  const [suppliers, setSuppliers] = useState<string[]>([
-    'Supplier Y (Paradip Polymers)',
-    'Supplier Z (Apex Polymers)',
-    'Kalinga Resins & Additives'
-  ]);
+  const [suppliers, setSuppliers] = useState<string[]>([]);
   const [newSupplier, setNewSupplier] = useState('');
 
   // STEP 4 STATE (INTELLIGENCE MONITORING)

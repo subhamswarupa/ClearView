@@ -17,32 +17,25 @@ import {
   AlertCircle,
   HelpCircle,
   Database,
-  Plus
+  Plus,
+  Truck,
+  Boxes,
+  Factory,
+  Package,
+  ShoppingBag
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { 
   parseExcelWorkbook, 
   extractSheetData, 
-  CATEGORY_FIELD_DEFINITIONS,
-  detectCategoryFromHeaders,
-  getSuggestedColumnMappings,
-  validateRows,
-  transformRowsToEntities
+  CATEGORY_FIELD_DEFINITIONS
 } from '../../utils/excelParser';
-import { 
-  BusinessDataCategory, 
-  UploadedDataFile,
-  Supplier,
-  MaterialInventoryItem,
-  WarehouseLocationItem,
-  ProductionLineItem,
-  CustomerOrderItem,
-  PurchaseOrderItem
-} from '../../types';
+import { BusinessDataCategory } from '../../types';
 import { BusinessDigitalTwinGraph } from './BusinessDigitalTwinGraph';
 import { onboardingApi } from '../../services/onboardingApi';
 import { ApiError } from '../../services/apiClient';
 import { setActiveWorkspaceId } from '../../services/workspaceApi';
+import { UnifiedLandingPage } from '../Landing/UnifiedLandingPage';
 
 export interface BusinessProfileData {
   // Page 2
@@ -55,7 +48,7 @@ export interface BusinessProfileData {
   // Page 3
   productsManufactured: string;
   numFacilities: number;
-  businessSize: 'Small' | 'Medium' | 'Large';
+  businessSize: string;
   numProductionLines: number;
   numSuppliers: number;
   majorRawMaterials: string;
@@ -78,128 +71,92 @@ export interface UploadedDatasetItem {
   headers: string[];
 }
 
+export type PrimaryDatasetType =
+  | 'Supplier Data'
+  | 'Raw Materials and Inventory'
+  | 'Product Data'
+  | 'Production Data'
+  | 'Customer Orders';
+
 export type DatasetTypeOption = 
+  | PrimaryDatasetType
   | 'Supplier Information'
   | 'Raw Materials & Inventory'
-  | 'Products Information'
-  | 'Bill of Materials (BOM)'
-  | 'Production Orders'
-  | 'Production Schedule'
   | 'Warehouse & Storage Information'
-  | 'Purchase Orders'
-  | 'Sales & Customer Orders';
+  | 'Products Information'
+  | 'Sales & Customer Orders'
+  | 'Production Schedule';
 
-export const DATASET_REQUIREMENTS: Record<DatasetTypeOption, {
+export const DATASET_REQUIREMENTS: Record<PrimaryDatasetType, {
   label: string;
   category: BusinessDataCategory;
+  icon: React.FC<{ className?: string }>;
   requiredFields: { key: string; label: string; required: boolean; desc: string }[];
   exampleFormat: string;
 }> = {
-  'Supplier Information': {
-    label: 'Supplier Information',
+  'Supplier Data': {
+    label: 'Supplier Data',
     category: 'Suppliers',
+    icon: Truck,
     requiredFields: [
-      { key: 'name', label: 'Supplier Name', required: true, desc: 'Official company or vendor name' },
-      { key: 'id', label: 'Supplier ID', required: true, desc: 'Unique vendor reference code (e.g. SUP-01)' },
-      { key: 'location', label: 'Location / Hub', required: true, desc: 'City, industrial hub or state' },
-      { key: 'contactEmail', label: 'Contact Information', required: false, desc: 'Email or phone for orders' },
-      { key: 'leadTimeDays', label: 'Lead Time (Days)', required: false, desc: 'Typical procurement lead time' }
+      { key: 'name', label: 'Supplier Name', required: true, desc: 'Official vendor name' },
+      { key: 'id', label: 'Supplier ID', required: true, desc: 'Vendor code (e.g. SUP-01)' },
+      { key: 'location', label: 'Location / State', required: false, desc: 'Dispatch city or port hub' },
+      { key: 'leadTimeDays', label: 'Lead Time (Days)', required: false, desc: 'Transit days' },
+      { key: 'reliabilityScore', label: 'Reliability (%)', required: false, desc: 'Historical fulfillment %' }
     ],
-    exampleFormat: 'Supplier ID | Supplier Name | Location | Contact Email | Lead Time Days'
+    exampleFormat: 'Supplier ID | Supplier Name | Location | Lead Time Days | Reliability Score'
   },
-  'Raw Materials & Inventory': {
-    label: 'Raw Materials & Inventory',
+  'Raw Materials and Inventory': {
+    label: 'Raw Materials and Inventory',
     category: 'Materials',
+    icon: Boxes,
     requiredFields: [
-      { key: 'code', label: 'Material ID / SKU', required: true, desc: 'Unique item or SKU identifier' },
-      { key: 'name', label: 'Material Name', required: true, desc: 'Commercial resin or chemical name' },
-      { key: 'usableStock', label: 'Current Stock', required: true, desc: 'Usable stock on hand' },
-      { key: 'safetyStock', label: 'Storage Capacity / Buffer', required: false, desc: 'Safety floor or silo capacity' },
-      { key: 'unit', label: 'Unit', required: true, desc: 'Tonnes, Kilograms, Litres' },
-      { key: 'dailyBurnRate', label: 'Reorder Level / Daily Burn', required: false, desc: 'Trigger threshold for reorder' }
+      { key: 'code', label: 'Material Code', required: true, desc: 'Unique SKU / resin code' },
+      { key: 'name', label: 'Material Name', required: true, desc: 'Polymer or chemical name' },
+      { key: 'usableStock', label: 'Usable Stock (Tonnes)', required: true, desc: 'Physical on-hand volume' },
+      { key: 'safetyStock', label: 'Safety Stock Floor', required: false, desc: 'Mandatory minimum reserve' },
+      { key: 'unit', label: 'Unit', required: false, desc: 'Tonnes, Bags, Drums' }
     ],
-    exampleFormat: 'Material ID | Material Name | Current Stock | Unit | Storage Capacity | Reorder Level'
+    exampleFormat: 'Material Code | Material Name | Usable Stock | Safety Stock | Unit'
   },
-  'Products Information': {
-    label: 'Products Information',
+  'Product Data': {
+    label: 'Product Data',
     category: 'Production',
+    icon: Package,
     requiredFields: [
-      { key: 'product', label: 'Product Name', required: true, desc: 'Commercial finished good description' },
-      { key: 'name', label: 'Product ID / SKU', required: true, desc: 'Unique product code' },
-      { key: 'criticalMaterial', label: 'Product Category', required: false, desc: 'Industrial, Conduit, Consumer' }
+      { key: 'id', label: 'Product ID / SKU', required: true, desc: 'Catalog reference' },
+      { key: 'name', label: 'Product Name', required: true, desc: 'Finished good title' },
+      { key: 'category', label: 'Category', required: false, desc: 'Conduit, Pipe, Container' },
+      { key: 'unitPrice', label: 'Standard Price (₹)', required: false, desc: 'Benchmark unit price' }
     ],
-    exampleFormat: 'Product ID | Product Name | Product Category'
+    exampleFormat: 'Product ID | Product Name | Category | Standard Price'
   },
-  'Bill of Materials (BOM)': {
-    label: 'Bill of Materials (BOM)',
-    category: 'Materials',
-    requiredFields: [
-      { key: 'name', label: 'Product ID', required: true, desc: 'Parent product or assembly ID' },
-      { key: 'code', label: 'Material ID', required: true, desc: 'Constituent component or resin code' },
-      { key: 'usableStock', label: 'Material Quantity Required', required: true, desc: 'Quantity required per batch/unit' }
-    ],
-    exampleFormat: 'Product ID | Material ID | Material Quantity Required'
-  },
-  'Production Orders': {
-    label: 'Production Orders',
-    category: 'Customer Orders',
-    requiredFields: [
-      { key: 'orderId', label: 'Order ID', required: true, desc: 'Internal work order or dispatch reference' },
-      { key: 'product', label: 'Product ID', required: true, desc: 'Product being produced' },
-      { key: 'quantity', label: 'Planned Quantity', required: true, desc: 'Volume committed for run' },
-      { key: 'status', label: 'Production Status', required: false, desc: 'Running, At Risk, Scheduled' },
-      { key: 'dueDate', label: 'Due Date', required: false, desc: 'Target completion date' }
-    ],
-    exampleFormat: 'Order ID | Product ID | Planned Quantity | Production Status | Due Date'
-  },
-  'Production Schedule': {
-    label: 'Production Schedule',
+  'Production Data': {
+    label: 'Production Data',
     category: 'Production',
+    icon: Factory,
     requiredFields: [
-      { key: 'name', label: 'Production Line', required: true, desc: 'Gantry, extruder or cell identifier' },
-      { key: 'product', label: 'Product', required: true, desc: 'Assigned product name' },
-      { key: 'status', label: 'Planned Start Date', required: false, desc: 'Commencement date' },
-      { key: 'plannedOutput', label: 'Planned End Date', required: false, desc: 'Completion date' },
-      { key: 'capacityUtilization', label: 'Planned Quantity', required: false, desc: 'Planned daily rate' }
+      { key: 'name', label: 'Production Line / Machine', required: true, desc: 'Line identifier' },
+      { key: 'product', label: 'Assigned Product', required: true, desc: 'Product manufactured' },
+      { key: 'capacityUtilization', label: 'Rated Capacity', required: false, desc: 'Daily throughput' },
+      { key: 'status', label: 'Line Status', required: false, desc: 'Running, Maintenance' }
     ],
-    exampleFormat: 'Production Line | Product | Planned Start Date | Planned End Date | Planned Quantity'
+    exampleFormat: 'Production Line | Assigned Product | Rated Capacity | Line Status'
   },
-  'Warehouse & Storage Information': {
-    label: 'Warehouse & Storage Information',
-    category: 'Warehouse',
-    requiredFields: [
-      { key: 'name', label: 'Warehouse ID / Name', required: true, desc: 'Silo, Bay, or Depot name' },
-      { key: 'zone', label: 'Storage Location / Zone', required: false, desc: 'Zone A, Bay 1, Yard' },
-      { key: 'code', label: 'Material ID', required: false, desc: 'Resin stored in unit' },
-      { key: 'capacityTonnes', label: 'Storage Capacity (Tonnes)', required: true, desc: 'Maximum bulk volume' },
-      { key: 'utilizedTonnes', label: 'Current Stock (Tonnes)', required: true, desc: 'Current stored physical volume' }
-    ],
-    exampleFormat: 'Warehouse ID | Storage Location | Material ID | Storage Capacity | Current Stock'
-  },
-  'Purchase Orders': {
-    label: 'Purchase Orders',
-    category: 'Purchase Orders',
-    requiredFields: [
-      { key: 'poNumber', label: 'Purchase Order ID', required: true, desc: 'PO identifier' },
-      { key: 'supplierName', label: 'Supplier ID / Name', required: true, desc: 'Vendor fulfilling shipment' },
-      { key: 'materialCode', label: 'Material ID', required: true, desc: 'Resin or additive code' },
-      { key: 'quantity', label: 'Ordered Quantity', required: true, desc: 'Volume ordered' },
-      { key: 'expectedDelivery', label: 'Expected Delivery Date', required: false, desc: 'Delivery ETA' }
-    ],
-    exampleFormat: 'Purchase Order ID | Supplier ID | Material ID | Ordered Quantity | Expected Delivery Date'
-  },
-  'Sales & Customer Orders': {
-    label: 'Sales & Customer Orders',
+  'Customer Orders': {
+    label: 'Customer Orders',
     category: 'Customer Orders',
+    icon: ShoppingBag,
     requiredFields: [
-      { key: 'orderId', label: 'Order ID', required: true, desc: 'Contract reference' },
-      { key: 'customer', label: 'Customer', required: true, desc: 'Client or buyer company' },
-      { key: 'product', label: 'Product ID', required: true, desc: 'Finished good reference' },
-      { key: 'quantity', label: 'Order Quantity', required: true, desc: 'Meters or units' },
-      { key: 'dueDate', label: 'Delivery Date', required: false, desc: 'Contractual commitment date' },
-      { key: 'status', label: 'Order Status', required: false, desc: 'On Schedule, At Risk' }
+      { key: 'orderId', label: 'Order ID', required: true, desc: 'Purchase contract reference' },
+      { key: 'customer', label: 'Customer / Client Name', required: true, desc: 'Buyer company' },
+      { key: 'product', label: 'Product', required: true, desc: 'Ordered SKU' },
+      { key: 'quantity', label: 'Order Quantity', required: true, desc: 'Units or meters' },
+      { key: 'dueDate', label: 'Delivery Due Date', required: false, desc: 'Target completion date' },
+      { key: 'status', label: 'Fulfillment Status', required: false, desc: 'On Schedule, At Risk' }
     ],
-    exampleFormat: 'Order ID | Customer | Product ID | Order Quantity | Delivery Date | Order Status'
+    exampleFormat: 'Order ID | Customer Name | Product | Order Quantity | Delivery Date | Status'
   }
 };
 
@@ -208,71 +165,157 @@ interface OnboardingFlowProps {
   onExitToHome?: () => void;
 }
 
+// Legacy demo strings to automatically purge from localStorage
+const LEGACY_SAMPLE_PATTERNS = [
+  'kalinga',
+  'rigid polymer',
+  'high-density polyethylene & corrugated',
+  'hdpe conduit 90mm',
+  'cuttack industrial estate',
+  'kalingapolymers.in'
+];
+
+function sanitizeInitialString(key: string): string {
+  try {
+    const val = localStorage.getItem(key);
+    if (!val) return '';
+    const lower = val.toLowerCase();
+    for (const pat of LEGACY_SAMPLE_PATTERNS) {
+      if (lower.includes(pat)) {
+        localStorage.removeItem(key);
+        return '';
+      }
+    }
+    return val;
+  } catch {
+    return '';
+  }
+}
+
+function sanitizeInitialNumber(key: string): number | '' {
+  try {
+    const name = localStorage.getItem('clearview_onboarding_name') || '';
+    if (name.toLowerCase().includes('kalinga')) {
+      localStorage.removeItem(key);
+      return '';
+    }
+    const val = localStorage.getItem(key);
+    if (!val) return '';
+    const num = Number(val);
+    return isNaN(num) ? '' : num;
+  } catch {
+    return '';
+  }
+}
+
 export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onExitToHome }) => {
-  // Navigation: Page 1 (Welcome), Page 2 (Business Info), Page 3 (Operations), Page 4 (Unified Upload), Page 5 (Profile Review)
+  // Navigation: 1 (Welcome), 2 (Business), 3 (Operations), 4 (Data), 5 (Review)
   const [currentPage, setCurrentPage] = useState<number>(() => {
     const saved = localStorage.getItem('clearview_onboarding_page');
     return saved ? Math.min(5, Math.max(1, Number(saved))) : 1;
   });
 
-  // PAGE 2 STATE — TELL US ABOUT YOUR BUSINESS
-  const [businessName, setBusinessName] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_name');
-    return saved || 'Kalinga Polymers & Conduit Corp';
-  });
-  const [businessType, setBusinessType] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_type');
-    return saved || 'Discrete Manufacturing & Polymer Extrusion';
-  });
-  const [manufacturingCategory, setManufacturingCategory] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_category');
-    return saved || 'Rigid Polymer Pipes & Industrial Conduit';
-  });
-  const [manufacturingSubtype, setManufacturingSubtype] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_subtype');
-    return saved || 'High-Density Polyethylene & Corrugated Extrusion';
-  });
-  const [businessLocation, setBusinessLocation] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_location');
-    return saved || 'Cuttack Industrial Estate, Odisha, India';
-  });
-  const [website, setWebsite] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_website');
-    return saved || 'https://kalingapolymers.in';
-  });
+  // PAGE 2 STATE — BUSINESS INFORMATION (Always starts completely blank for new users)
+  const [businessName, setBusinessName] = useState(() => sanitizeInitialString('clearview_onboarding_name'));
+  const [businessType, setBusinessType] = useState(() => sanitizeInitialString('clearview_onboarding_type'));
+  const [manufacturingCategory, setManufacturingCategory] = useState(() => sanitizeInitialString('clearview_onboarding_category'));
+  const [manufacturingSubtype, setManufacturingSubtype] = useState(() => sanitizeInitialString('clearview_onboarding_subtype'));
+  const [businessLocation, setBusinessLocation] = useState(() => sanitizeInitialString('clearview_onboarding_location'));
+  const [website, setWebsite] = useState(() => sanitizeInitialString('clearview_onboarding_website'));
   const [page2Error, setPage2Error] = useState<string | null>(null);
 
-  // PAGE 3 STATE — ABOUT YOUR OPERATIONS
-  const [productsManufactured, setProductsManufactured] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_products');
-    return saved || 'HDPE Conduit 90mm, Rigid 50mm Spools, Industrial Heavy Tote Bins';
-  });
-  const [numFacilities, setNumFacilities] = useState<number>(() => {
-    const saved = localStorage.getItem('clearview_onboarding_facilities');
-    return saved ? Number(saved) : 2;
-  });
-  const [businessSize, setBusinessSize] = useState<'Small' | 'Medium' | 'Large'>(() => {
-    const saved = localStorage.getItem('clearview_onboarding_size');
-    return (saved as any) || 'Medium';
-  });
-  const [numProductionLines, setNumProductionLines] = useState<number>(() => {
-    const saved = localStorage.getItem('clearview_onboarding_lines');
-    return saved ? Number(saved) : 3;
-  });
-  const [numSuppliers, setNumSuppliers] = useState<number>(() => {
-    const saved = localStorage.getItem('clearview_onboarding_suppliers');
-    return saved ? Number(saved) : 6;
-  });
-  const [majorRawMaterials, setMajorRawMaterials] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_materials');
-    return saved || 'HDPE 500 Virgin Polymer Resins, PP Copolymer High Flow, LDPE Extrusion Granules, Black Carbon Masterbatch';
-  });
-  const [manufacturingProcess, setManufacturingProcess] = useState(() => {
-    const saved = localStorage.getItem('clearview_onboarding_process');
-    return saved || 'Continuous screw twin-die thermal extrusion followed by vacuum sizing, immersion cooling spray bath and automated rotary coil packaging.';
-  });
+  // PAGE 3 STATE — OPERATIONS (Always starts completely blank for new users)
+  const [productsManufactured, setProductsManufactured] = useState(() => sanitizeInitialString('clearview_onboarding_products'));
+  const [numFacilities, setNumFacilities] = useState<number | ''>(() => sanitizeInitialNumber('clearview_onboarding_facilities'));
+  const [businessSize, setBusinessSize] = useState<string>(() => sanitizeInitialString('clearview_onboarding_size'));
+  const [numProductionLines, setNumProductionLines] = useState<number | ''>(() => sanitizeInitialNumber('clearview_onboarding_lines'));
+  const [numSuppliers, setNumSuppliers] = useState<number | ''>(() => sanitizeInitialNumber('clearview_onboarding_suppliers'));
+  const [majorRawMaterials, setMajorRawMaterials] = useState(() => sanitizeInitialString('clearview_onboarding_materials'));
+  const [manufacturingProcess, setManufacturingProcess] = useState(() => sanitizeInitialString('clearview_onboarding_process'));
+  const [page3Error, setPage3Error] = useState<string | null>(null);
 
-  // PAGE 4 STATE — ONE UNIFIED OPERATIONAL DATA CONTAINER
+  // Auto-clean legacy demo data from localStorage on first mount
+  useEffect(() => {
+    try {
+      const v3Clean = localStorage.getItem('clearview_v3_blank_enforced');
+      if (!v3Clean) {
+        const keys = [
+          'clearview_onboarding_name',
+          'clearview_onboarding_type',
+          'clearview_onboarding_category',
+          'clearview_onboarding_subtype',
+          'clearview_onboarding_location',
+          'clearview_onboarding_website',
+          'clearview_onboarding_products',
+          'clearview_onboarding_facilities',
+          'clearview_onboarding_size',
+          'clearview_onboarding_lines',
+          'clearview_onboarding_suppliers',
+          'clearview_onboarding_materials',
+          'clearview_onboarding_process',
+          'clearview_onboarding_datasets'
+        ];
+        const currentName = localStorage.getItem('clearview_onboarding_name') || '';
+        if (currentName.toLowerCase().includes('kalinga') || !currentName) {
+          keys.forEach(k => localStorage.removeItem(k));
+          setBusinessName('');
+          setBusinessType('');
+          setManufacturingCategory('');
+          setManufacturingSubtype('');
+          setBusinessLocation('');
+          setWebsite('');
+          setProductsManufactured('');
+          setNumFacilities('');
+          setBusinessSize('');
+          setNumProductionLines('');
+          setNumSuppliers('');
+          setMajorRawMaterials('');
+          setManufacturingProcess('');
+          setUploadedDatasets([]);
+        }
+        localStorage.setItem('clearview_v3_blank_enforced', 'true');
+      }
+    } catch { /* ignore */ }
+  }, []);
+
+  // Reset form handler for the user
+  const handleResetForm = () => {
+    const keys = [
+      'clearview_onboarding_name',
+      'clearview_onboarding_type',
+      'clearview_onboarding_category',
+      'clearview_onboarding_subtype',
+      'clearview_onboarding_location',
+      'clearview_onboarding_website',
+      'clearview_onboarding_products',
+      'clearview_onboarding_facilities',
+      'clearview_onboarding_size',
+      'clearview_onboarding_lines',
+      'clearview_onboarding_suppliers',
+      'clearview_onboarding_materials',
+      'clearview_onboarding_process',
+      'clearview_onboarding_datasets',
+      'clearview_onboarding_page'
+    ];
+    keys.forEach(k => localStorage.removeItem(k));
+    setBusinessName('');
+    setBusinessType('');
+    setManufacturingCategory('');
+    setManufacturingSubtype('');
+    setBusinessLocation('');
+    setWebsite('');
+    setProductsManufactured('');
+    setNumFacilities('');
+    setBusinessSize('');
+    setNumProductionLines('');
+    setNumSuppliers('');
+    setMajorRawMaterials('');
+    setManufacturingProcess('');
+    setUploadedDatasets([]);
+    setCurrentPage(2);
+  };
+
+  // PAGE 4 STATE — DATA UPLOAD
   const [uploadedDatasets, setUploadedDatasets] = useState<UploadedDatasetItem[]>(() => {
     const saved = localStorage.getItem('clearview_onboarding_datasets');
     if (saved) {
@@ -297,89 +340,94 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
   const [columnMappings, setColumnMappings] = useState<{ excelColumn: string; mappedField: string }[]>([]);
   const [validationIssues, setValidationIssues] = useState<string[]>([]);
   const [isDragOver, setIsDragOver] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Sync state to localStorage so refresh doesn't lose anything
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Sync state to localStorage
   useEffect(() => {
-    try {
-      localStorage.setItem('clearview_onboarding_page', String(currentPage));
-      localStorage.setItem('clearview_onboarding_name', businessName);
-      localStorage.setItem('clearview_onboarding_type', businessType);
-      localStorage.setItem('clearview_onboarding_category', manufacturingCategory);
-      localStorage.setItem('clearview_onboarding_subtype', manufacturingSubtype);
-      localStorage.setItem('clearview_onboarding_location', businessLocation);
-      localStorage.setItem('clearview_onboarding_website', website);
-      localStorage.setItem('clearview_onboarding_products', productsManufactured);
-      localStorage.setItem('clearview_onboarding_facilities', String(numFacilities));
-      localStorage.setItem('clearview_onboarding_size', businessSize);
-      localStorage.setItem('clearview_onboarding_lines', String(numProductionLines));
-      localStorage.setItem('clearview_onboarding_suppliers', String(numSuppliers));
-      localStorage.setItem('clearview_onboarding_materials', majorRawMaterials);
-      localStorage.setItem('clearview_onboarding_process', manufacturingProcess);
-      localStorage.setItem('clearview_onboarding_datasets', JSON.stringify(uploadedDatasets));
-    } catch { /* ignore */ }
-  }, [
-    currentPage, 
-    businessName, 
-    businessType, 
-    manufacturingCategory, 
-    manufacturingSubtype, 
-    businessLocation, 
-    website, 
-    productsManufactured, 
-    numFacilities, 
-    businessSize, 
-    numProductionLines, 
-    numSuppliers, 
-    majorRawMaterials, 
-    manufacturingProcess, 
-    uploadedDatasets
-  ]);
+    localStorage.setItem('clearview_onboarding_page', String(currentPage));
+  }, [currentPage]);
 
-  // Handle file chosen in Page 4 unified container
+  useEffect(() => {
+    localStorage.setItem('clearview_onboarding_name', businessName);
+    localStorage.setItem('clearview_onboarding_type', businessType);
+    localStorage.setItem('clearview_onboarding_category', manufacturingCategory);
+    localStorage.setItem('clearview_onboarding_subtype', manufacturingSubtype);
+    localStorage.setItem('clearview_onboarding_location', businessLocation);
+    localStorage.setItem('clearview_onboarding_website', website);
+  }, [businessName, businessType, manufacturingCategory, manufacturingSubtype, businessLocation, website]);
+
+  useEffect(() => {
+    localStorage.setItem('clearview_onboarding_products', productsManufactured);
+    localStorage.setItem('clearview_onboarding_facilities', String(numFacilities));
+    localStorage.setItem('clearview_onboarding_size', businessSize);
+    localStorage.setItem('clearview_onboarding_lines', String(numProductionLines));
+    localStorage.setItem('clearview_onboarding_suppliers', String(numSuppliers));
+    localStorage.setItem('clearview_onboarding_materials', majorRawMaterials);
+    localStorage.setItem('clearview_onboarding_process', manufacturingProcess);
+  }, [productsManufactured, numFacilities, businessSize, numProductionLines, numSuppliers, majorRawMaterials, manufacturingProcess]);
+
+  useEffect(() => {
+    localStorage.setItem('clearview_onboarding_datasets', JSON.stringify(uploadedDatasets));
+  }, [uploadedDatasets]);
+
+  // Handle file reading & parsing for Page 4
   const handleFileChosen = async (file: File) => {
-    const ext = file.name.toLowerCase();
-    if (!ext.endsWith('.xlsx') && !ext.endsWith('.xls') && !ext.endsWith('.csv')) {
-      setUploadError('Unsupported file format. Please upload an Excel (.xlsx, .xls) or CSV (.csv) file.');
-      return;
-    }
-
-    setCurrentFile(file);
     setUploadError(null);
+    setCurrentFile(file);
     setIsParsing(true);
 
     try {
-      const { workbook, sheetNames } = await parseExcelWorkbook(file);
-      const data = extractSheetData(workbook, sheetNames[0]);
-      setSheetHeaders(data.headers);
-      setSheetRows(data.rows);
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: 'array' });
+      const firstSheetName = workbook.SheetNames[0];
+      if (!firstSheetName) {
+        throw new Error('Workbook contains no sheets.');
+      }
 
-      // Map columns based on selected dataset requirements
+      const worksheet = workbook.Sheets[firstSheetName];
+      const rawData = XLSX.utils.sheet_to_json<Record<string, any>>(worksheet, { header: 1 });
+
+      if (rawData.length < 2) {
+        throw new Error('File does not contain sufficient rows or header columns.');
+      }
+
+      const headers = (rawData[0] as any[]).map(h => String(h || '').trim()).filter(Boolean);
+      const rows = XLSX.utils.sheet_to_json<Record<string, any>>(worksheet);
+
+      setSheetHeaders(headers);
+      setSheetRows(rows);
+
+      // Automatic column heuristic matching
       const targetReq = DATASET_REQUIREMENTS[selectedDatasetType];
-      const initialMappings = data.headers.map(header => {
-        const normHeader = header.toLowerCase().replace(/[_-]/g, ' ').trim();
+      const initialMappings: { excelColumn: string; mappedField: string }[] = [];
+
+      headers.forEach(h => {
+        const lowerH = h.toLowerCase().replace(/[^a-z0-9]/g, '');
         let matched = '';
+
         for (const reqField of targetReq.requiredFields) {
-          const normField = reqField.label.toLowerCase();
-          const normKey = reqField.key.toLowerCase();
-          if (normHeader === normField || normHeader === normKey || normHeader.includes(normKey) || normKey.includes(normHeader)) {
+          const lowerKey = reqField.key.toLowerCase();
+          const lowerLabel = reqField.label.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (lowerH === lowerKey || lowerH.includes(lowerLabel) || lowerLabel.includes(lowerH)) {
             matched = reqField.key;
             break;
           }
         }
-        return { excelColumn: header, mappedField: matched };
+        initialMappings.push({ excelColumn: h, mappedField: matched });
       });
+
       setColumnMappings(initialMappings);
 
-      // Check required columns
-      const issues: string[] = [];
+      // Check required fields
+      const missingMandatory: string[] = [];
       targetReq.requiredFields.filter(f => f.required).forEach(reqField => {
         const isMapped = initialMappings.some(m => m.mappedField === reqField.key);
         if (!isMapped) {
-          issues.push(`Mandatory column "${reqField.label}" is not mapped yet.`);
+          missingMandatory.push(`Mandatory column "${reqField.label}" is not mapped yet.`);
         }
       });
-      setValidationIssues(issues);
+      setValidationIssues(missingMandatory);
       setIsParsing(false);
     } catch (err) {
       setIsParsing(false);
@@ -390,7 +438,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
   const handleMappingChange = (excelCol: string, targetKey: string) => {
     setColumnMappings(prev => {
       const updated = prev.map(m => m.excelColumn === excelCol ? { ...m, mappedField: targetKey } : m);
-      // Re-verify required fields
       const targetReq = DATASET_REQUIREMENTS[selectedDatasetType];
       const issues: string[] = [];
       targetReq.requiredFields.filter(f => f.required).forEach(reqField => {
@@ -404,7 +451,6 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     });
   };
 
-  // Confirm Import for current dataset in unified container
   const handleConfirmDatasetImport = () => {
     if (!currentFile || sheetRows.length === 0) return;
 
@@ -413,8 +459,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       if (m.mappedField && m.excelColumn) mapObj[m.mappedField] = m.excelColumn;
     });
 
-    // Transform into clean row objects
-    const mappedRows = sheetRows.map((r, i) => {
+    const mappedRows = sheetRows.map((r) => {
       const rowItem: Record<string, any> = {};
       Object.entries(mapObj).forEach(([targetKey, excelHeader]) => {
         rowItem[targetKey] = r[excelHeader];
@@ -450,48 +495,67 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  // Generate Sample File for quick 1-click test in Unified Container
+  // Sample template generator
   const handleGenerateSample = () => {
     let sampleData: Record<string, any>[] = [];
-    if (selectedDatasetType === 'Warehouse & Storage Information') {
+    if (selectedDatasetType === 'Supplier Data') {
       sampleData = [
-        { 'Warehouse ID': 'Silo 1 - North Polymer Tank', 'Storage Location': 'Zone B - Yard 1', 'Material ID': 'RM-HDPE-500', 'Storage Capacity': 50, 'Current Stock': 38.5 },
-        { 'Warehouse ID': 'Silo 2 - Extrusion Bulk Silo', 'Storage Location': 'Zone B - Yard 2', 'Material ID': 'RM-HDPE-BLOW', 'Storage Capacity': 40, 'Current Stock': 36.8 },
-        { 'Warehouse ID': 'Warehouse Bay 3 - Bagged Virgin Resins', 'Storage Location': 'Zone B - Building 2', 'Material ID': 'RM-PP-200', 'Storage Capacity': 30, 'Current Stock': 19.5 },
-        { 'Warehouse ID': 'Warehouse Bay 4 - Additives & Masterbatches', 'Storage Location': 'Zone B - Climate Bay', 'Material ID': 'RM-MB-BLK', 'Storage Capacity': 25, 'Current Stock': 6.5 }
+        { 'Supplier ID': 'SUP-01', 'Supplier Name': 'Apex Industrial Polymers', 'Location': 'Cuttack Hub, Odisha', 'Lead Time Days': 4, 'Reliability Score': 96 },
+        { 'Supplier ID': 'SUP-02', 'Supplier Name': 'Paradip Chemical Terminal', 'Location': 'Paradip Port, Odisha', 'Lead Time Days': 7, 'Reliability Score': 91 },
+        { 'Supplier ID': 'SUP-03', 'Supplier Name': 'Eastern Resins Ltd', 'Location': 'Haldia, WB', 'Lead Time Days': 5, 'Reliability Score': 94 }
       ];
-    } else if (selectedDatasetType === 'Production Orders') {
+    } else if (selectedDatasetType === 'Raw Materials and Inventory') {
       sampleData = [
-        { 'Order ID': 'PO#4401', 'Product ID': '50mm Conduit Spools', 'Planned Quantity': '15,000 m', 'Production Status': 'At Risk', 'Due Date': 'Nov 24' },
-        { 'Order ID': 'PO#4409', 'Product ID': 'HDPE Conduit 90mm', 'Planned Quantity': '12,000 m', 'Production Status': 'At Risk', 'Due Date': 'Nov 28' },
-        { 'Order ID': 'PO#4412', 'Product ID': 'Rigid Containers', 'Planned Quantity': '8,000 units', 'Production Status': 'At Risk', 'Due Date': 'Dec 02' }
+        { 'Material Code': 'RM-HDPE-500', 'Material Name': 'HDPE 500 Virgin Polymer Resins', 'Usable Stock': 38.5, 'Safety Stock': 10.0, 'Unit': 'Tonnes' },
+        { 'Material Code': 'RM-PP-200', 'Material Name': 'PP Copolymer High Flow', 'Usable Stock': 19.5, 'Safety Stock': 5.0, 'Unit': 'Tonnes' },
+        { 'Material Code': 'RM-MB-BLK', 'Material Name': 'Black Carbon Masterbatch', 'Usable Stock': 6.5, 'Safety Stock': 2.0, 'Unit': 'Tonnes' }
+      ];
+    } else if (selectedDatasetType === 'Product Data') {
+      sampleData = [
+        { 'Product ID': 'PRD-COND-90', 'Product Name': 'HDPE Corrugated Conduit 90mm', 'Category': 'Industrial Conduit', 'Standard Price': 1420 },
+        { 'Product ID': 'PRD-PIPE-50', 'Product Name': 'Rigid Pressure Pipe 50mm', 'Category': 'Pressure Pipes', 'Standard Price': 890 }
+      ];
+    } else if (selectedDatasetType === 'Production Data') {
+      sampleData = [
+        { 'Production Line': 'Extrusion Line 1', 'Assigned Product': 'HDPE Conduit 90mm', 'Rated Capacity': '1,400 kg/day', 'Line Status': 'Running' },
+        { 'Production Line': 'Extrusion Line 2', 'Assigned Product': 'Rigid Pressure Pipe', 'Rated Capacity': '1,100 kg/day', 'Line Status': 'Running' }
       ];
     } else {
       sampleData = [
-        { 'Supplier ID': 'SUP-05', 'Supplier Name': 'Kolkata Petro-Logistics', 'Location': 'Haldia, WB', 'Contact Information': 'dispatch@kolkatapetro.in', 'Lead Time Days': 5 },
-        { 'Supplier ID': 'SUP-06', 'Supplier Name': 'Barbil Industrial Packaging', 'Location': 'Barbil, Odisha', 'Contact Information': 'orders@barbilpack.in', 'Lead Time Days': 3 }
+        { 'Order ID': 'ORD-8901', 'Customer Name': 'Tata Industrial Infrastructure', 'Product': 'HDPE Conduit 90mm', 'Order Quantity': '12,000 m', 'Delivery Date': '2026-12-15', 'Status': 'On Schedule' },
+        { 'Order ID': 'ORD-8902', 'Customer Name': 'JSW Utilities Corp', 'Product': 'Rigid Pressure Pipe', 'Order Quantity': '6,500 m', 'Delivery Date': '2026-12-20', 'Status': 'On Schedule' }
       ];
     }
 
     const ws = XLSX.utils.json_to_sheet(sampleData);
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'SampleData');
+    XLSX.utils.book_append_sheet(wb, ws, 'Data');
     const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-    const file = new File([blob], `${selectedDatasetType.toLowerCase().replace(/[^a-z0-9]/g, '_')}_sample.xlsx`, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const file = new File([blob], `${selectedDatasetType.toLowerCase().replace(/[^a-z0-9]/g, '_')}_template.xlsx`, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     handleFileChosen(file);
   };
 
-  // Calculations for Page 4 summary
-  const totalDatasetsCount = uploadedDatasets.length;
-  const totalRecordsCount = uploadedDatasets.reduce((acc, d) => acc + d.totalRecords, 0);
-  const totalSuccessfulRecords = uploadedDatasets.reduce((acc, d) => acc + d.validRecords, 0);
-  const totalRecordsWithIssues = uploadedDatasets.reduce((acc, d) => acc + d.invalidRecords, 0);
-
-  // Validate Page 2 navigation
+  // Page 2 Continue validation
   const handlePage2Continue = () => {
     if (!businessName.trim()) {
       setPage2Error('Business Name is required.');
+      return;
+    }
+    if (!businessType.trim()) {
+      setPage2Error('Please select a Business Type.');
+      return;
+    }
+    if (!manufacturingCategory.trim()) {
+      setPage2Error('Manufacturing Category is required.');
+      return;
+    }
+    if (!manufacturingSubtype.trim()) {
+      setPage2Error('Manufacturing Subtype is required.');
+      return;
+    }
+    if (!businessLocation.trim()) {
+      setPage2Error('Business Location is required.');
       return;
     }
     setPage2Error(null);
@@ -567,14 +631,34 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     }
   };
 
+  const stepsList = [
+    { num: 1, title: 'Welcome' },
+    { num: 2, title: 'Business' },
+    { num: 3, title: 'Operations' },
+    { num: 4, title: 'Data' },
+    { num: 5, title: 'Review' }
+  ];
+
+  // ── SECTION 1: FULL MERGED SINGLE LANDING PAGE (WELCOME, OPERATIONAL REALITY, ARCHITECTURE & WORKFLOW) ──
+  if (currentPage === 1) {
+    return (
+      <UnifiedLandingPage 
+        onStartOnboarding={() => {
+          setCurrentPage(2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#FBFBFA] text-[#111827] font-sans selection:bg-[#111827] selection:text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-white text-[#111827] font-sans selection:bg-[#111827] selection:text-white flex flex-col justify-between">
       
-      {/* Top Header - Cream Minimal Navigation */}
-      <header className="border-b border-[#E5E7EB] bg-[#FBFBFA]/95 sticky top-0 z-50">
+      {/* ── Top Header: Clean, Minimal Navigation ── */}
+      <header className="border-b border-[#E5E7EB] bg-white/95 sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           
-          {/* Top-Left Minimal ClearView Branding */}
+          {/* Logo & Branding */}
           <div className="flex items-center gap-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="22" height="22" rx="4" stroke="#111827" strokeWidth="2" />
@@ -582,9 +666,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="#111827" fillOpacity="0.25" stroke="#111827" strokeWidth="1" />
             </svg>
             <span className="font-bold text-lg tracking-tight text-[#111827]">ClearView</span>
+            <span className="text-xs font-semibold text-[#6B7280] hidden sm:inline ml-1 font-mono">
+              Manufacturing Intelligence
+            </span>
           </div>
 
-          {/* Top-Right Homepage Navigation */}
+          {/* Right Navigation */}
           <div className="flex items-center gap-4 text-xs font-medium text-[#4B5563]">
             {currentPage > 1 && (
               <span className="text-[#9CA3AF] hidden sm:inline font-mono">
@@ -592,11 +679,21 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </span>
             )}
             <button 
+              type="button"
+              onClick={handleResetForm}
+              className="text-[#6B7280] hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E5E7EB] hover:border-red-300 hover:bg-red-50/50"
+              title="Clear all fields and start with a fresh blank registration form"
+            >
+              <RotateCw className="w-3 h-3" />
+              <span>Reset Form</span>
+            </button>
+            <button 
+              type="button"
               onClick={() => {
                 if (onExitToHome) onExitToHome();
                 else setCurrentPage(1);
               }}
-              className="text-[#111827] hover:underline"
+              className="text-[#111827] hover:underline cursor-pointer"
             >
               Homepage
             </button>
@@ -605,49 +702,48 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="max-w-3xl w-full mx-auto px-6 py-10 sm:py-14 flex-1">
+      {/* ── Main Content Container ── */}
+      <main className="max-w-3xl w-full mx-auto px-6 py-8 sm:py-12 flex-1">
         
-        {/* Five-Step Progress Indicator (Always visible on Pages 1 through 5) */}
+        {/* ── 5-Step Progress Indicator (Consistent across all 5 pages) ── */}
         <div className="mb-10 max-w-xl mx-auto">
           <div className="flex items-center justify-between gap-2 mb-3">
-            {[1, 2, 3, 4, 5].map((s) => {
-              const isPast = s < currentPage;
-              const isCurrent = s === currentPage;
+            {stepsList.map(({ num, title }) => {
+              const isPast = num < currentPage;
+              const isCurrent = num === currentPage;
 
               return (
-                <div key={s} className="flex-1 flex flex-col items-center">
-                  <div 
+                <div key={num} className="flex-1 flex flex-col items-center">
+                  <button 
+                    type="button"
                     onClick={() => {
-                      // Allow jumping backward to previously filled steps
-                      if (s < currentPage) setCurrentPage(s);
+                      if (num < currentPage) {
+                        setCurrentPage(num);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
                     }}
+                    disabled={num > currentPage}
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                      s < currentPage ? 'cursor-pointer hover:scale-105' : ''
-                    } ${
                       isPast 
-                        ? 'bg-[#111827] text-white shadow-sm' 
+                        ? 'bg-[#111827] text-white cursor-pointer hover:bg-[#374151]' 
                         : isCurrent
                         ? 'bg-[#111827] text-white ring-4 ring-[#E5E7EB]'
-                        : 'bg-[#F3F4F6] text-[#9CA3AF] border border-[#E5E7EB]'
+                        : 'bg-[#F3F4F6] text-[#9CA3AF] border border-[#E5E7EB] cursor-not-allowed'
                     }`}
                   >
-                    {isPast ? <Check className="w-4 h-4" /> : s}
-                  </div>
+                    {isPast ? <Check className="w-4 h-4" /> : num}
+                  </button>
                   <span className={`text-[11px] font-medium mt-1.5 hidden sm:block text-center ${
                     isCurrent ? 'text-[#111827] font-semibold' : 'text-[#9CA3AF]'
                   }`}>
-                    {s === 1 && 'Welcome'}
-                    {s === 2 && 'Business'}
-                    {s === 3 && 'Operations'}
-                    {s === 4 && 'Data'}
-                    {s === 5 && 'Review'}
+                    {title}
                   </span>
                 </div>
               );
             })}
           </div>
 
+          {/* Progress bar line */}
           <div className="w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
             <div 
               className="bg-[#111827] h-full transition-all duration-300"
@@ -657,63 +753,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         </div>
 
         {/* ========================================================
-            PAGE 1 — WELCOME PAGE
-        ======================================================== */}
-        {currentPage === 1 && (
-          <div className="text-center max-w-xl mx-auto space-y-7 py-8 animate-fadeIn">
-            
-            <div className="space-y-4">
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] leading-tight">
-                Let's understand your business.
-              </h1>
-              
-              <p className="text-base text-[#4B5563] leading-relaxed max-w-lg mx-auto">
-                Set up your business workspace so ClearView can understand your operations, connect your data and help you make better business decisions.
-              </p>
-            </div>
-
-            <div className="pt-3 space-y-3">
-              <button
-                onClick={() => {
-                  setCurrentPage(2);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-semibold transition-all shadow-md hover:-translate-y-0.5"
-              >
-                Set up my business →
-              </button>
-
-              <span className="block text-xs text-[#6B7280]">
-                Takes about 3 minutes.
-              </span>
-            </div>
-
-            {/* Subtle trust icons */}
-            <div className="pt-10 border-t border-[#E5E7EB] grid grid-cols-3 gap-4 text-xs text-[#6B7280]">
-              <div className="space-y-1">
-                <span className="font-semibold text-[#111827] block">Local Private Twin</span>
-                <span>Zero proprietary data leaks</span>
-              </div>
-              <div className="space-y-1">
-                <span className="font-semibold text-[#111827] block">Deterministic</span>
-                <span>Exact math, zero hallucination</span>
-              </div>
-              <div className="space-y-1">
-                <span className="font-semibold text-[#111827] block">Excel / CSV Ready</span>
-                <span>Connect your real spreadsheets</span>
-              </div>
-            </div>
-
-          </div>
-        )}
-
-        {/* ========================================================
-            PAGE 2 — TELL US ABOUT YOUR BUSINESS
+            PAGE 2 — BUSINESS INFORMATION PAGE
         ======================================================== */}
         {currentPage === 2 && (
-          <div className="space-y-6 max-w-xl mx-auto animate-fadeIn">
+          <div className="space-y-6 max-w-xl mx-auto">
             
-            <div>
+            <div className="text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
                 Tell us about your business.
               </h2>
@@ -729,94 +774,98 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
             )}
 
-            <div className="space-y-4">
+            {/* Structured Clean White Card */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
               
               {/* 1. Business Name */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  1. Business Name *
+                  Business Name *
                 </label>
                 <input 
                   type="text"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. Kalinga Polymers & Conduit Corp"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  placeholder="e.g. ABC Manufacturing Pvt. Ltd."
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
                 />
               </div>
 
               {/* 2. Business Type */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  2. Business Type *
+                  Business Type *
                 </label>
                 <select
                   value={businessType}
                   onChange={(e) => setBusinessType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all cursor-pointer"
                 >
+                  <option value="" disabled className="text-[#9CA3AF]">
+                    Select your business type
+                  </option>
                   <option value="Discrete Manufacturing & Polymer Extrusion">Discrete Manufacturing & Polymer Extrusion</option>
                   <option value="Process & Chemical Manufacturing">Process & Chemical Manufacturing</option>
                   <option value="Automotive & Metal Parts Fabrication">Automotive & Metal Parts Fabrication</option>
                   <option value="Consumer Goods & Food Packaging">Consumer Goods & Food Packaging</option>
                   <option value="Electronics & Assembly Operations">Electronics & Assembly Operations</option>
-                  <option value="Other Industrial Manufacturing">Other Industrial Manufacturing</option>
+                  <option value="General Industrial Manufacturing">General Industrial Manufacturing</option>
                 </select>
               </div>
 
               {/* 3. Manufacturing Category */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  3. Manufacturing Category *
+                  Manufacturing Category *
                 </label>
                 <input 
                   type="text"
                   value={manufacturingCategory}
                   onChange={(e) => setManufacturingCategory(e.target.value)}
-                  placeholder="e.g. Rigid Polymer Pipes & Industrial Conduit"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  placeholder="e.g. Plastic Pipes & Industrial Products"
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
                 />
               </div>
 
               {/* 4. Manufacturing Subtype */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  4. Manufacturing Subtype *
+                  Manufacturing Subtype *
                 </label>
                 <input 
                   type="text"
                   value={manufacturingSubtype}
                   onChange={(e) => setManufacturingSubtype(e.target.value)}
-                  placeholder="e.g. High-Density Polyethylene & Corrugated Extrusion"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  placeholder="e.g. HDPE Pipe Extrusion"
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
                 />
               </div>
 
               {/* 5. Business Location */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  5. Business Location *
+                  Business Location *
                 </label>
                 <input 
                   type="text"
                   value={businessLocation}
                   onChange={(e) => setBusinessLocation(e.target.value)}
                   placeholder="e.g. Cuttack Industrial Estate, Odisha, India"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
                 />
               </div>
 
               {/* 6. Website (optional) */}
               <div>
                 <label className="block text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-1.5">
-                  6. Website (Optional)
+                  Website (Optional)
                 </label>
                 <input 
                   type="text"
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
-                  placeholder="e.g. https://kalingapolymers.in"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  placeholder="e.g. https://www.example.com"
+                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
                 />
               </div>
 
@@ -825,16 +874,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             {/* Back & Continue Buttons */}
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
+                type="button"
                 onClick={() => setCurrentPage(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
               </button>
 
               <button
+                type="button"
                 onClick={handlePage2Continue}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-lg bg-[#111827] text-xs font-semibold text-white hover:bg-[#374151] shadow-sm"
+                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
               >
                 Continue
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -845,61 +896,73 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         )}
 
         {/* ========================================================
-            PAGE 3 — ABOUT YOUR OPERATIONS
+            PAGE 3 — OPERATIONS PAGE
         ======================================================== */}
         {currentPage === 3 && (
-          <div className="space-y-6 max-w-xl mx-auto animate-fadeIn">
+          <div className="space-y-6 max-w-xl mx-auto">
             
-            <div>
+            <div className="text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
                 Tell us about your operations.
               </h2>
               <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
-                Help us understand how your manufacturing business operates.
+                Help us understand your manufacturing facilities, suppliers, lines and product portfolio.
               </p>
             </div>
 
-            <div className="space-y-4">
+            {page3Error && (
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>{page3Error}</span>
+              </div>
+            )}
+
+            {/* Structured Clean White Card */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
               
-              {/* 1. Products Manufactured */}
+              {/* 1. Products Manufactured (Full Width) */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  1. Products Manufactured * (Text Area)
+                  Products Manufactured *
                 </label>
                 <textarea 
                   rows={2}
                   value={productsManufactured}
                   onChange={(e) => setProductsManufactured(e.target.value)}
-                  placeholder="e.g. HDPE Conduit 90mm, Rigid 50mm Spools, Industrial Heavy Tote Bins"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  placeholder="e.g. HDPE Pipes, PVC Conduits, Industrial Containers"
+                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
                 />
               </div>
 
-              {/* 2 & 3. Facilities and Business Size */}
+              {/* 2 & 3. Facilities and Business Size (2-Column Row) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                    2. Manufacturing Facilities
+                    Manufacturing Facilities
                   </label>
                   <input 
                     type="number"
                     min="1"
-                    max="50"
-                    value={numFacilities}
-                    onChange={(e) => setNumFacilities(Math.max(1, Number(e.target.value)))}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    max="100"
+                    value={numFacilities === '' ? '' : numFacilities}
+                    onChange={(e) => setNumFacilities(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
+                    placeholder="Enter number of manufacturing facilities"
+                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                    3. Business Size
+                    Business Size
                   </label>
                   <select
                     value={businessSize}
-                    onChange={(e) => setBusinessSize(e.target.value as any)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    onChange={(e) => setBusinessSize(e.target.value)}
+                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] cursor-pointer"
                   >
+                    <option value="" disabled className="text-[#9CA3AF]">
+                      Select business size
+                    </option>
                     <option value="Small">Small (1–50 employees)</option>
                     <option value="Medium">Medium (51–250 employees)</option>
                     <option value="Large">Large (250+ employees)</option>
@@ -907,62 +970,64 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 </div>
               </div>
 
-              {/* 4 & 5. Production Lines and Number of Suppliers */}
+              {/* 4 & 5. Production Lines and Number of Suppliers (2-Column Row) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                    4. Production Lines
-                  </label>
-                  <input 
-                    type="number"
-                    min="1"
-                    max="100"
-                    value={numProductionLines}
-                    onChange={(e) => setNumProductionLines(Math.max(1, Number(e.target.value)))}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                    5. Number of Suppliers
+                    Production Lines
                   </label>
                   <input 
                     type="number"
                     min="1"
                     max="200"
-                    value={numSuppliers}
-                    onChange={(e) => setNumSuppliers(Math.max(1, Number(e.target.value)))}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    value={numProductionLines === '' ? '' : numProductionLines}
+                    onChange={(e) => setNumProductionLines(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
+                    placeholder="Enter number of production lines"
+                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                    Number of Suppliers
+                  </label>
+                  <input 
+                    type="number"
+                    min="1"
+                    max="500"
+                    value={numSuppliers === '' ? '' : numSuppliers}
+                    onChange={(e) => setNumSuppliers(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
+                    placeholder="Enter number of suppliers"
+                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
                   />
                 </div>
               </div>
 
-              {/* 6. Major Raw Materials */}
+              {/* 6. Major Raw Materials (Full Width) */}
               <div>
                 <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
-                  6. Major Raw Materials * (Text Area)
+                  Major Raw Materials *
                 </label>
                 <textarea 
                   rows={2}
                   value={majorRawMaterials}
                   onChange={(e) => setMajorRawMaterials(e.target.value)}
-                  placeholder="e.g. HDPE 500 Virgin Polymer Resins, PP Copolymer High Flow, LDPE Granules"
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  placeholder="e.g. HDPE Resin, PP Granules, LDPE Granules"
+                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
                 />
               </div>
 
-              {/* 7. Manufacturing Process (optional) */}
+              {/* 7. Manufacturing Process (Full Width, Optional) */}
               <div>
                 <label className="block text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-1.5">
-                  7. Manufacturing Process (Optional description)
+                  Manufacturing Process (Optional)
                 </label>
                 <textarea 
                   rows={2}
                   value={manufacturingProcess}
                   onChange={(e) => setManufacturingProcess(e.target.value)}
-                  placeholder="Briefly describe your production conversion steps..."
-                  className="w-full px-3.5 py-2.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  placeholder="Describe your manufacturing process"
+                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
                 />
               </div>
 
@@ -971,19 +1036,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             {/* Back & Continue Buttons */}
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
+                type="button"
                 onClick={() => setCurrentPage(2)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
               </button>
 
               <button
-                onClick={() => {
-                  setCurrentPage(4);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-lg bg-[#111827] text-xs font-semibold text-white hover:bg-[#374151] shadow-sm"
+                type="button"
+                onClick={handlePage3Continue}
+                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
               >
                 Continue
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -994,17 +1058,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         )}
 
         {/* ========================================================
-            PAGE 4 — ONE UNIFIED OPERATIONAL DATA CONTAINER
+            PAGE 4 — DATA UPLOAD PAGE
         ======================================================== */}
         {currentPage === 4 && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-6 max-w-3xl mx-auto">
             
-            <div>
+            <div className="text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
                 Connect your operational data.
               </h2>
               <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
-                Upload your business data in one place. Select the dataset you want to import, upload your Excel or CSV file, and ClearView will organise it according to your business requirements.
+                Upload your business data in Excel or CSV format. ClearView will automatically parse and map it to your Digital Twin.
               </p>
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
                 <strong>Pending integration:</strong> uploaded files are staged in this browser for review only.
@@ -1013,162 +1077,157 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
             </div>
 
-            {/* CRITICAL REQUIREMENT 4.1: ONLY ONE LARGE, CENTRAL DATA MANAGEMENT CONTAINER */}
-            <div className="bg-white border-2 border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+            {/* Main Data Upload Container */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
               
-              {/* Top Selector: Dataset Type Dropdown */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E5E7EB]">
+              {/* Category Selector Tabs for the 5 Separate Streams */}
+              <div>
+                <label className="block text-xs font-bold text-[#111827] uppercase tracking-wider mb-2.5">
+                  Select Data Stream to Upload:
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                  {(Object.keys(DATASET_REQUIREMENTS) as PrimaryDatasetType[]).map((type) => {
+                    const req = DATASET_REQUIREMENTS[type];
+                    const Icon = req.icon;
+                    const isSelected = selectedDatasetType === type;
+                    const countForType = uploadedDatasets.filter(d => d.datasetType === type).length;
+
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => {
+                          setSelectedDatasetType(type);
+                          resetCurrentUpload();
+                        }}
+                        className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#111827] text-white border-[#111827] shadow-sm'
+                            : 'bg-white text-[#374151] border-[#E5E7EB] hover:border-[#9CA3AF] hover:bg-[#F9FAFB]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#6B7280]'}`} />
+                          {countForType > 0 && (
+                            <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                              isSelected ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'
+                            }`}>
+                              {countForType}
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-xs font-bold leading-snug">{req.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Requirement Hint Box */}
+              <div className="p-3.5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] text-xs text-[#4B5563] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <label className="block text-xs font-bold text-[#111827] uppercase tracking-wider mb-1">
-                    Select Dataset to Import:
-                  </label>
-                  <span className="text-xs text-[#6B7280]">
-                    Choose the business category you are connecting.
+                  <span className="font-semibold text-[#111827]">Required Columns for {selectedDatasetType}: </span>
+                  <span className="font-mono text-[11px] text-[#6B7280] block sm:inline mt-0.5">
+                    {DATASET_REQUIREMENTS[selectedDatasetType].exampleFormat}
                   </span>
                 </div>
-
-                <select
-                  value={selectedDatasetType}
-                  onChange={(e) => {
-                    setSelectedDatasetType(e.target.value as DatasetTypeOption);
-                    resetCurrentUpload();
-                  }}
-                  className="px-3.5 py-2 bg-[#F9FAFB] border border-[#D1D5DB] rounded-lg text-xs sm:text-sm font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                <button
+                  type="button"
+                  onClick={handleGenerateSample}
+                  className="shrink-0 text-xs text-blue-600 hover:text-blue-800 font-semibold underline cursor-pointer"
                 >
-                  <option value="Supplier Information">1. Supplier Information</option>
-                  <option value="Raw Materials & Inventory">2. Raw Materials & Inventory</option>
-                  <option value="Products Information">3. Products Information</option>
-                  <option value="Bill of Materials (BOM)">4. Bill of Materials (BOM)</option>
-                  <option value="Production Orders">5. Production Orders</option>
-                  <option value="Production Schedule">6. Production Schedule</option>
-                  <option value="Warehouse & Storage Information">7. Warehouse & Storage Information</option>
-                  <option value="Purchase Orders">8. Purchase Orders</option>
-                  <option value="Sales & Customer Orders">9. Sales & Customer Orders</option>
-                </select>
+                  Load Sample Template
+                </button>
               </div>
 
-              {/* Requirement 4.2 & 4.3: Dynamic Expected Columns & Format for Selected Dataset */}
-              <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-2.5 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#111827] flex items-center gap-1.5">
-                    <Database className="w-3.5 h-3.5 text-teal-600" />
-                    Expected Schema for: {selectedDatasetType}
-                  </span>
-                  <button 
-                    onClick={handleGenerateSample}
-                    className="text-xs text-teal-700 hover:text-teal-900 font-semibold underline flex items-center gap-1"
-                  >
-                    1-Click Load Sample Excel
-                  </button>
-                </div>
-                
-                <div className="flex flex-wrap gap-1.5">
-                  {DATASET_REQUIREMENTS[selectedDatasetType].requiredFields.map((f, i) => (
-                    <span 
-                      key={i} 
-                      className={`px-2 py-0.5 rounded text-[11px] font-mono ${
-                        f.required 
-                          ? 'bg-white border border-[#111827] font-semibold text-[#111827]' 
-                          : 'bg-white border border-[#D1D5DB] text-[#6B7280]'
-                      }`}
-                      title={f.desc}
-                    >
-                      {f.label} {f.required && '*'}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="text-[11px] text-[#6B7280] font-mono pt-1">
-                  Format: {DATASET_REQUIREMENTS[selectedDatasetType].exampleFormat}
-                </div>
-              </div>
-
-              {/* Hidden file input */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".xlsx,.xls,.csv"
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files[0]) {
-                    handleFileChosen(e.target.files[0]);
+              {/* Dropzone Upload Area */}
+              <div
+                onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
+                onDragLeave={() => setIsDragOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setIsDragOver(false);
+                  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleFileChosen(e.dataTransfer.files[0]);
                   }
                 }}
-              />
-
-              {/* Central Drag-and-Drop Upload Area */}
-              {!currentFile ? (
-                <div
-                  onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
-                  onDragLeave={() => setIsDragOver(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setIsDragOver(false);
-                    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                      handleFileChosen(e.dataTransfer.files[0]);
+                className={`p-8 border-2 border-dashed rounded-xl text-center transition-all cursor-pointer ${
+                  isDragOver 
+                    ? 'border-[#111827] bg-[#F3F4F6]' 
+                    : 'border-[#D1D5DB] hover:border-[#111827] bg-[#FAFAFA]'
+                }`}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <input 
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files[0]) {
+                      handleFileChosen(e.target.files[0]);
                     }
                   }}
-                  onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
-                    isDragOver 
-                      ? 'border-[#111827] bg-[#F3F4F6]' 
-                      : 'border-[#D1D5DB] hover:border-[#111827] hover:bg-[#FBFBFA]'
-                  }`}
-                >
-                  <UploadCloud className="w-10 h-10 text-[#6B7280] mx-auto mb-2" />
-                  <p className="text-sm font-bold text-[#111827]">
-                    Drag and drop your Excel or CSV file here
-                  </p>
-                  <p className="text-xs text-[#6B7280] mt-1">
-                    or click Browse Files on your computer
-                  </p>
-                  <span className="inline-block mt-3 px-2 py-0.5 rounded bg-[#F3F4F6] text-[10px] font-mono text-[#6B7280]">
-                    Supports .xlsx, .xls and .csv
-                  </span>
+                  accept=".xlsx,.xls,.csv"
+                  className="hidden"
+                />
+
+                <div className="w-12 h-12 rounded-full bg-white border border-[#E5E7EB] mx-auto flex items-center justify-center text-[#111827] mb-3 shadow-sm">
+                  {isParsing ? <RotateCw className="w-5 h-5 animate-spin" /> : <UploadCloud className="w-6 h-6" />}
                 </div>
-              ) : (
-                <div className="space-y-4 border border-[#E5E7EB] rounded-xl p-5 bg-[#FBFBFA]">
-                  
-                  {/* File Metadata Header */}
+
+                <div className="text-sm font-bold text-[#111827]">
+                  {currentFile ? currentFile.name : `Click to upload ${selectedDatasetType} file`}
+                </div>
+                <p className="text-xs text-[#6B7280] mt-1">
+                  Drag and drop Excel (.xlsx, .xls) or CSV (.csv) here
+                </p>
+              </div>
+
+              {uploadError && (
+                <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{uploadError}</span>
+                </div>
+              )}
+
+              {/* Parsing & Column Mapping Review */}
+              {currentFile && sheetRows.length > 0 && (
+                <div className="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                        <FileSpreadsheet className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="text-xs font-bold text-[#111827] block">{currentFile.name}</span>
-                        <span className="text-[11px] text-[#6B7280]">
-                          {(currentFile.size / 1024).toFixed(1)} KB · {sheetRows.length} rows read
-                        </span>
-                      </div>
+                    <div>
+                      <span className="font-bold text-xs text-[#111827] block">
+                        File Parsed: {sheetRows.length} rows detected
+                      </span>
+                      <span className="text-[11px] text-[#6B7280]">
+                        Verify column mapping below before confirming import.
+                      </span>
                     </div>
 
                     <button
-                      onClick={resetCurrentUpload}
-                      className="text-xs text-red-600 hover:underline"
+                      type="button"
+                      onClick={handleConfirmDatasetImport}
+                      className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer"
                     >
-                      Remove File
+                      <Check className="w-3.5 h-3.5" />
+                      Import {sheetRows.length} Records
                     </button>
                   </div>
 
-                  {/* Column Mapping Table */}
+                  {/* Mapping table */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-[#111827] uppercase tracking-wider block">
-                      Align Columns for {selectedDatasetType}
-                    </span>
-                    <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-                      {columnMappings.map((mapping, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-2 bg-white rounded border border-[#E5E7EB] text-xs">
-                          <span className="font-mono text-[#111827] truncate max-w-[160px]">
-                            {mapping.excelColumn}
-                          </span>
+                    <div className="text-[11px] font-semibold text-[#374151] uppercase tracking-wider">
+                      Column Mappings:
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      {columnMappings.map((m, idx) => (
+                        <div key={idx} className="p-2 bg-white rounded border border-[#E5E7EB] flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] text-[#111827] truncate">{m.excelColumn}</span>
                           <span className="text-[#9CA3AF]">→</span>
                           <select
-                            value={mapping.mappedField}
-                            onChange={(e) => handleMappingChange(mapping.excelColumn, e.target.value)}
-                            className="bg-[#F9FAFB] border border-[#D1D5DB] rounded px-2 py-1 text-xs text-[#111827] font-semibold"
+                            value={m.mappedField}
+                            onChange={(e) => handleMappingChange(m.excelColumn, e.target.value)}
+                            className="text-xs bg-[#F9FAFB] border border-[#D1D5DB] rounded px-2 py-1 text-[#111827]"
                           >
-                            <option value="">-- Ignore Column --</option>
+                            <option value="">(Unmapped)</option>
                             {DATASET_REQUIREMENTS[selectedDatasetType].requiredFields.map(f => (
                               <option key={f.key} value={f.key}>
                                 {f.label} {f.required ? '*' : ''}
@@ -1234,11 +1293,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 </div>
               )}
 
-              {/* Requirement 4.5: Compact List of Uploaded Datasets inside the SAME unified container */}
+              {/* Status of All 5 Data Streams */}
               <div className="space-y-3 pt-4 border-t border-[#E5E7EB]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">
-                    Datasets Connected Inside Workspace ({uploadedDatasets.length}):
+                    Connected Datasets ({uploadedDatasets.length}):
                   </span>
                   <span className="text-[11px] text-[#6B7280]">
                     Staged for review — not written to PostgreSQL in this phase
@@ -1247,17 +1306,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
                 {uploadedDatasets.length === 0 ? (
                   <div className="p-4 bg-[#F9FAFB] border border-dashed border-[#D1D5DB] rounded-xl text-center text-xs text-[#6B7280]">
-                    No datasets connected yet. Select a dataset above and upload your Excel or CSV file.
+                    No datasets connected yet. Select a category above to upload your Excel or CSV files.
                   </div>
                 ) : (
                   <div className="space-y-2">
                     {uploadedDatasets.map((ds) => (
                       <div 
                         key={ds.id} 
-                        className="p-3 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                        className="p-3 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl flex items-center justify-between text-xs"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-7 h-7 rounded-lg bg-white border border-[#D1D5DB] flex items-center justify-center text-teal-700 font-bold">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-[#D1D5DB] flex items-center justify-center text-teal-700 font-bold">
                             <FileCheck className="w-4 h-4" />
                           </div>
                           <div>
@@ -1268,14 +1327,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2.5">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                             {ds.status}
                           </span>
-
                           <button
+                            type="button"
                             onClick={() => setUploadedDatasets(uploadedDatasets.filter(d => d.id !== ds.id))}
-                            className="text-[#9CA3AF] hover:text-red-600 p-1"
+                            className="text-[#9CA3AF] hover:text-red-600 p-1 cursor-pointer"
                             title="Remove dataset"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1311,11 +1370,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
             </div>
 
-            {/* Requirement 4.8: Navigation Buttons */}
+            {/* Back & Continue Buttons */}
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
+                type="button"
                 onClick={() => setCurrentPage(3)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1323,21 +1383,23 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentPage(5);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-xs font-medium text-[#6B7280] hover:text-[#111827] px-3 py-2"
+                  className="text-xs font-medium text-[#6B7280] hover:text-[#111827] px-3 py-2 cursor-pointer"
                 >
                   Skip for Now
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentPage(5);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-lg bg-[#111827] text-xs font-semibold text-white hover:bg-[#374151] shadow-sm"
+                  className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
                 >
                   Continue to Review
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1349,77 +1411,97 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
         )}
 
         {/* ========================================================
-            PAGE 5 — REVIEW YOUR BUSINESS PROFILE
+            PAGE 5 — REVIEW & INTERACTIVE DIGITAL TWIN
         ======================================================== */}
         {currentPage === 5 && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-6 max-w-3xl mx-auto">
             
-            <div>
+            <div className="text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
                 Review your business profile.
               </h2>
               <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
-                Here's what we have. Review your information and make any changes before creating your workspace.
+                Review your business details and interactive digital twin before launching your workspace.
               </p>
             </div>
 
-            {/* SECTION A — BUSINESS INFORMATION */}
+            {/* SECTION 1 — BUSINESS INFORMATION */}
             <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider">
-                  Section A · Business Information
+                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                  1 · Business Information
                 </h3>
                 <button 
-                  onClick={() => setCurrentPage(2)}
-                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1"
+                  type="button"
+                  onClick={() => {
+                    setCurrentPage(2);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="w-3 h-3" />
                   Edit
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-[#6B7280] block font-medium">Business Name</span>
-                  <span className="font-semibold text-[#111827] text-sm">{businessName}</span>
+                  <span className="font-semibold text-[#111827] text-sm">
+                    {businessName || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Business Type</span>
-                  <span className="font-semibold text-[#111827]">{businessType}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {businessType || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Manufacturing Category</span>
-                  <span className="font-semibold text-[#111827]">{manufacturingCategory}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {manufacturingCategory || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Manufacturing Subtype</span>
-                  <span className="font-semibold text-[#111827]">{manufacturingSubtype}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {manufacturingSubtype || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Business Location</span>
-                  <span className="font-semibold text-[#111827]">{businessLocation}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {businessLocation || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Website</span>
-                  <span className="font-semibold text-[#111827]">{website || 'Not specified'}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {website || <span className="text-[#9CA3AF] font-normal italic">Not specified</span>}
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* SECTION B — BUSINESS OPERATIONS */}
+            {/* SECTION 2 — BUSINESS OPERATIONS */}
             <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider">
-                  Section B · Business Operations
+                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                  2 · Operations
                 </h3>
                 <button 
-                  onClick={() => setCurrentPage(3)}
-                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1"
+                  type="button"
+                  onClick={() => {
+                    setCurrentPage(3);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="w-3 h-3" />
                   Edit
@@ -1429,31 +1511,43 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <div className="space-y-3 text-xs">
                 <div>
                   <span className="text-[#6B7280] block font-medium">Products Manufactured</span>
-                  <span className="font-semibold text-[#111827]">{productsManufactured}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {productsManufactured || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                  <div className="p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block">Facilities</span>
-                    <span className="font-bold text-sm text-[#111827]">{numFacilities}</span>
+                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
+                    <span className="text-[#6B7280] text-[10px] block font-medium">Facilities</span>
+                    <span className="font-bold text-sm text-[#111827]">
+                      {numFacilities !== '' ? numFacilities : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                    </span>
                   </div>
-                  <div className="p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block">Size</span>
-                    <span className="font-bold text-sm text-[#111827]">{businessSize}</span>
+                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
+                    <span className="text-[#6B7280] text-[10px] block font-medium">Size</span>
+                    <span className="font-bold text-sm text-[#111827]">
+                      {businessSize || <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                    </span>
                   </div>
-                  <div className="p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block">Lines</span>
-                    <span className="font-bold text-sm text-[#111827]">{numProductionLines}</span>
+                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
+                    <span className="text-[#6B7280] text-[10px] block font-medium">Production Lines</span>
+                    <span className="font-bold text-sm text-[#111827]">
+                      {numProductionLines !== '' ? numProductionLines : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                    </span>
                   </div>
-                  <div className="p-2 bg-[#F9FAFB] rounded border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block">Suppliers</span>
-                    <span className="font-bold text-sm text-[#111827]">{numSuppliers}</span>
+                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
+                    <span className="text-[#6B7280] text-[10px] block font-medium">Suppliers</span>
+                    <span className="font-bold text-sm text-[#111827]">
+                      {numSuppliers !== '' ? numSuppliers : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                    </span>
                   </div>
                 </div>
 
                 <div>
                   <span className="text-[#6B7280] block font-medium">Major Raw Materials</span>
-                  <span className="font-semibold text-[#111827]">{majorRawMaterials}</span>
+                  <span className="font-semibold text-[#111827]">
+                    {majorRawMaterials || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  </span>
                 </div>
 
                 {manufacturingProcess && (
@@ -1465,15 +1559,19 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
             </div>
 
-            {/* SECTION C — OPERATIONAL DATA */}
+            {/* SECTION 3 — UPLOADED DATA */}
             <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider">
-                  Section C · Operational Datasets ({uploadedDatasets.length})
+                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                  3 · Uploaded Data ({uploadedDatasets.length})
                 </h3>
                 <button 
-                  onClick={() => setCurrentPage(4)}
-                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1"
+                  type="button"
+                  onClick={() => {
+                    setCurrentPage(4);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-xs font-semibold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="w-3 h-3" />
                   Edit
@@ -1481,8 +1579,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
 
               {uploadedDatasets.length === 0 ? (
-                <div className="p-3 bg-[#F9FAFB] rounded-lg text-xs text-[#6B7280]">
-                  No operational datasets uploaded yet. You can import them anytime inside Data Management.
+                <div className="p-3.5 bg-[#F9FAFB] rounded-xl text-xs text-[#6B7280] border border-dashed border-[#D1D5DB]">
+                  No operational datasets uploaded yet. You can import Excel/CSV files anytime inside the workspace.
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -1503,18 +1601,32 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               )}
             </div>
 
-            {/* SECTION D — YOUR BUSINESS DIGITAL TWIN (Interactive Graphical Representation) */}
+            {/* SECTION 4 — PROFESSIONAL MANUFACTURING DIGITAL TWIN */}
             <BusinessDigitalTwinGraph 
-              supplierCount={numSuppliers || 4}
-              materialCount={majorRawMaterials ? majorRawMaterials.split(',').length : 4}
-              productCount={productsManufactured ? productsManufactured.split(',').length : 3}
-              orderCount={4}
-              productionLineCount={numProductionLines || 3}
-              suppliersList={uploadedDatasets.find(d => d.datasetType === 'Supplier Information')?.mappedRows}
-              materialsList={uploadedDatasets.find(d => d.datasetType === 'Raw Materials & Inventory')?.mappedRows}
-              productsList={uploadedDatasets.find(d => d.datasetType === 'Products Information')?.mappedRows}
-              ordersList={uploadedDatasets.find(d => d.datasetType === 'Sales & Customer Orders' || d.datasetType === 'Production Orders')?.mappedRows}
-              linesList={uploadedDatasets.find(d => d.datasetType === 'Production Schedule')?.mappedRows}
+              supplierCount={typeof numSuppliers === 'number' && numSuppliers > 0 ? numSuppliers : undefined}
+              materialCount={majorRawMaterials ? majorRawMaterials.split(/[,;\n]/).filter(Boolean).length : undefined}
+              productCount={productsManufactured ? productsManufactured.split(/[,;\n]/).filter(Boolean).length : undefined}
+              orderCount={uploadedDatasets.find(d => d.datasetType === 'Customer Orders' || d.datasetType === 'Sales & Customer Orders')?.mappedRows?.length}
+              productionLineCount={typeof numProductionLines === 'number' && numProductionLines > 0 ? numProductionLines : undefined}
+              businessName={businessName}
+              majorRawMaterials={majorRawMaterials}
+              productsManufactured={productsManufactured}
+              manufacturingProcess={manufacturingProcess}
+              suppliersList={
+                uploadedDatasets.find(d => d.datasetType === 'Supplier Data' || d.datasetType === 'Supplier Information')?.mappedRows || []
+              }
+              materialsList={
+                uploadedDatasets.find(d => d.datasetType === 'Raw Materials and Inventory' || d.datasetType === 'Raw Materials & Inventory')?.mappedRows || []
+              }
+              productsList={
+                uploadedDatasets.find(d => d.datasetType === 'Product Data' || d.datasetType === 'Products Information')?.mappedRows || []
+              }
+              ordersList={
+                uploadedDatasets.find(d => d.datasetType === 'Customer Orders' || d.datasetType === 'Sales & Customer Orders')?.mappedRows || []
+              }
+              linesList={
+                uploadedDatasets.find(d => d.datasetType === 'Production Data' || d.datasetType === 'Production Schedule')?.mappedRows || []
+              }
             />
 
             {/* Final Action Button: Create My Workspace */}
@@ -1527,7 +1639,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
-                onClick={() => setCurrentPage(4)}
+                onClick={() => { setCurrentPage(4); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 disabled={isSubmitting}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white disabled:opacity-50"
               >
@@ -1536,6 +1648,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </button>
 
               <button
+                type="button"
                 onClick={handleFinalCreateWorkspace}
                 disabled={isSubmitting}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed"
@@ -1556,8 +1669,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#E5E7EB] py-4 bg-[#FBFBFA] text-center text-xs text-[#9CA3AF]">
+      {/* ── Footer ── */}
+      <footer className="border-t border-[#E5E7EB] py-4 bg-white text-center text-xs text-[#9CA3AF]">
         ClearView Manufacturing Intelligence Platform · Confidential & Proprietary
       </footer>
 
