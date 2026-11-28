@@ -40,6 +40,9 @@ import {
   PurchaseOrderItem
 } from '../../types';
 import { BusinessDigitalTwinGraph } from './BusinessDigitalTwinGraph';
+import { onboardingApi } from '../../services/onboardingApi';
+import { ApiError } from '../../services/apiClient';
+import { setActiveWorkspaceId } from '../../services/workspaceApi';
 
 export interface BusinessProfileData {
   // Page 2
@@ -69,7 +72,7 @@ export interface UploadedDatasetItem {
   totalRecords: number;
   validRecords: number;
   invalidRecords: number;
-  status: 'Imported & Stored' | 'Pending Mapping' | 'Has Issues';
+  status: 'Imported & Stored' | 'Pending Ingestion' | 'Pending Mapping' | 'Has Issues';
   uploadedAt: string;
   mappedRows: any[];
   headers: string[];
@@ -275,46 +278,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     if (saved) {
       try { return JSON.parse(saved); } catch { /* ignore */ }
     }
-    // Preload with 2 initial verified datasets for immediate testing
-    return [
-      {
-        id: 'ds_supp_initial',
-        datasetType: 'Supplier Information',
-        fileName: 'kalinga_core_vendors_schedule.xlsx',
-        fileSize: '18.4 KB',
-        totalRecords: 4,
-        validRecords: 4,
-        invalidRecords: 0,
-        status: 'Imported & Stored',
-        uploadedAt: 'Today, 10:15 AM',
-        headers: ['Supplier ID', 'Supplier Name', 'Location', 'Lead Time Days', 'Reliability Score'],
-        mappedRows: [
-          { id: 'sup_y', name: 'Supplier Y (Paradip Polymers)', location: 'Paradip Hub, Odisha', leadTimeDays: 8, reliabilityScore: 84 },
-          { id: 'sup_z', name: 'Supplier Z (Apex Polymers)', location: 'Bhubaneswar Corridor, Odisha', leadTimeDays: 4, reliabilityScore: 98 },
-          { id: 'sup_a', name: 'Kalinga Resins & Additives', location: 'Cuttack Industrial Estate', leadTimeDays: 3, reliabilityScore: 95 },
-          { id: 'sup_b', name: 'Reliance Eastern Terminal', location: 'Haldia Port Terminal, WB', leadTimeDays: 7, reliabilityScore: 91 }
-        ]
-      },
-      {
-        id: 'ds_mat_initial',
-        datasetType: 'Raw Materials & Inventory',
-        fileName: 'polymer_resins_inventory_balance.xlsx',
-        fileSize: '24.2 KB',
-        totalRecords: 4,
-        validRecords: 4,
-        invalidRecords: 0,
-        status: 'Imported & Stored',
-        uploadedAt: 'Today, 10:20 AM',
-        headers: ['Material Code', 'Material Name', 'Usable Stock', 'Safety Stock', 'Daily Burn Rate', 'Unit'],
-        mappedRows: [
-          { code: 'RM-HDPE-500', name: 'HDPE 500 Virgin Polymer', usableStock: 4.3, safetyStock: 1.0, dailyBurnRate: 0.47, unit: 'Tonnes' },
-          { code: 'RM-PP-200', name: 'PP Copolymer High Flow', usableStock: 24.0, safetyStock: 4.0, dailyBurnRate: 0.85, unit: 'Tonnes' },
-          { code: 'RM-LDPE-04', name: 'LDPE Extrusion Granules', usableStock: 5.0, safetyStock: 2.0, dailyBurnRate: 0.35, unit: 'Tonnes' },
-          { code: 'RM-MB-BLK', name: 'Black Masterbatch Concentrates', usableStock: 16.5, safetyStock: 2.5, dailyBurnRate: 0.51, unit: 'Tonnes' }
-        ]
-      }
-    ];
+    // Nothing is preloaded: the upload step stages files locally and does not
+    // write to PostgreSQL, so pre-filled "Imported & Stored" rows would lie.
+    return [];
   });
+
+  // Workspace persistence state (Step 5)
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Current In-Progress Upload inside the unified container
   const [selectedDatasetType, setSelectedDatasetType] = useState<DatasetTypeOption>('Warehouse & Storage Information');
@@ -459,7 +430,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       totalRecords: sheetRows.length,
       validRecords: sheetRows.length - (validationIssues.length > 0 ? 1 : 0),
       invalidRecords: validationIssues.length > 0 ? 1 : 0,
-      status: 'Imported & Stored',
+      status: 'Pending Ingestion',
       uploadedAt: 'Just now',
       mappedRows,
       headers: sheetHeaders
@@ -528,10 +499,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Final Action: Create My Workspace
-  const handleFinalCreateWorkspace = () => {
+  // Final Action: Create My Workspace (persists to PostgreSQL through the API)
+  const handleFinalCreateWorkspace = async () => {
+    if (isSubmitting) return;
+
     const finalProfile: BusinessProfileData = {
-      businessName,
+      businessName: businessName.trim(),
       businessType,
       manufacturingCategory,
       manufacturingSubtype,
@@ -546,7 +519,52 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       manufacturingProcess,
       uploadedDatasets
     };
-    onComplete(finalProfile);
+
+    if (!finalProfile.businessName) {
+      setSubmitError('Business Name is required before creating a workspace.');
+      setCurrentPage(2);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const { data } = await onboardingApi.create({
+        workspace: {
+          name: finalProfile.businessName,
+          industry: manufacturingCategory.trim() || businessType.trim() || 'Manufacturing'
+        },
+        business_profile: {
+          business_name: finalProfile.businessName,
+          business_type: businessType.trim() || 'Manufacturing',
+          manufacturing_sector: manufacturingCategory.trim() || undefined,
+          manufacturing_category: manufacturingCategory.trim() || undefined,
+          manufacturing_subtype: manufacturingSubtype.trim() || undefined,
+          company_size: businessSize,
+          business_location: businessLocation.trim() || undefined,
+          website: website.trim() || undefined,
+          products_manufactured: productsManufactured.trim() || undefined,
+          manufacturing_facilities: numFacilities,
+          production_lines: numProductionLines,
+          number_of_suppliers: numSuppliers,
+          major_raw_materials: majorRawMaterials.trim() || undefined,
+          manufacturing_process: manufacturingProcess.trim() || undefined
+        }
+      });
+
+      // PostgreSQL confirmed the write; keep only the identifier locally.
+      setActiveWorkspaceId(data.workspace.id);
+      onComplete(finalProfile);
+    } catch (error) {
+      const message =
+        error instanceof ApiError
+          ? error.message
+          : 'Could not reach the ClearView backend. Please check that the API is running and try again.';
+      setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -988,6 +1006,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
                 Upload your business data in one place. Select the dataset you want to import, upload your Excel or CSV file, and ClearView will organise it according to your business requirements.
               </p>
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
+                <strong>Pending integration:</strong> uploaded files are staged in this browser for review only.
+                Excel/CSV ingestion is a separate ClearView module and nothing from these files is written
+                to the database in this phase.
+              </div>
             </div>
 
             {/* CRITICAL REQUIREMENT 4.1: ONLY ONE LARGE, CENTRAL DATA MANAGEMENT CONTAINER */}
@@ -1204,7 +1227,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                       className="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm flex items-center gap-1.5"
                     >
                       <Check className="w-3.5 h-3.5" />
-                      Import This Dataset
+                      Add Dataset to Review
                     </button>
                   </div>
 
@@ -1218,7 +1241,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     Datasets Connected Inside Workspace ({uploadedDatasets.length}):
                   </span>
                   <span className="text-[11px] text-[#6B7280]">
-                    All stored in active business database
+                    Staged for review — not written to PostgreSQL in this phase
                   </span>
                 </div>
 
@@ -1275,7 +1298,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   <span className="font-bold text-sm text-[#111827]">{totalRecordsCount}</span>
                 </div>
                 <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                  <span className="text-[10px] text-[#6B7280] block font-sans">Imported Records</span>
+                  <span className="text-[10px] text-[#6B7280] block font-sans">Staged Records</span>
                   <span className="font-bold text-sm text-emerald-700">{totalSuccessfulRecords}</span>
                 </div>
                 <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
@@ -1495,10 +1518,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             />
 
             {/* Final Action Button: Create My Workspace */}
+            {submitError && (
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+            )}
+
             <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
               <button
                 onClick={() => setCurrentPage(4)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-white disabled:opacity-50"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1506,9 +1537,17 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               <button
                 onClick={handleFinalCreateWorkspace}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Create My Workspace →
+                {isSubmitting ? (
+                  <>
+                    <RotateCw className="w-4 h-4 animate-spin" />
+                    Creating workspace…
+                  </>
+                ) : (
+                  <>Create My Workspace →</>
+                )}
               </button>
             </div>
 

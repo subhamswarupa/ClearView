@@ -145,3 +145,66 @@ python -m alembic upgrade head
 8. Tests covering success and failure paths.
 9. Update `MODULE_CONTRACTS.md` (ownership + relationships) and, if the API is
    consumed by the frontend, `FRONTEND_INTEGRATION.md`.
+
+---
+
+## 8. Workspace-scoped data (Phase 2 rules)
+
+All business data added after Phase 2 belongs to a workspace. Follow these rules
+so modules do not leak rows across workspaces:
+
+1. **Never trust a workspace id from the body.** Take `workspace_id` from the
+   URL path and pass it to the repository as part of every query condition
+   (`WHERE workspace_id = :workspace_id`).
+2. **Scope lookups by workspace, not only by id.** A row from another workspace
+   must produce `404`, not a 403 that confirms its existence.
+3. **Set `workspace_id` on insert from the URL**, never from client input.
+4. **Check ownership of both sides of a relationship** in the service layer
+   (see `SupplierMaterialService`) — a foreign key alone cannot express
+   "same workspace".
+5. **Do not cascade-delete manufacturing records.** Phase 2 uses `RESTRICT` from
+   workspaces to profiles/suppliers/materials. Association rows
+   (`supplier_materials`) may cascade because they are links, not records.
+
+There is still **no authentication**. Workspace scoping is organisational, not
+a security boundary; document that honestly in any UI or API you add.
+
+---
+
+## 9. Migrations in a shared history (Phase 2)
+
+There is exactly **one** Alembic history, rooted at `354efa1920bc` and extended
+by `8a1f4c7d2b90`. To add a migration:
+
+```bash
+cd backend
+python -m alembic current          # confirm a single head
+python -m alembic upgrade head     # be at head before branching
+# write the migration by hand (autogenerate output needs manual repair here)
+python -m alembic upgrade head
+python -m alembic downgrade -1     # prove the downgrade works
+```
+
+Rules:
+
+- Never edit or delete a migration that has already been applied elsewhere; add
+  a new revision with `down_revision` pointing at the current head.
+- Keep migrations incremental: add columns/tables, do not drop and recreate.
+- Name constraints explicitly and keep them under PostgreSQL's 63-character
+  identifier limit (the naming convention prefixes `ck_<table>_`).
+- Register new models in `app/models/__init__.py`; `alembic/env.py` and the test
+  fixtures import that package so metadata is complete.
+- If another member also has a pending revision, agree on the order before
+  merging — do not create a second head.
+
+---
+
+## 10. Testing the Phase 2 modules
+
+- API tests live in `backend/tests/` and use the `client` fixture from
+  `conftest.py` (session-bound to the truncated `clearview_test` database).
+- Use the payload builders in `tests/helpers.py`; they contain clearly labelled
+  test data, never real supplier or business information.
+- Cover the workspace-scoping failure paths: a foreign id must return `404`, and
+  a duplicate code must return `409`.
+- Run the whole suite before committing: `python -m pytest tests -q`.

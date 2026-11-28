@@ -3,6 +3,8 @@ import { LanguageProvider } from './hooks/useLanguage';
 import { AppShellModal } from './components/AppShellPreview/AppShellModal';
 import { OnboardingFlow, BusinessProfileData } from './components/Onboarding/OnboardingFlow';
 import { LoggedInUser } from './components/Auth/LoginPage';
+import { onboardingApi } from './services/onboardingApi';
+import { getActiveWorkspaceId } from './services/workspaceApi';
 
 export const AppContent: React.FC = () => {
   // Navigation states: 'onboarding' (The complete 5-page entry experience), 'workspace' (active ClearView workspace)
@@ -21,6 +23,47 @@ export const AppContent: React.FC = () => {
         setBusinessProfile(JSON.parse(savedProfile));
       }
     } catch { /* ignore */ }
+
+    // Restore saved business information from PostgreSQL (the source of truth).
+    const workspaceId = getActiveWorkspaceId();
+    if (!workspaceId) return;
+
+    onboardingApi
+      .get(workspaceId)
+      .then(({ data }) => {
+        let stagedDatasets: BusinessProfileData['uploadedDatasets'] = [];
+        try {
+          const cached = localStorage.getItem('clearview_business_profile');
+          stagedDatasets = cached ? JSON.parse(cached).uploadedDatasets ?? [] : [];
+        } catch { /* ignore */ }
+
+        const profile = data.business_profile;
+        const hydrated: BusinessProfileData = {
+          businessName: profile.business_name,
+          businessType: profile.business_type ?? '',
+          manufacturingCategory:
+            profile.manufacturing_category ?? profile.manufacturing_sector ?? '',
+          manufacturingSubtype: profile.manufacturing_subtype ?? '',
+          businessLocation: profile.business_location ?? '',
+          website: profile.website ?? '',
+          productsManufactured: profile.products_manufactured ?? '',
+          numFacilities: profile.manufacturing_facilities ?? 0,
+          businessSize:
+            profile.company_size === 'Small' || profile.company_size === 'Large'
+              ? profile.company_size
+              : 'Medium',
+          numProductionLines: profile.production_lines ?? 0,
+          numSuppliers: profile.number_of_suppliers ?? 0,
+          majorRawMaterials: profile.major_raw_materials ?? '',
+          manufacturingProcess: profile.manufacturing_process ?? '',
+          uploadedDatasets: stagedDatasets,
+        };
+        setBusinessProfile(hydrated);
+        localStorage.setItem('clearview_business_profile', JSON.stringify(hydrated));
+      })
+      .catch(() => {
+        /* Backend unreachable: keep the local copy and do not block the UI. */
+      });
   }, []);
 
   const openWorkspace = (tab = 'overview') => {
@@ -43,10 +86,16 @@ export const AppContent: React.FC = () => {
       localStorage.setItem('clearview_business_profile', JSON.stringify(profile));
       localStorage.setItem('clearview_user', JSON.stringify(activeUser));
 
-      // Push any uploaded datasets into ClearView modules
-      if (profile.uploadedDatasets && profile.uploadedDatasets.length > 0) {
+      // Only datasets confirmed by a real ingestion module may reach the
+      // dashboard's stored records. Phase 2 stages uploads without importing
+      // them, so staged files are deliberately not treated as inventory data.
+      const ingestedDatasets = (profile.uploadedDatasets || []).filter(
+        (dataset) => dataset.status === 'Imported & Stored'
+      );
+
+      if (ingestedDatasets.length > 0) {
         // Warehouse datasets
-        const whDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Warehouse & Storage Information');
+        const whDatasets = ingestedDatasets.filter(d => d.datasetType === 'Warehouse & Storage Information');
         if (whDatasets.length > 0) {
           const currentWarehouses = JSON.parse(localStorage.getItem('clearview_warehouses') || '[]');
           whDatasets.forEach(ds => {
@@ -79,7 +128,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Supplier datasets
-        const suppDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Supplier Information');
+        const suppDatasets = ingestedDatasets.filter(d => d.datasetType === 'Supplier Information');
         if (suppDatasets.length > 0) {
           const currentSuppliers = JSON.parse(localStorage.getItem('clearview_suppliers') || '[]');
           suppDatasets.forEach(ds => {
@@ -109,7 +158,7 @@ export const AppContent: React.FC = () => {
         }
 
         // Inventory datasets
-        const matDatasets = profile.uploadedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory');
+        const matDatasets = ingestedDatasets.filter(d => d.datasetType === 'Raw Materials & Inventory');
         if (matDatasets.length > 0) {
           const currentMaterials = JSON.parse(localStorage.getItem('clearview_materials') || '[]');
           matDatasets.forEach(ds => {
