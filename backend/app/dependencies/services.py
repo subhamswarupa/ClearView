@@ -13,6 +13,11 @@ from fastapi import Request
 from sqlalchemy.orm import Session
 
 from app.services.business_service import BusinessProfileService
+from app.services.material_service import MaterialService
+from app.services.onboarding_service import OnboardingService
+from app.services.supplier_material_service import SupplierMaterialService
+from app.services.supplier_service import SupplierService
+from app.services.workspace_service import WorkspaceService
 
 _request_services: dict[int, BusinessProfileService] = {}
 
@@ -44,3 +49,25 @@ def _repository_for(session: Session) -> object:
     from app.repositories.business_repository import BusinessProfileRepository
 
     return BusinessProfileRepository()
+
+
+# Phase 2 services are stateless: each request builds a small fresh instance and
+# the repositories receive the request session from the endpoint.
+def get_workspace_service() -> WorkspaceService:
+    return WorkspaceService()
+
+
+def get_onboarding_service() -> OnboardingService:
+    return OnboardingService()
+
+
+def get_supplier_service() -> SupplierService:
+    return SupplierService()
+
+
+def get_material_service() -> MaterialService:
+    return MaterialService()
+
+
+def get_supplier_material_service() -> SupplierMaterialService:
+    return SupplierMaterialService()
