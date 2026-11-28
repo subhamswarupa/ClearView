@@ -45,34 +45,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`h-full bg-[#111A2E] border-r border-[#24324D] flex flex-col justify-between transition-all duration-300 relative select-none ${
+      className={`h-full bg-[#110300] border-r border-[#2E120B] flex flex-col justify-between transition-all duration-300 relative select-none ${
         isCollapsed ? 'w-[72px]' : 'w-[264px]'
       }`}
     >
       <div>
         {/* Workspace Switcher */}
-        <div className="p-3 border-b border-[#24324D]">
+        <div className="p-3 border-b border-[#2E120B]">
           <div
-            className={`w-full flex items-center justify-between p-2 rounded-lg bg-[#16223A] border border-[#24324D] cursor-pointer hover:border-[#60A5FA]/40 transition-colors ${
+            className={`w-full flex items-center justify-between p-2 rounded-lg bg-[#1C0804] border border-[#2E120B] cursor-pointer hover:border-[#611609]/60 transition-colors ${
               isCollapsed ? 'justify-center p-2' : ''
             }`}
           >
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="w-7 h-7 rounded-md bg-[#213A42] border border-[#67C6C9] flex items-center justify-center text-[#F1F8FA] font-bold text-xs shrink-0">
+              <div className="w-7 h-7 rounded-md bg-[#611609] border border-[#8C2B1C] flex items-center justify-center text-[#F6F0E9] font-bold text-xs shrink-0">
                 CV
               </div>
               {!isCollapsed && (
                 <div className="text-left overflow-hidden">
-                  <div className="text-xs font-bold text-[#E6EDF7] truncate">
+                  <div className="text-xs font-bold text-[#ECE2D2] truncate">
                     ClearView Workspace
                   </div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate">
+                  <div className="text-[10px] text-[#9E8B80] truncate">
                     Manufacturing Operations
                   </div>
                 </div>
               )}
             </div>
-            {!isCollapsed && <ChevronDown className="w-4 h-4 text-[#7A8BA8] shrink-0" />}
+            {!isCollapsed && <ChevronDown className="w-4 h-4 text-[#9E8B80] shrink-0" />}
           </div>
         </div>
 
@@ -84,20 +84,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setActiveTab('overview')}
             className={`w-full flex items-center text-left transition-all rounded-lg relative py-2.5 px-3 focus-ring group ${
               activeTab === 'overview'
-                ? 'bg-[#16223A] text-white font-medium shadow-sm'
-                : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
+                ? 'bg-[#1C0804] text-[#ECE2D2] font-semibold shadow-sm border border-[#2E120B]'
+                : 'text-[#9E8B80] hover:bg-[#1C0804]/70 hover:text-[#ECE2D2]'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
             title={isCollapsed ? 'Dashboard' : undefined}
           >
             {activeTab === 'overview' && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#60A5FA] rounded-r" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#611609] rounded-r" />
             )}
             <div className="flex items-center gap-3 overflow-hidden">
-              <LayoutDashboard className={`w-5 h-5 shrink-0 ${activeTab === 'overview' ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
+              <LayoutDashboard className={`w-5 h-5 shrink-0 ${activeTab === 'overview' ? 'text-[#611609]' : 'text-[#8C786E] group-hover:text-[#ECE2D2]'}`} />
               {!isCollapsed && (
                 <div className="truncate">
                   <div className="text-xs font-semibold leading-none">Dashboard</div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">Overview & key alerts</div>
+                  <div className="text-[10px] text-[#9E8B80] truncate mt-1 leading-none">Overview & key alerts</div>
                 </div>
               )}
             </div>
@@ -118,22 +118,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }}
               className={`w-full flex items-center justify-between text-left transition-all rounded-lg py-2.5 px-3 focus-ring group ${
                 isOpsActive && !isOpsExpanded
-                  ? 'bg-[#16223A] text-white font-medium'
-                  : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
+                  ? 'bg-[#1C0804] text-[#ECE2D2] font-semibold border border-[#2E120B]'
+                  : 'text-[#9E8B80] hover:bg-[#1C0804]/70 hover:text-[#ECE2D2]'
               } ${isCollapsed ? 'justify-center px-0' : ''}`}
               title={isCollapsed ? 'Operations' : undefined}
             >
               <div className="flex items-center gap-3 overflow-hidden">
-                <Workflow className={`w-5 h-5 shrink-0 ${isOpsActive ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
+                <Workflow className={`w-5 h-5 shrink-0 ${isOpsActive ? 'text-[#611609]' : 'text-[#8C786E] group-hover:text-[#ECE2D2]'}`} />
                 {!isCollapsed && (
                   <div className="truncate">
                     <div className="text-xs font-semibold leading-none">Operations</div>
-                    <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">Supply, inventory & factory</div>
+                    <div className="text-[10px] text-[#9E8B80] truncate mt-1 leading-none">Supply, inventory & factory</div>
                   </div>
                 )}
               </div>
               {!isCollapsed && (
-                <div className="text-[#7A8BA8]">
+                <div className="text-[#9E8B80]">
                   {isOpsExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
                 </div>
               )}
@@ -141,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* Sub-items */}
             {!isCollapsed && isOpsExpanded && (
-              <div className="pl-7 pr-1 space-y-0.5 border-l border-[#24324D] ml-5 py-1">
+              <div className="pl-7 pr-1 space-y-0.5 border-l border-[#2E120B] ml-5 py-1">
                 {opsSubItems.map((sub) => {
                   const SubIcon = sub.icon;
                   const isSubActive = activeTab === sub.id;
@@ -151,11 +151,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onClick={() => setActiveTab(sub.id)}
                       className={`w-full flex items-center gap-2.5 text-left py-1.5 px-2.5 rounded-md text-xs transition-colors ${
                         isSubActive
-                          ? 'bg-[#2563EB]/20 text-[#60A5FA] font-medium'
-                          : 'text-[#7A8BA8] hover:text-[#E6EDF7] hover:bg-[#16223A]/40'
+                          ? 'bg-[#611609]/25 text-[#ECE2D2] font-medium border border-[#611609]/40'
+                          : 'text-[#9E8B80] hover:text-[#ECE2D2] hover:bg-[#1C0804]/60'
                       }`}
                     >
-                      <SubIcon className="w-3.5 h-3.5 shrink-0" />
+                      <SubIcon className={`w-3.5 h-3.5 shrink-0 ${isSubActive ? 'text-[#611609]' : 'text-[#8C786E]'}`} />
                       <span className="truncate">{sub.label}</span>
                     </button>
                   );
@@ -169,25 +169,25 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setActiveTab('intelligence')}
             className={`w-full flex items-center text-left transition-all rounded-lg relative py-2.5 px-3 focus-ring group ${
               activeTab === 'intelligence'
-                ? 'bg-[#16223A] text-white font-medium shadow-sm'
-                : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
+                ? 'bg-[#1C0804] text-[#ECE2D2] font-semibold shadow-sm border border-[#2E120B]'
+                : 'text-[#9E8B80] hover:bg-[#1C0804]/70 hover:text-[#ECE2D2]'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
             title={isCollapsed ? 'Intelligence' : undefined}
           >
             {activeTab === 'intelligence' && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#60A5FA] rounded-r" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#611609] rounded-r" />
             )}
             <div className="flex items-center gap-3 overflow-hidden">
-              <Radar className={`w-5 h-5 shrink-0 ${activeTab === 'intelligence' ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
+              <Radar className={`w-5 h-5 shrink-0 ${activeTab === 'intelligence' ? 'text-[#611609]' : 'text-[#8C786E] group-hover:text-[#ECE2D2]'}`} />
               {!isCollapsed && (
                 <div className="truncate">
                   <div className="text-xs font-semibold leading-none flex items-center gap-2">
                     <span>Intelligence</span>
-                    <span className="text-[9px] px-1.5 py-0.2 rounded-full border font-mono bg-[#2563EB]/20 text-[#60A5FA] border-[#2563EB]/30">
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-full border font-mono bg-[#611609]/25 text-[#ECE2D2] border-[#611609]/40">
                       2 new
                     </span>
                   </div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">External disruption feeds</div>
+                  <div className="text-[10px] text-[#9E8B80] truncate mt-1 leading-none">External disruption feeds</div>
                 </div>
               )}
             </div>
@@ -198,22 +198,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setActiveTab('impact-recommendations')}
             className={`w-full flex items-center text-left transition-all rounded-lg relative py-2.5 px-3 focus-ring group ${
               activeTab === 'impact-recommendations' || activeTab === 'decision-history'
-                ? 'bg-[#16223A] text-white font-medium shadow-sm'
-                : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
+                ? 'bg-[#1C0804] text-[#ECE2D2] font-semibold shadow-sm border border-[#2E120B]'
+                : 'text-[#9E8B80] hover:bg-[#1C0804]/70 hover:text-[#ECE2D2]'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
             title={isCollapsed ? 'Decisions & Recommendations' : undefined}
           >
             {(activeTab === 'impact-recommendations' || activeTab === 'decision-history') && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#60A5FA] rounded-r" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#611609] rounded-r" />
             )}
             <div className="flex items-center gap-3 overflow-hidden">
-              <Lightbulb className={`w-5 h-5 shrink-0 ${activeTab === 'impact-recommendations' ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
+              <Lightbulb className={`w-5 h-5 shrink-0 ${activeTab === 'impact-recommendations' ? 'text-[#611609]' : 'text-[#8C786E] group-hover:text-[#ECE2D2]'}`} />
               {!isCollapsed && (
                 <div className="truncate">
                   <div className="text-xs font-semibold leading-none flex items-center gap-2">
                     <span>Decisions & Recommendations</span>
                   </div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">Trade-offs, options & audit</div>
+                  <div className="text-[10px] text-[#9E8B80] truncate mt-1 leading-none">Trade-offs, options & audit</div>
                 </div>
               )}
             </div>
@@ -224,20 +224,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setActiveTab('reports-finance')}
             className={`w-full flex items-center text-left transition-all rounded-lg relative py-2.5 px-3 focus-ring group ${
               activeTab === 'reports-finance'
-                ? 'bg-[#16223A] text-white font-medium shadow-sm'
-                : 'text-[#9FB0C9] hover:bg-[#16223A]/50 hover:text-[#E6EDF7]'
+                ? 'bg-[#1C0804] text-[#ECE2D2] font-semibold shadow-sm border border-[#2E120B]'
+                : 'text-[#9E8B80] hover:bg-[#1C0804]/70 hover:text-[#ECE2D2]'
             } ${isCollapsed ? 'justify-center px-0' : ''}`}
             title={isCollapsed ? 'Reports & Finance' : undefined}
           >
             {activeTab === 'reports-finance' && (
-              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#60A5FA] rounded-r" />
+              <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#611609] rounded-r" />
             )}
             <div className="flex items-center gap-3 overflow-hidden">
-              <BarChart3 className={`w-5 h-5 shrink-0 ${activeTab === 'reports-finance' ? 'text-[#60A5FA]' : 'text-[#7A8BA8] group-hover:text-[#9FB0C9]'}`} />
+              <BarChart3 className={`w-5 h-5 shrink-0 ${activeTab === 'reports-finance' ? 'text-[#611609]' : 'text-[#8C786E] group-hover:text-[#ECE2D2]'}`} />
               {!isCollapsed && (
                 <div className="truncate">
                   <div className="text-xs font-semibold leading-none">Reports & Finance</div>
-                  <div className="text-[10px] text-[#7A8BA8] truncate mt-1 leading-none">Procurement spend & cash floor</div>
+                  <div className="text-[10px] text-[#9E8B80] truncate mt-1 leading-none">Procurement spend & cash floor</div>
                 </div>
               )}
             </div>
@@ -247,47 +247,47 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Area: Settings Gear Icon & Status / Collapse */}
-      <div className="p-2 border-t border-[#24324D] space-y-2">
+      <div className="p-2 border-t border-[#2E120B] space-y-2">
         
         {/* Settings as a small gear icon button at the bottom */}
         <button
           onClick={() => setActiveTab('privacy-settings')}
           className={`w-full flex items-center rounded-lg p-2 transition-colors ${
             activeTab === 'privacy-settings'
-              ? 'bg-[#16223A] text-[#60A5FA] font-medium'
-              : 'text-[#7A8BA8] hover:text-[#E6EDF7] hover:bg-[#16223A]/60'
+              ? 'bg-[#1C0804] text-[#611609] font-medium border border-[#2E120B]'
+              : 'text-[#9E8B80] hover:text-[#ECE2D2] hover:bg-[#1C0804]/60'
           } ${isCollapsed ? 'justify-center' : 'justify-between'}`}
           title="Settings & Privacy Boundary"
         >
           <div className="flex items-center gap-2.5">
-            <Settings className="w-4 h-4 shrink-0 text-[#7A8BA8]" />
+            <Settings className="w-4 h-4 shrink-0 text-[#9E8B80]" />
             {!isCollapsed && <span className="text-xs">Settings & Privacy</span>}
           </div>
-          {!isCollapsed && <span className="text-[10px] font-mono text-[#7A8BA8]">v2.4</span>}
+          {!isCollapsed && <span className="text-[10px] font-mono text-[#9E8B80]">v2.4</span>}
         </button>
 
         {!isCollapsed && (
-          <div className="p-2.5 rounded-lg bg-[#0B1220] border border-[#24324D] space-y-2">
+          <div className="p-2.5 rounded-lg bg-[#1C0804] border border-[#2E120B] space-y-2">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="flex items-center gap-1.5 text-[#22C55E] font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+              <span className="flex items-center gap-1.5 text-[#1E5E3A] font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#1E5E3A] animate-pulse" />
                 Local Twin: In-Memory
               </span>
-              <Wifi className="w-3.5 h-3.5 text-[#22C55E]" />
+              <Wifi className="w-3.5 h-3.5 text-[#1E5E3A]" />
             </div>
 
-            <div className="flex items-center justify-between pt-1 border-t border-[#24324D]/60 text-[11px]">
-              <span className="text-[#7A8BA8]">Language:</span>
+            <div className="flex items-center justify-between pt-1 border-t border-[#2E120B] text-[11px]">
+              <span className="text-[#9E8B80]">Language:</span>
               <div className="flex gap-1 text-[10px] font-mono">
                 <button
                   onClick={() => setLanguage('en')}
-                  className={`px-1.5 py-0.5 rounded ${language === 'en' ? 'bg-[#2563EB] text-white' : 'text-[#7A8BA8]'}`}
+                  className={`px-1.5 py-0.5 rounded ${language === 'en' ? 'bg-[#611609] text-white' : 'text-[#9E8B80]'}`}
                 >
                   EN
                 </button>
                 <button
                   onClick={() => setLanguage('hi')}
-                  className={`px-1.5 py-0.5 rounded ${language === 'hi' ? 'bg-[#2563EB] text-white' : 'text-[#7A8BA8]'}`}
+                  className={`px-1.5 py-0.5 rounded ${language === 'hi' ? 'bg-[#611609] text-white' : 'text-[#9E8B80]'}`}
                 >
                   हिंदी
                 </button>
@@ -299,7 +299,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Collapse / Expand Toggle Button */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="w-full py-1.5 flex items-center justify-center text-xs text-[#7A8BA8] hover:text-[#E6EDF7] hover:bg-[#16223A] rounded transition-colors focus-ring"
+          className="w-full py-1.5 flex items-center justify-center text-xs text-[#9E8B80] hover:text-[#ECE2D2] hover:bg-[#1C0804] rounded transition-colors focus-ring"
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}

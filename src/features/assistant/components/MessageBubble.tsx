@@ -14,12 +14,12 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
     return (
       <div className="flex gap-2.5 justify-end">
         <div className="max-w-[85%] sm:max-w-[75%]">
-          <div className="bg-[#2563EB] text-white rounded-2xl rounded-tr-md px-4 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-sm">
+          <div className="bg-[#611609] text-white rounded-2xl rounded-tr-md px-4 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-sm">
             {message.content}
           </div>
         </div>
-        <div className="w-8 h-8 rounded-lg bg-[#213A42] border border-[#67C6C9]/40 flex items-center justify-center shrink-0">
-          <User className="w-4 h-4 text-[#9FB0C9]" />
+        <div className="w-8 h-8 rounded-lg bg-[#ECE2D2] border border-[#611609]/40 flex items-center justify-center shrink-0">
+          <User className="w-4 h-4 text-[#685C54]" />
         </div>
       </div>
     );
@@ -27,22 +27,22 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
 
   return (
     <div className="flex gap-2.5 justify-start">
-      <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 flex items-center justify-center shrink-0">
-        <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+      <div className="w-8 h-8 rounded-lg bg-[#611609]/15 border border-[#611609]/40 flex items-center justify-center shrink-0">
+        <Sparkles className="w-4 h-4 text-[#611609]" />
       </div>
       <div className="max-w-[88%] sm:max-w-[78%] min-w-0">
-        <div className="bg-[#16223A] border border-[#24324D] rounded-2xl rounded-tl-md px-4 py-3">
+        <div className="bg-[#FFFFFF] border border-[#DFD5C6] rounded-2xl rounded-tl-md px-4 py-3">
           {message.isDemoData && <DemoDataBadge className="mb-2" />}
 
-          <p className="text-xs sm:text-sm text-[#E6EDF7] leading-relaxed whitespace-pre-line">
+          <p className="text-xs sm:text-sm text-[#110300] leading-relaxed whitespace-pre-line">
             {message.content}
           </p>
 
           {message.bullets?.length ? (
-            <ul className="mt-2.5 space-y-1.5 border-t border-[#24324D]/70 pt-2.5">
+            <ul className="mt-2.5 space-y-1.5 border-t border-[#DFD5C6]/70 pt-2.5">
               {message.bullets.map((bullet, index) => (
-                <li key={index} className="flex gap-2 text-[11px] sm:text-xs text-[#9FB0C9] leading-relaxed">
-                  <span className="mt-1.5 w-1 h-1 rounded-full bg-[#60A5FA] shrink-0" />
+                <li key={index} className="flex gap-2 text-[11px] sm:text-xs text-[#685C54] leading-relaxed">
+                  <span className="mt-1.5 w-1 h-1 rounded-full bg-[#611609] shrink-0" />
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -50,7 +50,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
           ) : null}
 
           {message.dataNotice && (
-            <p className="mt-2.5 pt-2 border-t border-dashed border-[#24324D] text-[10px] leading-relaxed text-[#7A8BA8]">
+            <p className="mt-2.5 pt-2 border-t border-dashed border-[#DFD5C6] text-[10px] leading-relaxed text-[#685C54]">
               {message.dataNotice}
             </p>
           )}

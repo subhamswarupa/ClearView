@@ -237,19 +237,19 @@ export const AppShellModal: React.FC<AppShellModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#080F12] flex flex-col overflow-hidden animate-fadeIn">
+    <div className="fixed inset-0 z-50 bg-[#F6F0E9] flex flex-col overflow-hidden animate-fadeIn">
       
       {/* Top Demo Banner & Return to Landing Button */}
-      <div className="bg-[#0D1A1F] border-b border-[#1E3238] px-4 py-2 flex items-center justify-between text-xs text-[#9FB0C9]">
+      <div className="bg-[#ECE2D2] border-b border-[#DFD5C6] px-4 py-2 flex items-center justify-between text-xs text-[#685C54]">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#5BB8BC] animate-pulse" />
-          <span className="font-semibold text-[#E6EDF7]">ClearView Operational Runtime</span>
-          <span className="text-[#7A8BA8]">· Enterprise Decision Intelligence (Connected Excel Ingestion Active)</span>
+          <span className="w-2 h-2 rounded-full bg-[#611609] animate-pulse" />
+          <span className="font-semibold text-[#110300]">ClearView Operational Runtime</span>
+          <span className="text-[#685C54]">· Enterprise Decision Intelligence (Connected Excel Ingestion Active)</span>
         </div>
 
         <button
           onClick={onClose}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-btn bg-[#111A2E] hover:bg-[#1E3238] text-[#E6EDF7] border border-[#24324D] text-xs font-medium transition-colors focus-ring"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-btn bg-white hover:bg-[#F6F0E9] text-[#110300] border border-[#DFD5C6] text-xs font-semibold transition-colors focus-ring cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Exit Workspace</span>
@@ -268,7 +268,7 @@ export const AppShellModal: React.FC<AppShellModalProps> = ({
         />
 
         {/* Center Main Stage */}
-        <div className="flex-1 flex flex-col overflow-hidden bg-[#080F12]">
+        <div className="flex-1 flex flex-col overflow-hidden bg-[#F6F0E9]">
           
           {/* Top Bar */}
           <Topbar

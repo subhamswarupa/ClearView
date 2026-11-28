@@ -664,36 +664,36 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] font-sans selection:bg-[#111827] selection:text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F6F0E9] text-[#110300] font-sans selection:bg-[#611609] selection:text-white flex flex-col justify-between">
       
       {/* ── Top Header: Clean, Minimal Navigation ── */}
-      <header className="border-b border-[#E5E7EB] bg-white/95 sticky top-0 z-50">
+      <header className="border-b border-[#DFD5C6] bg-[#F6F0E9]/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           
           {/* Logo & Branding */}
           <div className="flex items-center gap-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="1" width="22" height="22" rx="4" stroke="#111827" strokeWidth="2" />
-              <path d="M7 12L10.5 8.5L14 12L10.5 15.5L7 12Z" fill="#111827" stroke="#111827" strokeWidth="1.2" />
-              <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="#111827" fillOpacity="0.25" stroke="#111827" strokeWidth="1" />
+              <rect x="1" y="1" width="22" height="22" rx="4" stroke="#110300" strokeWidth="2" />
+              <path d="M7 12L10.5 8.5L14 12L10.5 15.5L7 12Z" fill="#110300" stroke="#110300" strokeWidth="1.2" />
+              <path d="M13 12L16.5 8.5L20 12L16.5 15.5L13 12Z" fill="#611609" fillOpacity="0.4" stroke="#611609" strokeWidth="1" />
             </svg>
-            <span className="font-bold text-lg tracking-tight text-[#111827]">ClearView</span>
-            <span className="text-xs font-semibold text-[#6B7280] hidden sm:inline ml-1 font-mono">
+            <span className="font-bold text-lg tracking-tight text-[#110300]">ClearView</span>
+            <span className="text-xs font-semibold text-[#685C54] hidden sm:inline ml-1 font-mono">
               Manufacturing Intelligence
             </span>
           </div>
 
           {/* Right Navigation */}
-          <div className="flex items-center gap-4 text-xs font-medium text-[#4B5563]">
+          <div className="flex items-center gap-4 text-xs font-medium text-[#685C54]">
             {currentPage > 1 && (
-              <span className="text-[#9CA3AF] hidden sm:inline font-mono">
+              <span className="text-[#8C7F76] hidden sm:inline font-mono">
                 Step {currentPage} of 5
               </span>
             )}
             <button 
               type="button"
               onClick={handleResetForm}
-              className="text-[#6B7280] hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#E5E7EB] hover:border-red-300 hover:bg-red-50/50"
+              className="text-[#685C54] hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#DFD5C6] hover:border-red-300 hover:bg-red-50/50"
               title="Clear all fields and start with a fresh blank registration form"
             >
               <RotateCw className="w-3 h-3" />
@@ -705,7 +705,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 if (onExitToHome) onExitToHome();
                 else setCurrentPage(1);
               }}
-              className="text-[#111827] hover:underline cursor-pointer"
+              className="text-[#110300] hover:underline cursor-pointer"
             >
               Homepage
             </button>
@@ -737,16 +737,16 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     disabled={num > currentPage}
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                       isPast 
-                        ? 'bg-[#111827] text-white cursor-pointer hover:bg-[#374151]' 
+                        ? 'bg-[#110300] text-white cursor-pointer hover:bg-[#685C54]' 
                         : isCurrent
-                        ? 'bg-[#111827] text-white ring-4 ring-[#E5E7EB]'
-                        : 'bg-[#F3F4F6] text-[#9CA3AF] border border-[#E5E7EB] cursor-not-allowed'
+                        ? 'bg-[#110300] text-white ring-4 ring-[#DFD5C6]'
+                        : 'bg-[#ECE2D2] text-[#8C7F76] border border-[#DFD5C6] cursor-not-allowed'
                     }`}
                   >
                     {isPast ? <Check className="w-4 h-4" /> : num}
                   </button>
                   <span className={`text-[11px] font-medium mt-1.5 hidden sm:block text-center ${
-                    isCurrent ? 'text-[#111827] font-semibold' : 'text-[#9CA3AF]'
+                    isCurrent ? 'text-[#110300] font-semibold' : 'text-[#8C7F76]'
                   }`}>
                     {title}
                   </span>
@@ -756,9 +756,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
           </div>
 
           {/* Progress bar line */}
-          <div className="w-full bg-[#E5E7EB] h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[#DFD5C6] h-1.5 rounded-full overflow-hidden">
             <div 
-              className="bg-[#111827] h-full transition-all duration-300"
+              className="bg-[#110300] h-full transition-all duration-300"
               style={{ width: `${(currentPage / 5) * 100}%` }}
             />
           </div>
@@ -771,10 +771,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
           <div className="space-y-6 max-w-xl mx-auto">
             
             <div className="text-center sm:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Tell us about your business.
               </h2>
-              <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
+              <p className="text-xs sm:text-sm text-[#685C54] mt-1.5">
                 Provide basic company details so ClearView can identify matching industry benchmarks.
               </p>
             </div>
@@ -787,11 +787,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             )}
 
             {/* Structured Clean White Card */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
               
               {/* 1. Business Name */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Business Name *
                 </label>
                 <input 
@@ -799,21 +799,21 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. ABC Manufacturing Pvt. Ltd."
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all"
                 />
               </div>
 
               {/* 2. Business Type */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Business Type *
                 </label>
                 <select
                   value={businessType}
                   onChange={(e) => setBusinessType(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all cursor-pointer"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all cursor-pointer"
                 >
-                  <option value="" disabled className="text-[#9CA3AF]">
+                  <option value="" disabled className="text-[#8C7F76]">
                     Select your business type
                   </option>
                   <option value="Discrete Manufacturing & Polymer Extrusion">Discrete Manufacturing & Polymer Extrusion</option>
@@ -827,7 +827,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               {/* 3. Manufacturing Category */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Manufacturing Category *
                 </label>
                 <input 
@@ -835,13 +835,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={manufacturingCategory}
                   onChange={(e) => setManufacturingCategory(e.target.value)}
                   placeholder="e.g. Plastic Pipes & Industrial Products"
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all"
                 />
               </div>
 
               {/* 4. Manufacturing Subtype */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Manufacturing Subtype *
                 </label>
                 <input 
@@ -849,13 +849,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={manufacturingSubtype}
                   onChange={(e) => setManufacturingSubtype(e.target.value)}
                   placeholder="e.g. HDPE Pipe Extrusion"
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all"
                 />
               </div>
 
               {/* 5. Business Location */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Business Location *
                 </label>
                 <input 
@@ -863,13 +863,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={businessLocation}
                   onChange={(e) => setBusinessLocation(e.target.value)}
                   placeholder="e.g. Cuttack Industrial Estate, Odisha, India"
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all"
                 />
               </div>
 
               {/* 6. Website (optional) */}
               <div>
-                <label className="block text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Website (Optional)
                 </label>
                 <input 
@@ -877,18 +877,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                   placeholder="e.g. https://www.example.com"
-                  className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827] transition-all"
+                  className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300] transition-all"
                 />
               </div>
 
             </div>
 
             {/* Back & Continue Buttons */}
-            <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+            <div className="pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentPage(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -897,7 +897,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <button
                 type="button"
                 onClick={handlePage2Continue}
-                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#110300] text-white text-xs sm:text-sm font-semibold hover:bg-[#ECE2D2] shadow-sm transition-all cursor-pointer"
               >
                 Continue
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -914,10 +914,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
           <div className="space-y-6 max-w-xl mx-auto">
             
             <div className="text-center sm:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Tell us about your operations.
               </h2>
-              <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
+              <p className="text-xs sm:text-sm text-[#685C54] mt-1.5">
                 Help us understand your manufacturing facilities, suppliers, lines and product portfolio.
               </p>
             </div>
@@ -930,11 +930,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             )}
 
             {/* Structured Clean White Card */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
               
               {/* 1. Products Manufactured (Full Width) */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Products Manufactured *
                 </label>
                 <textarea 
@@ -942,14 +942,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={productsManufactured}
                   onChange={(e) => setProductsManufactured(e.target.value)}
                   placeholder="e.g. HDPE Pipes, PVC Conduits, Industrial Containers"
-                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  className="w-full p-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                 />
               </div>
 
               {/* 2 & 3. Facilities and Business Size (2-Column Row) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                     Manufacturing Facilities
                   </label>
                   <input 
@@ -959,20 +959,20 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     value={numFacilities === '' ? '' : numFacilities}
                     onChange={(e) => setNumFacilities(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
                     placeholder="Enter number of manufacturing facilities"
-                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                     Business Size
                   </label>
                   <select
                     value={businessSize}
                     onChange={(e) => setBusinessSize(e.target.value)}
-                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#111827] cursor-pointer"
+                    className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] focus:outline-none focus:ring-2 focus:ring-[#110300] cursor-pointer"
                   >
-                    <option value="" disabled className="text-[#9CA3AF]">
+                    <option value="" disabled className="text-[#8C7F76]">
                       Select business size
                     </option>
                     <option value="Small">Small (1–50 employees)</option>
@@ -985,7 +985,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               {/* 4 & 5. Production Lines and Number of Suppliers (2-Column Row) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                     Production Lines
                   </label>
                   <input 
@@ -995,12 +995,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     value={numProductionLines === '' ? '' : numProductionLines}
                     onChange={(e) => setNumProductionLines(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
                     placeholder="Enter number of production lines"
-                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                     Number of Suppliers
                   </label>
                   <input 
@@ -1010,14 +1010,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     value={numSuppliers === '' ? '' : numSuppliers}
                     onChange={(e) => setNumSuppliers(e.target.value === '' ? '' : Math.max(1, Number(e.target.value)))}
                     placeholder="Enter number of suppliers"
-                    className="w-full h-11 px-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                    className="w-full h-11 px-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                   />
                 </div>
               </div>
 
               {/* 6. Major Raw Materials (Full Width) */}
               <div>
-                <label className="block text-xs font-semibold text-[#374151] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Major Raw Materials *
                 </label>
                 <textarea 
@@ -1025,13 +1025,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={majorRawMaterials}
                   onChange={(e) => setMajorRawMaterials(e.target.value)}
                   placeholder="e.g. HDPE Resin, PP Granules, LDPE Granules"
-                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  className="w-full p-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                 />
               </div>
 
               {/* 7. Manufacturing Process (Full Width, Optional) */}
               <div>
-                <label className="block text-xs font-semibold text-[#6B7280] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#685C54] uppercase tracking-wider mb-1.5">
                   Manufacturing Process (Optional)
                 </label>
                 <textarea 
@@ -1039,18 +1039,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   value={manufacturingProcess}
                   onChange={(e) => setManufacturingProcess(e.target.value)}
                   placeholder="Describe your manufacturing process"
-                  className="w-full p-3.5 bg-white border border-[#D1D5DB] rounded-lg text-sm text-[#111827] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#111827]"
+                  className="w-full p-3.5 bg-white border border-[#DFD5C6] rounded-lg text-sm text-[#110300] placeholder-[#8C7F76] focus:outline-none focus:ring-2 focus:ring-[#110300]"
                 />
               </div>
 
             </div>
 
             {/* Back & Continue Buttons */}
-            <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+            <div className="pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentPage(2)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1059,7 +1059,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               <button
                 type="button"
                 onClick={handlePage3Continue}
-                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#110300] text-white text-xs sm:text-sm font-semibold hover:bg-[#ECE2D2] shadow-sm transition-all cursor-pointer"
               >
                 Continue
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1076,10 +1076,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
           <div className="space-y-6 max-w-3xl mx-auto">
             
             <div className="text-center sm:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Connect your operational data.
               </h2>
-              <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
+              <p className="text-xs sm:text-sm text-[#685C54] mt-1.5">
                 Upload your business data in Excel or CSV format. ClearView will automatically parse and map it to your Digital Twin.
               </p>
               <div className="mt-3 p-3 bg-amber-50 border border-amber-200 rounded-lg text-[11px] text-amber-800">
@@ -1090,11 +1090,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             </div>
 
             {/* Main Data Upload Container */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
               
               {/* Category Selector Tabs for the 5 Separate Streams */}
               <div>
-                <label className="block text-xs font-bold text-[#111827] uppercase tracking-wider mb-2.5">
+                <label className="block text-xs font-bold text-[#110300] uppercase tracking-wider mb-2.5">
                   Select Data Stream to Upload:
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -1114,12 +1114,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                         }}
                         className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                           isSelected
-                            ? 'bg-[#111827] text-white border-[#111827] shadow-sm'
-                            : 'bg-white text-[#374151] border-[#E5E7EB] hover:border-[#9CA3AF] hover:bg-[#F9FAFB]'
+                            ? 'bg-[#110300] text-white border-[#110300] shadow-sm'
+                            : 'bg-white text-[#685C54] border-[#DFD5C6] hover:border-[#8C7F76] hover:bg-[#F6F0E9]'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#6B7280]'}`} />
+                          <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-[#685C54]'}`} />
                           {countForType > 0 && (
                             <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
                               isSelected ? 'bg-white/20 text-white' : 'bg-emerald-100 text-emerald-800'
@@ -1136,10 +1136,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
 
               {/* Requirement Hint Box */}
-              <div className="p-3.5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] text-xs text-[#4B5563] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="p-3.5 bg-[#F6F0E9] rounded-xl border border-[#DFD5C6] text-xs text-[#685C54] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="font-semibold text-[#111827]">Required Columns for {selectedDatasetType}: </span>
-                  <span className="font-mono text-[11px] text-[#6B7280] block sm:inline mt-0.5">
+                  <span className="font-semibold text-[#110300]">Required Columns for {selectedDatasetType}: </span>
+                  <span className="font-mono text-[11px] text-[#685C54] block sm:inline mt-0.5">
                     {DATASET_REQUIREMENTS[selectedDatasetType].exampleFormat}
                   </span>
                 </div>
@@ -1165,8 +1165,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 }}
                 className={`p-8 border-2 border-dashed rounded-xl text-center transition-all cursor-pointer ${
                   isDragOver 
-                    ? 'border-[#111827] bg-[#F3F4F6]' 
-                    : 'border-[#D1D5DB] hover:border-[#111827] bg-[#FAFAFA]'
+                    ? 'border-[#110300] bg-[#ECE2D2]' 
+                    : 'border-[#DFD5C6] hover:border-[#110300] bg-[#FAFAFA]'
                 }`}
                 onClick={() => fileInputRef.current?.click()}
               >
@@ -1182,14 +1182,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   className="hidden"
                 />
 
-                <div className="w-12 h-12 rounded-full bg-white border border-[#E5E7EB] mx-auto flex items-center justify-center text-[#111827] mb-3 shadow-sm">
+                <div className="w-12 h-12 rounded-full bg-white border border-[#DFD5C6] mx-auto flex items-center justify-center text-[#110300] mb-3 shadow-sm">
                   {isParsing ? <RotateCw className="w-5 h-5 animate-spin" /> : <UploadCloud className="w-6 h-6" />}
                 </div>
 
-                <div className="text-sm font-bold text-[#111827]">
+                <div className="text-sm font-bold text-[#110300]">
                   {currentFile ? currentFile.name : `Click to upload ${selectedDatasetType} file`}
                 </div>
-                <p className="text-xs text-[#6B7280] mt-1">
+                <p className="text-xs text-[#685C54] mt-1">
                   Drag and drop Excel (.xlsx, .xls) or CSV (.csv) here
                 </p>
               </div>
@@ -1203,13 +1203,13 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               {/* Parsing & Column Mapping Review */}
               {currentFile && sheetRows.length > 0 && (
-                <div className="p-4 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+                <div className="p-4 bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#DFD5C6]">
                     <div>
-                      <span className="font-bold text-xs text-[#111827] block">
+                      <span className="font-bold text-xs text-[#110300] block">
                         File Parsed: {sheetRows.length} rows detected
                       </span>
-                      <span className="text-[11px] text-[#6B7280]">
+                      <span className="text-[11px] text-[#685C54]">
                         Verify column mapping below before confirming import.
                       </span>
                     </div>
@@ -1226,18 +1226,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
                   {/* Mapping table */}
                   <div className="space-y-2">
-                    <div className="text-[11px] font-semibold text-[#374151] uppercase tracking-wider">
+                    <div className="text-[11px] font-semibold text-[#685C54] uppercase tracking-wider">
                       Column Mappings:
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       {columnMappings.map((m, idx) => (
-                        <div key={idx} className="p-2 bg-white rounded border border-[#E5E7EB] flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] text-[#111827] truncate">{m.excelColumn}</span>
-                          <span className="text-[#9CA3AF]">→</span>
+                        <div key={idx} className="p-2 bg-white rounded border border-[#DFD5C6] flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] text-[#110300] truncate">{m.excelColumn}</span>
+                          <span className="text-[#8C7F76]">→</span>
                           <select
                             value={m.mappedField}
                             onChange={(e) => handleMappingChange(m.excelColumn, e.target.value)}
-                            className="text-xs bg-[#F9FAFB] border border-[#D1D5DB] rounded px-2 py-1 text-[#111827]"
+                            className="text-xs bg-[#F6F0E9] border border-[#DFD5C6] rounded px-2 py-1 text-[#110300]"
                           >
                             <option value="">(Unmapped)</option>
                             {DATASET_REQUIREMENTS[selectedDatasetType].requiredFields.map(f => (
@@ -1254,18 +1254,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               )}
 
               {/* Status of All 5 Data Streams */}
-              <div className="space-y-3 pt-4 border-t border-[#E5E7EB]">
+              <div className="space-y-3 pt-4 border-t border-[#DFD5C6]">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                  <span className="text-xs font-bold text-[#110300] uppercase tracking-wider">
                     Connected Datasets ({uploadedDatasets.length}):
                   </span>
-                  <span className="text-[11px] text-[#6B7280]">
+                  <span className="text-[11px] text-[#685C54]">
                     Staged for review — not written to PostgreSQL in this phase
                   </span>
                 </div>
 
                 {uploadedDatasets.length === 0 ? (
-                  <div className="p-4 bg-[#F9FAFB] border border-dashed border-[#D1D5DB] rounded-xl text-center text-xs text-[#6B7280]">
+                  <div className="p-4 bg-[#F6F0E9] border border-dashed border-[#DFD5C6] rounded-xl text-center text-xs text-[#685C54]">
                     No datasets connected yet. Select a category above to upload your Excel or CSV files.
                   </div>
                 ) : (
@@ -1273,15 +1273,15 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     {uploadedDatasets.map((ds) => (
                       <div 
                         key={ds.id} 
-                        className="p-3 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl flex items-center justify-between text-xs"
+                        className="p-3 bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl flex items-center justify-between text-xs"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-white border border-[#D1D5DB] flex items-center justify-center text-teal-700 font-bold">
+                          <div className="w-8 h-8 rounded-lg bg-white border border-[#DFD5C6] flex items-center justify-center text-teal-700 font-bold">
                             <FileCheck className="w-4 h-4" />
                           </div>
                           <div>
-                            <span className="font-bold text-[#111827] block">{ds.datasetType}</span>
-                            <span className="text-[11px] text-[#6B7280] font-mono">
+                            <span className="font-bold text-[#110300] block">{ds.datasetType}</span>
+                            <span className="text-[11px] text-[#685C54] font-mono">
                               {ds.fileName} · {ds.totalRecords} records ({ds.fileSize})
                             </span>
                           </div>
@@ -1294,7 +1294,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                           <button
                             type="button"
                             onClick={() => setUploadedDatasets(uploadedDatasets.filter(d => d.id !== ds.id))}
-                            className="text-[#9CA3AF] hover:text-red-600 p-1 cursor-pointer"
+                            className="text-[#8C7F76] hover:text-red-600 p-1 cursor-pointer"
                             title="Remove dataset"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1309,11 +1309,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
             </div>
 
             {/* Back & Continue Buttons */}
-            <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+            <div className="pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentPage(3)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1326,7 +1326,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     setCurrentPage(5);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-xs font-medium text-[#6B7280] hover:text-[#111827] px-3 py-2 cursor-pointer"
+                  className="text-xs font-medium text-[#685C54] hover:text-[#110300] px-3 py-2 cursor-pointer"
                 >
                   Skip for Now
                 </button>
@@ -1337,7 +1337,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                     setCurrentPage(5);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#111827] text-white text-xs sm:text-sm font-semibold hover:bg-[#1F2937] shadow-sm transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-2.5 rounded-lg bg-[#110300] text-white text-xs sm:text-sm font-semibold hover:bg-[#ECE2D2] shadow-sm transition-all cursor-pointer"
                 >
                   Continue to Review
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1355,18 +1355,18 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
           <div className="space-y-6 max-w-3xl mx-auto">
             
             <div className="text-center sm:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#110300]">
                 Review your business profile.
               </h2>
-              <p className="text-xs sm:text-sm text-[#4B5563] mt-1.5">
+              <p className="text-xs sm:text-sm text-[#685C54] mt-1.5">
                 Review your business details and interactive digital twin before launching your workspace.
               </p>
             </div>
 
             {/* SECTION 1 — BUSINESS INFORMATION */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DFD5C6]">
+                <h3 className="text-xs font-bold text-[#110300] uppercase tracking-wider">
                   1 · Business Information
                 </h3>
                 <button 
@@ -1384,53 +1384,53 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Business Name</span>
-                  <span className="font-semibold text-[#111827] text-sm">
-                    {businessName || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Business Name</span>
+                  <span className="font-semibold text-[#110300] text-sm">
+                    {businessName || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Business Type</span>
-                  <span className="font-semibold text-[#111827]">
-                    {businessType || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Business Type</span>
+                  <span className="font-semibold text-[#110300]">
+                    {businessType || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Manufacturing Category</span>
-                  <span className="font-semibold text-[#111827]">
-                    {manufacturingCategory || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Manufacturing Category</span>
+                  <span className="font-semibold text-[#110300]">
+                    {manufacturingCategory || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Manufacturing Subtype</span>
-                  <span className="font-semibold text-[#111827]">
-                    {manufacturingSubtype || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Manufacturing Subtype</span>
+                  <span className="font-semibold text-[#110300]">
+                    {manufacturingSubtype || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Business Location</span>
-                  <span className="font-semibold text-[#111827]">
-                    {businessLocation || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Business Location</span>
+                  <span className="font-semibold text-[#110300]">
+                    {businessLocation || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Website</span>
-                  <span className="font-semibold text-[#111827]">
-                    {website || <span className="text-[#9CA3AF] font-normal italic">Not specified</span>}
+                  <span className="text-[#685C54] block font-medium">Website</span>
+                  <span className="font-semibold text-[#110300]">
+                    {website || <span className="text-[#8C7F76] font-normal italic">Not specified</span>}
                   </span>
                 </div>
               </div>
             </div>
 
             {/* SECTION 2 — BUSINESS OPERATIONS */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DFD5C6]">
+                <h3 className="text-xs font-bold text-[#110300] uppercase tracking-wider">
                   2 · Operations
                 </h3>
                 <button 
@@ -1448,59 +1448,59 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Products Manufactured</span>
-                  <span className="font-semibold text-[#111827]">
-                    {productsManufactured || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Products Manufactured</span>
+                  <span className="font-semibold text-[#110300]">
+                    {productsManufactured || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block font-medium">Facilities</span>
-                    <span className="font-bold text-sm text-[#111827]">
-                      {numFacilities !== '' ? numFacilities : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                  <div className="p-2.5 bg-[#F6F0E9] rounded-lg border border-[#DFD5C6]">
+                    <span className="text-[#685C54] text-[10px] block font-medium">Facilities</span>
+                    <span className="font-bold text-sm text-[#110300]">
+                      {numFacilities !== '' ? numFacilities : <span className="text-xs text-[#8C7F76] font-normal">None</span>}
                     </span>
                   </div>
-                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block font-medium">Size</span>
-                    <span className="font-bold text-sm text-[#111827]">
-                      {businessSize || <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                  <div className="p-2.5 bg-[#F6F0E9] rounded-lg border border-[#DFD5C6]">
+                    <span className="text-[#685C54] text-[10px] block font-medium">Size</span>
+                    <span className="font-bold text-sm text-[#110300]">
+                      {businessSize || <span className="text-xs text-[#8C7F76] font-normal">None</span>}
                     </span>
                   </div>
-                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block font-medium">Production Lines</span>
-                    <span className="font-bold text-sm text-[#111827]">
-                      {numProductionLines !== '' ? numProductionLines : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                  <div className="p-2.5 bg-[#F6F0E9] rounded-lg border border-[#DFD5C6]">
+                    <span className="text-[#685C54] text-[10px] block font-medium">Production Lines</span>
+                    <span className="font-bold text-sm text-[#110300]">
+                      {numProductionLines !== '' ? numProductionLines : <span className="text-xs text-[#8C7F76] font-normal">None</span>}
                     </span>
                   </div>
-                  <div className="p-2.5 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB]">
-                    <span className="text-[#6B7280] text-[10px] block font-medium">Suppliers</span>
-                    <span className="font-bold text-sm text-[#111827]">
-                      {numSuppliers !== '' ? numSuppliers : <span className="text-xs text-[#9CA3AF] font-normal">None</span>}
+                  <div className="p-2.5 bg-[#F6F0E9] rounded-lg border border-[#DFD5C6]">
+                    <span className="text-[#685C54] text-[10px] block font-medium">Suppliers</span>
+                    <span className="font-bold text-sm text-[#110300]">
+                      {numSuppliers !== '' ? numSuppliers : <span className="text-xs text-[#8C7F76] font-normal">None</span>}
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[#6B7280] block font-medium">Major Raw Materials</span>
-                  <span className="font-semibold text-[#111827]">
-                    {majorRawMaterials || <span className="text-[#9CA3AF] font-normal italic">Not configured</span>}
+                  <span className="text-[#685C54] block font-medium">Major Raw Materials</span>
+                  <span className="font-semibold text-[#110300]">
+                    {majorRawMaterials || <span className="text-[#8C7F76] font-normal italic">Not configured</span>}
                   </span>
                 </div>
 
                 {manufacturingProcess && (
                   <div>
-                    <span className="text-[#6B7280] block font-medium">Manufacturing Process</span>
-                    <span className="text-[#4B5563]">{manufacturingProcess}</span>
+                    <span className="text-[#685C54] block font-medium">Manufacturing Process</span>
+                    <span className="text-[#685C54]">{manufacturingProcess}</span>
                   </div>
                 )}
               </div>
             </div>
 
             {/* SECTION 3 — UPLOADED DATA */}
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
-                <h3 className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+            <div className="bg-white border border-[#DFD5C6] rounded-2xl p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DFD5C6]">
+                <h3 className="text-xs font-bold text-[#110300] uppercase tracking-wider">
                   3 · Uploaded Data ({uploadedDatasets.length})
                 </h3>
                 <button 
@@ -1517,16 +1517,16 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
 
               {uploadedDatasets.length === 0 ? (
-                <div className="p-3.5 bg-[#F9FAFB] rounded-xl text-xs text-[#6B7280] border border-dashed border-[#D1D5DB]">
+                <div className="p-3.5 bg-[#F6F0E9] rounded-xl text-xs text-[#685C54] border border-dashed border-[#DFD5C6]">
                   No operational datasets uploaded yet. You can import Excel/CSV files anytime inside the workspace.
                 </div>
               ) : (
                 <div className="space-y-2">
                   {uploadedDatasets.map((ds) => (
-                    <div key={ds.id} className="p-3 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl flex items-center justify-between text-xs">
+                    <div key={ds.id} className="p-3 bg-[#F6F0E9] border border-[#DFD5C6] rounded-xl flex items-center justify-between text-xs">
                       <div>
-                        <span className="font-bold text-[#111827] block">{ds.datasetType}</span>
-                        <span className="text-[11px] text-[#6B7280] font-mono">
+                        <span className="font-bold text-[#110300] block">{ds.datasetType}</span>
+                        <span className="text-[11px] text-[#685C54] font-mono">
                           {ds.fileName} · {ds.totalRecords} records ({ds.validRecords} verified)
                         </span>
                       </div>
@@ -1575,7 +1575,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
               </div>
             )}
 
-            <div className="pt-6 border-t border-[#E5E7EB] flex items-center justify-between">
+            <div className="pt-6 border-t border-[#DFD5C6] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => {
@@ -1583,7 +1583,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#D1D5DB] text-xs font-semibold text-[#374151] hover:bg-[#F9FAFB] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#DFD5C6] text-xs font-semibold text-[#685C54] hover:bg-[#F6F0E9] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back
@@ -1593,7 +1593,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
                 type="button"
                 onClick={handleFinalCreateWorkspace}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#111827] hover:bg-[#374151] text-white text-sm font-bold shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-[#110300] hover:bg-[#611609] text-white text-sm font-bold shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -1612,7 +1612,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, onEx
       </main>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-[#E5E7EB] py-4 bg-white text-center text-xs text-[#9CA3AF]">
+      <footer className="border-t border-[#DFD5C6] py-4 bg-[#F6F0E9] text-center text-xs text-[#8C7F76]">
         ClearView Manufacturing Intelligence Platform · Confidential & Proprietary
       </footer>
 

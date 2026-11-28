@@ -15,42 +15,42 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseClasses = "inline-flex items-center justify-center font-medium transition-all duration-200 select-none text-sm min-h-[44px] px-5 py-2.5 rounded-btn focus-ring";
+  const baseClasses = "inline-flex items-center justify-center font-semibold transition-all duration-200 select-none text-xs min-h-[38px] px-4 py-2 rounded-btn focus-ring cursor-pointer";
 
   let variantClasses = "";
   let iconElement: React.ReactNode = null;
 
   switch (variant) {
     case 'primary':
-      variantClasses = "bg-[#79A8A6] hover:bg-[#67C6C9] text-[#060D0F] font-semibold hover:-translate-y-0.5 active:translate-y-0 shadow-sm";
+      variantClasses = "bg-[#110300] hover:bg-[#611609] text-white hover:-translate-y-0.5 active:translate-y-0 shadow-sm";
       if (icon === 'arrow') {
-        iconElement = <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5" />;
+        iconElement = <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5" />;
       }
       break;
 
     case 'secondary':
-      variantClasses = "bg-transparent border border-[#213A42] hover:bg-[#213A42]/60 text-[#F1F8FA] hover:border-[#79A8A6]/60";
+      variantClasses = "bg-white border border-[#DFD5C6] hover:bg-[#ECE2D2] text-[#110300] hover:border-[#8C7F76] shadow-2xs";
       if (icon === 'play') {
-        iconElement = <PlayCircle className="w-4 h-4 mr-2 text-[#67C6C9]" />;
+        iconElement = <PlayCircle className="w-3.5 h-3.5 mr-1.5 text-[#611609]" />;
       }
       break;
 
     case 'light':
-      variantClasses = "bg-[#060D0F] hover:bg-[#213A42] text-[#F1F8FA] font-semibold hover:-translate-y-0.5";
+      variantClasses = "bg-[#ECE2D2] hover:bg-[#DFD5C6] text-[#110300] font-semibold hover:-translate-y-0.5";
       if (icon === 'arrow') {
-        iconElement = <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5" />;
+        iconElement = <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5" />;
       }
       break;
 
     case 'ai':
-      variantClasses = "bg-transparent border border-[#67C6C9]/50 hover:bg-[#67C6C9]/10 text-[#67C6C9] hover:border-[#67C6C9]";
+      variantClasses = "bg-white border border-[#611609]/40 hover:bg-[#611609]/10 text-[#611609] hover:border-[#611609]";
       if (icon === 'sparkles') {
-        iconElement = <Sparkles className="w-4 h-4 mr-2 text-[#67C6C9]" />;
+        iconElement = <Sparkles className="w-3.5 h-3.5 mr-1.5 text-[#611609]" />;
       }
       break;
 
     case 'tertiary':
-      variantClasses = "bg-transparent text-[#67C6C9] hover:text-[#F1F8FA] p-0 min-h-0 h-auto hover:underline font-medium inline-flex items-center";
+      variantClasses = "bg-transparent text-[#611609] hover:text-[#7D1E0C] p-0 min-h-0 h-auto hover:underline font-semibold inline-flex items-center";
       break;
   }
 
@@ -59,10 +59,8 @@ export const Button: React.FC<ButtonProps> = ({
       className={`group ${baseClasses} ${variantClasses} ${className}`}
       {...props}
     >
-      {variant === 'secondary' && iconElement}
-      {variant === 'ai' && iconElement}
-      <span>{children}</span>
-      {(variant === 'primary' || variant === 'light') && iconElement}
+      {children}
+      {iconElement}
     </button>
   );
 };
