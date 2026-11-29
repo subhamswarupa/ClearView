@@ -6,25 +6,32 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import SessionLocal, init_db
-from .routers import ask, business, core, setup
+from .routers import ask, business, core, news, setup
 from .services import feed
+from .services.intel import runner
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    # Pull the shared feed at start-up (SIG-10). Failure is fine: the last good feed stays.
+    # Pull the shared demo feed at start-up (SIG-10). Failure is fine: the last good feed stays.
     db = SessionLocal()
     try:
         feed.refresh(db)
     finally:
         db.close()
-    yield
+    # Start continuous external ingestion (GDELT, PIB, RBI, World Bank).
+    # Each source has its own interval; the last good articles keep being served if one fails.
+    await runner.ingestor.start()
+    try:
+        yield
+    finally:
+        await runner.ingestor.stop()
 
 
 app = FastAPI(title="ClearView API", version="1.0.0", lifespan=lifespan,
               description="Local API for ClearView. Business data stays on this computer.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","), allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
-for r in (core.router, setup.router, business.router, ask.router):
+for r in (core.router, setup.router, business.router, ask.router, news.router):
     app.include_router(r)

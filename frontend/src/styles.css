@@ -203,6 +203,8 @@ input, textarea, select { font: inherit; color: inherit; }
   border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; white-space: nowrap;
 }
 .chip:hover { border-color: var(--line-2); }
+.chip.on { background: var(--wine-700); color: #fff; border-color: var(--wine-700); }
+.chip.on .muted { color: rgba(255, 255, 255, 0.75); }
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--paper); }
 .seg button { border: 0; background: transparent; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
 .seg button.on { background: var(--wine-700); color: #fff; }

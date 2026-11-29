@@ -276,6 +276,72 @@ class Preference(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class NewsArticle(Base):
+    """One externally collected public article (GDELT or an official RSS feed).
+
+    Three timestamps are kept apart on purpose: the publisher's time
+    (`published_at`, may be unknown), when ClearView first saw it
+    (`first_seen_at`) and when it was last re-fetched (`last_fetched_at`).
+    """
+    __tablename__ = "news_article"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    uid: Mapped[str] = mapped_column(String(64), unique=True)          # canonical-url fingerprint
+    title_hash: Mapped[str] = mapped_column(String(64), index=True)    # content fingerprint (no-url items)
+    source_id: Mapped[str] = mapped_column(String(60), index=True)
+    source_name: Mapped[str] = mapped_column(String(160))
+    source_kind: Mapped[str] = mapped_column(String(20))               # gdelt | rss
+    official: Mapped[bool] = mapped_column(Boolean, default=False)
+    url: Mapped[str] = mapped_column(Text, default="")
+    canonical_url: Mapped[str] = mapped_column(Text, default="", index=True)
+    title: Mapped[str] = mapped_column(Text)
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    language: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    category: Mapped[str] = mapped_column(String(40), index=True)
+    topics: Mapped[list] = mapped_column(JSON, default=list)
+    locations: Mapped[list] = mapped_column(JSON, default=list)
+    commodities: Mapped[list] = mapped_column(JSON, default=list)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    last_fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    origin: Mapped[str] = mapped_column(String(20), default="external")  # external | synthetic_demo
+    meta: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class NewsSource(Base):
+    """Health of each configured source. 'Running' is never used as proof of health."""
+    __tablename__ = "news_source"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(60), unique=True)
+    label: Mapped[str] = mapped_column(String(160))
+    kind: Mapped[str] = mapped_column(String(20))
+    url: Mapped[str] = mapped_column(Text, default="")
+    official: Mapped[bool] = mapped_column(Boolean, default=False)
+    interval_seconds: Mapped[int] = mapped_column(Integer, default=1800)
+    status: Mapped[str] = mapped_column(String(20), default="unknown")  # connected|degraded|unavailable|unknown
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_error: Mapped[str] = mapped_column(Text, default="")
+    consecutive_failures: Mapped[int] = mapped_column(Integer, default=0)
+    articles_collected: Mapped[int] = mapped_column(Integer, default=0)
+    duplicates_skipped: Mapped[int] = mapped_column(Integer, default=0)
+    last_run: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class CommodityPrice(Base):
+    """A periodic reference price (World Bank Pink Sheet). Never a live market price."""
+    __tablename__ = "commodity_price"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    dataset: Mapped[str] = mapped_column(String(60), default="worldbank_pink_sheet")
+    series_code: Mapped[str] = mapped_column(String(40), index=True)
+    series_name: Mapped[str] = mapped_column(String(160))
+    unit: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    currency: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    period: Mapped[str] = mapped_column(String(10))  # YYYY-MM
+    value: Mapped[float] = mapped_column(Float)
+    source_url: Mapped[str] = mapped_column(Text, default="")
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class OutboundLog(Base):
     """Every targeted search proposal, approved or declined (PRV-4, PRV-5)."""
     __tablename__ = "outbound_log"

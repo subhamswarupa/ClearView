@@ -7,7 +7,8 @@ import { useT } from '../i18n.jsx'
 import { Drawer } from './ui.jsx'
 
 const CRUMBS = {
-  '/today': ['group_home', 'nav_today'], '/operations': ['group_ops', 'nav_operations'], '/setup': ['group_ops', 'nav_setup'],
+  '/today': ['group_home', 'nav_today'], '/news': ['group_home', 'nav_news'],
+  '/operations': ['group_ops', 'nav_operations'], '/setup': ['group_ops', 'nav_setup'],
   '/ask': ['group_advice', 'nav_ask'], '/decisions': ['group_advice', 'nav_decisions'], '/settings': ['group_workspace', 'nav_settings'],
 }
 
@@ -53,6 +54,7 @@ export default function Layout({ children, onSignout }) {
         <div className="nav-group">
           <div className="nav-label">{t('group_home')}</div>
           {item('/today', <LayoutDashboard size={17} />, 'nav_today', alerts)}
+          {item('/news', <Newspaper size={17} />, 'nav_news')}
         </div>
         <div className="nav-group">
           <div className="nav-label">{t('group_ops')}</div>

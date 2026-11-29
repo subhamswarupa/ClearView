@@ -25,6 +25,19 @@ class Settings:
     timezone: str = _env("APP_TIMEZONE", "Asia/Kolkata")
     cors_origins: str = _env("CORS_ORIGINS", "http://localhost:5173")
 
+    # --- Market & news intelligence (public external data only) ------------------
+    # The collector fetches public feeds. It never sends business records out.
+    news_enabled: bool = (_env("NEWS_INGEST_ENABLED", "true") or "").lower() in ("1", "true", "yes")
+    news_on_start: bool = (_env("NEWS_INGEST_ON_START", "true") or "").lower() in ("1", "true", "yes")
+    news_gdelt_interval: int = int(_env("NEWS_GDELT_INTERVAL_SECONDS", "900"))       # 15 minutes
+    news_rss_interval: int = int(_env("NEWS_RSS_INTERVAL_SECONDS", "1800"))         # 30 minutes
+    news_dataset_interval: int = int(_env("NEWS_DATASET_INTERVAL_SECONDS", "86400")) # once a day
+    news_http_timeout: float = float(_env("NEWS_HTTP_TIMEOUT_SECONDS", "25"))
+    news_http_retries: int = int(_env("NEWS_HTTP_RETRIES", "3"))
+    news_user_agent: str = _env("NEWS_USER_AGENT", "ClearView/1.0 (RSS reader)")
+    news_max_items: int = int(_env("NEWS_MAX_ITEMS_PER_SOURCE", "120"))
+    news_keep_days: int = int(_env("NEWS_KEEP_DAYS", "180"))
+
 
 settings = Settings()
 
